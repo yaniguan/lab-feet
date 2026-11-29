@@ -24,6 +24,9 @@ edge = [
     "onnx>=1.16",
     "onnxruntime>=1.19",
 ]
+gpu = [
+    "torch>=2.2",
+]
 
 [project.scripts]
 lab-feet = "lab_feet.cli:main"

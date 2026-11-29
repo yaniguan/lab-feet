@@ -25,6 +25,10 @@ python scripts/fetch_open_datasets.py --list
 python scripts/fetch_open_datasets.py --verify-urls
 python scripts/fetch_open_datasets.py --dataset uci_gas_sensor_drift --smoke-distill --smoke-drift
 
+# Run Wave 8 GPU/CPU multi-scale spectral teacher + feature-aligned KD + WHT+GPTQ W4A8 + ONNX qlinear
+python scripts/train_real10_gpu.py --smoke
+python scripts/train_real10_gpu.py --device cuda --seeds 0,1,2 --json-out benchmarks/results/wave8_real10_gpu.json
+
 # Run offline unit & regression test suite
 pytest
 ```
@@ -180,7 +184,8 @@ lab-feet/
 ├── schema/
 │   └── benchmark_report.schema.json  # Draft 2020-12 JSON Schema for benchmark JSON reports
 ├── scripts/
-│   └── fetch_open_datasets.py        # SHA-256-verified dataset fetcher, --smoke-distill & --smoke-drift
+│   ├── fetch_open_datasets.py        # SHA-256-verified dataset fetcher, --smoke-distill & --smoke-drift
+│   └── train_real10_gpu.py           # Wave 8 3-seed GPU spectral teacher + KD + W4A8 + ONNX qlinear runner
 ├── src/lab_feet/
 │   ├── __init__.py                   # Public package API
 │   ├── benchmarks.py                 # Single-seed & N-seed digits + synthetic toy benchmarks
@@ -193,12 +198,14 @@ lab-feet/
 │   ├── frontier.py                   # WHT+GPTQ W4A8, 39.1k SpectralResNet1D, MSP/Energy/ReAct/TTN+CRC
 │   ├── quantize.py                   # Symmetric/asymmetric per-tensor/channel int8/4-bit & W8A8/W4A8
 │   ├── runtime.py                    # Cross-platform cpu_model, BLAS pinning, forward & percentiles
-│   └── serialize.py                  # Flat little-endian LFT1 binary serializer & verifier
+│   ├── serialize.py                  # Flat little-endian LFT1 binary serializer & verifier
+│   └── spectral_gpu.py               # SavitzkyGolaySNVTransform, MultiScaleSpectralTeacher1D & W4A8 KD
 ├── tests/
 │   ├── test_autolab_wire.py          # Fail-closed autolab-wire/v1 L0 packet & provenance tests (#35)
 │   ├── test_community_extensions.py  # Int4 OOD monitor SRAM, logits & Lean 5-gate parity tests
 │   ├── test_distill_quantize.py      # Offline pytest suite covering issues #1..#37 & ONNX Runtime
-│   └── test_open_datasets_2026.py    # 10-dataset parsers, SHA-256 gate, temporal split & drift tests
+│   ├── test_open_datasets_2026.py    # 10-dataset parsers, SHA-256 gate, temporal split & drift tests
+│   └── test_spectral_gpu.py          # Zero-leakage SG-SNV, multi-scale teacher KD & ONNX qlinear tests
 ├── autolab_wire.py                   # Fail-closed L0 node for the 15-repo autolab-wire/v1 pipeline
 ├── LICENSE                           # MIT License
 ├── pyproject.toml                    # Package build metadata (`dev` & `edge` extras)
