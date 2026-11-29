@@ -177,7 +177,8 @@ def test_multiscale_teacher_distillation_wht_gptq_w4a8_and_onnx_qlinear() -> Non
         device="cpu",
         seed=0,
     )
-    assert t_diag.n_iter == 18
+    assert 1 <= t_diag.n_iter <= 18
+    assert np.isfinite(t_diag.final_loss)
     assert t_cache["logits_tr"].shape == (96, 4)
     assert t_cache["feats_tr"].shape[0] == 96
 

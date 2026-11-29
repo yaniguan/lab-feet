@@ -1331,7 +1331,7 @@ def train_multiscale_spectral_teacher(
         flat_tr = np.hstack([X_ch_tr.mean(axis=2), X_ch_tr.max(axis=2), X_ch_tr.std(axis=2)])
         if X_aux_tr is not None:
             flat_tr = np.hstack([flat_tr, X_aux_tr])
-        clf = MLPClassifier(hidden_layer_sizes=(512, 256, 128), max_iter=max(40, epochs), random_state=seed)
+        clf = MLPClassifier(hidden_layer_sizes=(512, 256, 128), max_iter=max(1, epochs), random_state=seed)
         diag_fb = fit_sklearn_mlp(clf, flat_tr, y_tr)
         t_layers, _ = _expand_teacher_logits_to_n_classes(clf, flat_tr, n_classes)
         fb_teacher = MultiScaleSpectralTeacher1D(
