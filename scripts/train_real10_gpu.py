@@ -181,11 +181,50 @@ def build_parser() -> argparse.ArgumentParser:
         help="Allow custom synthetic test fixtures with non-registry SHA-256 digests.",
     )
     p.add_argument(
+        "--cpu-workers",
+        type=int,
+        default=1,
+        help="Parallel worker processes across (dataset, split_mode, seed) tasks when device='cpu'.",
+    )
+    p.add_argument(
+        "--threads-per-worker",
+        type=int,
+        default=None,
+        help="PyTorch/BLAS intra-op threads per CPU worker (auto-computed from OMP_NUM_THREADS / cpu_workers).",
+    )
+    p.add_argument(
         "--json-out",
         default=str(REPO_ROOT / "benchmarks" / "results" / "wave8_real10_gpu.json"),
         help="Output JSON receipt path.",
     )
     return p
+
+
+def _execute_single_split_seed_task(task: dict[str, Any]) -> tuple[str, str, int, dict[str, Any]]:
+    """Worker entrypoint for a single `(dataset_id, split_mode, seed)` training & W4A8 evaluation run."""
+    threads = int(task["threads_per_worker"])
+    for env_k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+        os.environ[env_k] = str(threads)
+    if HAS_TORCH and task["device"] == "cpu":
+        torch.set_num_threads(max(1, threads))
+
+    loaded = load_open_edge_dataset(
+        task["dataset_id"],
+        data_dir=Path(task["data_dir"]),
+        auto_download=bool(task["auto_download"]),
+        allow_unverified_sha256=bool(task["allow_unverified_sha256"]),
+    )
+    rep = run_dataset_gpu_distill_quantize(
+        loaded,
+        split_mode=task["split_mode"],
+        teacher_epochs=int(task["teacher_epochs"]),
+        student_epochs=int(task["student_epochs"]),
+        spectral_student_epochs=int(task["spectral_student_epochs"]),
+        device=str(task["device"]),
+        seed=int(task["seed"]),
+        smoke=bool(task["smoke"]),
+    )
+    return str(task["dataset_id"]), str(task["split_mode"]), int(task["seed"]), rep
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -197,8 +236,16 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     selected_ids = list(args.datasets) if args.datasets else list(OPEN_EDGE_DATASETS.keys())
     dev_str, hw_name = resolve_compute_device(args.device)
+    env_omp = int(os.environ.get("OMP_NUM_THREADS", "0") or "0")
+    total_cores = env_omp if env_omp > 0 else (os.cpu_count() or 1)
+    cpu_workers = max(1, int(args.cpu_workers)) if dev_str == "cpu" else 1
+    threads_per_worker = (
+        max(1, int(args.threads_per_worker))
+        if args.threads_per_worker is not None
+        else max(1, total_cores // cpu_workers)
+    )
     if HAS_TORCH and dev_str == "cpu":
-        torch.set_num_threads(min(8, os.cpu_count() or 1))
+        torch.set_num_threads(threads_per_worker if cpu_workers > 1 else min(32, total_cores))
     slurm_job_id = os.environ.get("SLURM_JOB_ID")
     slurm_job_name = os.environ.get("SLURM_JOB_NAME")
 
@@ -209,44 +256,81 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     print(
         f"[Wave8 lab-feet] device={dev_str} hw={hw_name!r} slurm_job_id={slurm_job_id} "
-        f"seeds={seeds} datasets={len(selected_ids)} smoke={args.smoke}",
+        f"seeds={seeds} datasets={len(selected_ids)} cpu_workers={cpu_workers} "
+        f"threads_per_worker={threads_per_worker} smoke={args.smoke}",
         flush=True,
     )
 
+    loaded_map: dict[str, Any] = {}
     for ds_id in selected_ids:
-        loaded = load_open_edge_dataset(
+        loaded_map[ds_id] = load_open_edge_dataset(
             ds_id,
             data_dir=data_dir,
             auto_download=args.auto_download,
             allow_unverified_sha256=args.allow_unverified_sha256,
         )
+
+    results_grid: dict[tuple[str, str], dict[int, dict[str, Any]]] = {}
+    if cpu_workers > 1 and not args.smoke:
+        from concurrent.futures import ProcessPoolExecutor, as_completed
+
+        tasks: list[dict[str, Any]] = []
+        # LPT (Longest-Processing-Time-first) ordering by N * min(L, 384) avoids tail stragglers on 32 cores
+        ordered_ids = sorted(
+            selected_ids,
+            key=lambda d: int(loaded_map[d].X.shape[0]) * min(int(loaded_map[d].X.shape[1]), 384),
+            reverse=True,
+        )
+        for ds_id in ordered_ids:
+            ld = loaded_map[ds_id]
+            split_modes = ["random", "temporal"] if (ld.spec.has_temporal_drift_batches and ld.batch_ids is not None) else ["random"]
+            for sm in split_modes:
+                results_grid[(ds_id, sm)] = {}
+                for s in seeds:
+                    tasks.append(
+                        {
+                            "dataset_id": ds_id,
+                            "split_mode": sm,
+                            "seed": s,
+                            "data_dir": str(data_dir),
+                            "auto_download": bool(args.auto_download),
+                            "allow_unverified_sha256": bool(args.allow_unverified_sha256),
+                            "teacher_epochs": int(args.teacher_epochs),
+                            "student_epochs": int(args.student_epochs),
+                            "spectral_student_epochs": int(args.spectral_student_epochs),
+                            "device": dev_str,
+                            "smoke": bool(args.smoke),
+                            "threads_per_worker": threads_per_worker,
+                        }
+                    )
+
+        with ProcessPoolExecutor(max_workers=cpu_workers) as pool:
+            futs = [pool.submit(_execute_single_split_seed_task, t) for t in tasks]
+            done_cnt = 0
+            for fut in as_completed(futs):
+                ds_id_r, sm_r, s_r, rep_r = fut.result()
+                results_grid[(ds_id_r, sm_r)][s_r] = rep_r
+                done_cnt += 1
+                print(
+                    f"  [{done_cnt:02d}/{len(tasks):02d}] finished {ds_id_r} ({sm_r}, seed={s_r}) in {rep_r['wall_time_s']:.2f}s",
+                    flush=True,
+                )
+
+    for ds_id in selected_ids:
+        loaded = loaded_map[ds_id]
         archive_file = data_dir / loaded.spec.dataset_id / loaded.spec.resolved_archive_filename()
         archive_bytes = int(archive_file.stat().st_size) if archive_file.is_file() else loaded.spec.expected_archive_bytes
 
-        rand_runs: list[dict[str, Any]] = []
-        for s in seeds:
-            rep_r = run_dataset_gpu_distill_quantize(
-                loaded,
-                split_mode="random",
-                teacher_epochs=args.teacher_epochs,
-                student_epochs=args.student_epochs,
-                spectral_student_epochs=args.spectral_student_epochs,
-                device=dev_str,
-                seed=s,
-                smoke=args.smoke,
-            )
-            max_vram_mb = max(max_vram_mb, float(rep_r["peak_vram_mb"]))
-            rand_runs.append(rep_r)
-
-        rand_summary = summarize_seed_runs(rand_runs)
-
-        temp_summary: dict[str, Any] | None = None
-        if loaded.spec.has_temporal_drift_batches and loaded.batch_ids is not None:
-            temp_runs: list[dict[str, Any]] = []
+        if (ds_id, "random") in results_grid:
+            rand_runs = [results_grid[(ds_id, "random")][s] for s in seeds]
+            for rep_r in rand_runs:
+                max_vram_mb = max(max_vram_mb, float(rep_r["peak_vram_mb"]))
+        else:
+            rand_runs = []
             for s in seeds:
-                rep_t = run_dataset_gpu_distill_quantize(
+                rep_r = run_dataset_gpu_distill_quantize(
                     loaded,
-                    split_mode="temporal",
+                    split_mode="random",
                     teacher_epochs=args.teacher_epochs,
                     student_epochs=args.student_epochs,
                     spectral_student_epochs=args.spectral_student_epochs,
@@ -254,8 +338,32 @@ def main(argv: Sequence[str] | None = None) -> int:
                     seed=s,
                     smoke=args.smoke,
                 )
-                max_vram_mb = max(max_vram_mb, float(rep_t["peak_vram_mb"]))
-                temp_runs.append(rep_t)
+                max_vram_mb = max(max_vram_mb, float(rep_r["peak_vram_mb"]))
+                rand_runs.append(rep_r)
+
+        rand_summary = summarize_seed_runs(rand_runs)
+
+        temp_summary: dict[str, Any] | None = None
+        if loaded.spec.has_temporal_drift_batches and loaded.batch_ids is not None:
+            if (ds_id, "temporal") in results_grid:
+                temp_runs = [results_grid[(ds_id, "temporal")][s] for s in seeds]
+                for rep_t in temp_runs:
+                    max_vram_mb = max(max_vram_mb, float(rep_t["peak_vram_mb"]))
+            else:
+                temp_runs = []
+                for s in seeds:
+                    rep_t = run_dataset_gpu_distill_quantize(
+                        loaded,
+                        split_mode="temporal",
+                        teacher_epochs=args.teacher_epochs,
+                        student_epochs=args.student_epochs,
+                        spectral_student_epochs=args.spectral_student_epochs,
+                        device=dev_str,
+                        seed=s,
+                        smoke=args.smoke,
+                    )
+                    max_vram_mb = max(max_vram_mb, float(rep_t["peak_vram_mb"]))
+                    temp_runs.append(rep_t)
             temp_summary = summarize_seed_runs(temp_runs)
 
         entry: dict[str, Any] = {
@@ -324,6 +432,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         "device": dev_str,
         "gpu_name": hw_name if dev_str == "cuda" else None,
         "cpu_name": cpu_model(),
+        "cpu_workers": cpu_workers,
+        "threads_per_worker": threads_per_worker,
         "torch_version": getattr(torch, "__version__", None) if HAS_TORCH else None,
         "slurm_job_id": slurm_job_id,
         "slurm_job_name": slurm_job_name,

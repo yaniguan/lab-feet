@@ -336,27 +336,113 @@ def quantize(
         Y_ref = (X_cal_f32 @ W_f32) if (clip_search == "activation_mse" and X_cal_f32 is not None) else None
 
         if per_channel and W_f32.ndim >= 2:
-            d_out = W_f32.shape[1]
+            d_in_w, d_out = W_f32.shape
             best_err = np.full((1, d_out), np.inf, dtype=np.float64)
             best_q = np.zeros_like(W_f32, dtype=np.int8)
             best_s = np.ones((1, d_out), dtype=np.float32)
             best_zp = np.zeros((1, d_out), dtype=np.int8)
-            for a in alphas:
-                q_c, s_c, zp_c = _quantize_given_alpha(
-                    W_f32, b, per_channel=True, mode=mode, alpha=float(a)
-                )
-                W_hat = (q_c.astype(np.float32) - zp_c.astype(np.float32)) * s_c
-                if clip_search == "activation_mse" and X_cal_f32 is not None and Y_ref is not None:
-                    diff = Y_ref - (X_cal_f32 @ W_hat)
-                    err = np.sum(np.square(diff, dtype=np.float64), axis=0, keepdims=True)
+            if (
+                clip_search == "activation_mse"
+                and X_cal_f32 is not None
+                and Y_ref is not None
+                and X_cal_f32.ndim == 2
+                and d_in_w * d_out > 0
+            ):
+                # Batched BLAS sgemm over alpha chunks + hoisted per-channel amax: replaces 31 small GEMMs & 31 reductions
+                n_cal_rows = max(1, int(X_cal_f32.shape[0]))
+                chunk_g = max(1, min(len(alphas), 16, max(1, 16_000_000 // max(1, n_cal_rows * d_out))))
+                if mode in ("symmetric", "symmetric_full"):
+                    qmax_s = (1 << (b - 1)) - 1
+                    qmin_s = -qmax_s if mode == "symmetric" else -(1 << (b - 1))
+                    if mode == "symmetric":
+                        abs_max = np.max(np.abs(W_f32), axis=0, keepdims=True)
+                        zero_col = abs_max == 0.0
+                    else:
+                        p_max = np.max(np.maximum(W_f32, np.float32(0.0)), axis=0, keepdims=True)
+                        n_max = np.max(np.maximum(-W_f32, np.float32(0.0)), axis=0, keepdims=True)
+                        zero_col = (p_max == 0.0) & (n_max == 0.0)
+                    zero_zp = np.zeros((1, d_out), dtype=np.int8)
+                    for g0 in range(0, len(alphas), chunk_g):
+                        a_chunk = alphas[g0 : g0 + chunk_g]
+                        g_len = len(a_chunk)
+                        if mode == "symmetric":
+                            raw_s3d = (abs_max[None, :, :] * a_chunk[:, None, None]) / np.float32(qmax_s)
+                        else:
+                            raw_s3d = np.maximum(
+                                (p_max[None, :, :] * a_chunk[:, None, None]) / np.float32(qmax_s),
+                                (n_max[None, :, :] * a_chunk[:, None, None]) / np.float32(-qmin_s),
+                            )
+                        s_3d = np.where(zero_col[None, :, :], np.float32(1.0), raw_s3d).astype(np.float32)
+                        q_3d = np.where(
+                            zero_col[None, :, :],
+                            np.int8(0),
+                            np.clip(np.round(W_f32[None, :, :] / s_3d), qmin_s, qmax_s).astype(np.int8),
+                        )  # (g_len, d_in_w, d_out)
+                        what_blocks = (
+                            (q_3d.astype(np.float32) * s_3d)
+                            .transpose(1, 0, 2)
+                            .reshape(d_in_w, g_len * d_out)
+                        )
+                        y_chunk = (X_cal_f32 @ what_blocks).reshape(n_cal_rows, g_len, d_out)
+                        errs = np.sum(np.square(Y_ref[:, None, :] - y_chunk, dtype=np.float64), axis=0)
+                        for gi in range(g_len):
+                            err = errs[gi : gi + 1, :]
+                            improved = err < best_err
+                            if np.any(improved):
+                                best_err = np.where(improved, err, best_err)
+                                best_s = np.where(improved, s_3d[gi], best_s).astype(np.float32)
+                                best_zp = zero_zp
+                                best_q = np.where(
+                                    np.broadcast_to(improved, W_f32.shape), q_3d[gi], best_q
+                                ).astype(np.int8)
                 else:
-                    diff = W_f32 - W_hat
-                    err = np.sum(np.square(diff, dtype=np.float64), axis=0, keepdims=True)
-                improved = err < best_err
-                best_err = np.where(improved, err, best_err)
-                best_s = np.where(improved, s_c, best_s).astype(np.float32)
-                best_zp = np.where(improved, zp_c, best_zp).astype(np.int8)
-                best_q = np.where(np.broadcast_to(improved, W_f32.shape), q_c, best_q).astype(np.int8)
+                    for g0 in range(0, len(alphas), chunk_g):
+                        a_chunk = alphas[g0 : g0 + chunk_g]
+                        g_len = len(a_chunk)
+                        q_list: list[np.ndarray] = []
+                        s_list: list[np.ndarray] = []
+                        zp_list: list[np.ndarray] = []
+                        what_blocks = np.empty((d_in_w, g_len * d_out), dtype=np.float32)
+                        for gi, a_val in enumerate(a_chunk):
+                            q_c, s_c, zp_c = _quantize_given_alpha(
+                                W_f32, b, per_channel=True, mode=mode, alpha=float(a_val)
+                            )
+                            q_list.append(q_c)
+                            s_list.append(s_c)
+                            zp_list.append(zp_c)
+                            what_blocks[:, gi * d_out : (gi + 1) * d_out] = (
+                                q_c.astype(np.float32) - zp_c.astype(np.float32)
+                            ) * s_c
+                        y_chunk = (X_cal_f32 @ what_blocks).reshape(n_cal_rows, g_len, d_out)
+                        diffs = Y_ref[:, None, :] - y_chunk
+                        errs = np.sum(np.square(diffs, dtype=np.float64), axis=0)  # (g_len, d_out)
+                        for gi in range(g_len):
+                            err = errs[gi : gi + 1, :]
+                            improved = err < best_err
+                            if np.any(improved):
+                                best_err = np.where(improved, err, best_err)
+                                best_s = np.where(improved, s_list[gi], best_s).astype(np.float32)
+                                best_zp = np.where(improved, zp_list[gi], best_zp).astype(np.int8)
+                                best_q = np.where(
+                                    np.broadcast_to(improved, W_f32.shape), q_list[gi], best_q
+                                ).astype(np.int8)
+            else:
+                for a in alphas:
+                    q_c, s_c, zp_c = _quantize_given_alpha(
+                        W_f32, b, per_channel=True, mode=mode, alpha=float(a)
+                    )
+                    W_hat = (q_c.astype(np.float32) - zp_c.astype(np.float32)) * s_c
+                    if clip_search == "activation_mse" and X_cal_f32 is not None and Y_ref is not None:
+                        diff = Y_ref - (X_cal_f32 @ W_hat)
+                        err = np.sum(np.square(diff, dtype=np.float64), axis=0, keepdims=True)
+                    else:
+                        diff = W_f32 - W_hat
+                        err = np.sum(np.square(diff, dtype=np.float64), axis=0, keepdims=True)
+                    improved = err < best_err
+                    best_err = np.where(improved, err, best_err)
+                    best_s = np.where(improved, s_c, best_s).astype(np.float32)
+                    best_zp = np.where(improved, zp_c, best_zp).astype(np.int8)
+                    best_q = np.where(np.broadcast_to(improved, W_f32.shape), q_c, best_q).astype(np.int8)
             q, scale, zp = best_q, best_s, best_zp
         else:
             # Guard against single-element extreme spike crushing >95% of bulk weights to 0

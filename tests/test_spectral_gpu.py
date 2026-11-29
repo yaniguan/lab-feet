@@ -26,16 +26,25 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+import scripts.bench_native_c99 as bench_c99_cli  # noqa: E402
 import scripts.train_real10_gpu as train_gpu_cli  # noqa: E402
 from lab_feet import (  # noqa: E402
     EdgeMLP,
     MultiScaleSpectralTeacher1D,
+    QuantizedLayer,
+    QuantizedModel,
     SavitzkyGolaySNVTransform,
+    benchmark_block_cholesky_gptq,
+    compile_and_benchmark_native_c99,
     compute_binary_header_bytes,
     compute_savgol_kernel,
     distill_edge_mlp_gpu,
     distill_spectral_student1d_gpu,
+    export_combined_c99_translation_unit,
     from_binary_buffer,
+    gptq_quantize_weights,
+    pack_4bit,
+    quantize,
     quantize_edge_mlp_wht_gptq,
     to_binary_buffer,
     train_multiscale_spectral_teacher,
@@ -320,3 +329,158 @@ def test_train_real10_gpu_cli_smoke_offline(tmp_path: Path) -> None:
     assert "coffee_ftir" in receipt["datasets"]
     assert "random_split" in receipt["datasets"]["coffee_ftir"]
     assert "temporal_split" in receipt["datasets"]["coffee_ftir"]
+
+
+def test_block_cholesky_gptq_exact_mse_and_code_parity_with_scalar_gptq() -> None:
+    """Block-Cholesky GPTQ (`block_size=32`) matches column-wise scalar GPTQ MSE & codes."""
+    rng = np.random.default_rng(303)
+    # Non-multiple-of-32 spectral width (397) + dead zero-variance channel (col 11)
+    X_cal = rng.normal(0.0, 1.2, size=(192, 397)).astype(np.float32)
+    X_cal[:, 11] = 0.0
+    W = rng.normal(0.0, 0.25, size=(397, 64)).astype(np.float32)
+
+    # 1. Exact algebraic identity of Lazy Batch block_size=32 vs column-wise block_size=1
+    q_b1, s_b1, _ = gptq_quantize_weights(W, bits=4, X_cal=X_cal, per_channel=True, mode="symmetric_full", block_size=1)
+    q_b32, s_b32, _ = gptq_quantize_weights(W, bits=4, X_cal=X_cal, per_channel=True, mode="symmetric_full", block_size=32)
+    assert np.array_equal(q_b1, q_b32)
+    assert np.array_equal(s_b1, s_b32)
+
+    # 2. Full end-to-end benchmark against legacy 4-step Cholesky chain (`rel_mse_diff < 1e-6`, `>=99.95%` exact codes)
+    rep = benchmark_block_cholesky_gptq(W, X_cal, bits=4, block_size=32, n_repeats=1)
+    assert rep["rel_mse_diff"] < 1e-6
+    assert rep["code_exact_match_rate"] >= 0.9995
+
+    # Verify GPTQ Hessian compensation strictly beats uncompensated activation_mse rounding
+    q_plain, s_plain = quantize(
+        W, 4, per_channel=True, mode="symmetric_full", clip_search="activation_mse", X_cal=X_cal
+    )
+    y_ref = X_cal.astype(np.float64) @ W.astype(np.float64)
+    mse_plain = float(np.mean((y_ref - X_cal.astype(np.float64) @ (q_plain.astype(np.float64) * s_plain)) ** 2))
+    assert rep["block_cholesky_act_mse"] < mse_plain
+
+    # Verify asymmetric 4-bit mode parity as well
+    q_asym_1, s_asym_1, zp_asym_1 = gptq_quantize_weights(
+        W, bits=4, X_cal=X_cal, per_channel=True, mode="asymmetric", block_size=1
+    )
+    q_asym_32, s_asym_32, zp_asym_32 = gptq_quantize_weights(
+        W, bits=4, X_cal=X_cal, per_channel=True, mode="asymmetric", block_size=32
+    )
+    assert np.array_equal(q_asym_1, q_asym_32)
+    assert np.allclose(s_asym_1, s_asym_32, atol=1e-7)
+    assert zp_asym_1 is not None and zp_asym_32 is not None and np.array_equal(zp_asym_1, zp_asym_32)
+
+
+def test_combined_c99_translation_unit_and_optional_gcc_bit_exact_parity(tmp_path: Path) -> None:
+    """Freestanding C99 translation unit (SG-SNV + 4-bit W4A8) compiles cleanly and matches Python C99 bit-for-bit."""
+    X_spec, y = _make_synthetic_spectral_problem(n_samples=96, seq_len=84, n_classes=4, seed=29)
+    X_tr, y_tr = X_spec[:56], y[:56]
+    X_val, y_val = X_spec[56:76], y[56:76]
+    X_te, y_te = X_spec[76:], y[76:]
+
+    front = SavitzkyGolaySNVTransform(window_length=11, polyorder=3, modality="nir_spectroscopy")
+    n_bins = 14  # 3 * 14 = 42 features (odd/even nibble boundaries tested!)
+
+    def _pool(ch3: np.ndarray) -> np.ndarray:
+        out = np.empty((ch3.shape[0], 3 * n_bins), dtype=np.float32)
+        k = 0
+        for ci in range(3):
+            for bi in range(n_bins):
+                s0 = (bi * 84) // n_bins
+                s1 = max(s0 + 1, ((bi + 1) * 84) // n_bins)
+                acc = np.zeros(ch3.shape[0], dtype=np.float32)
+                for idx in range(s0, s1):
+                    acc = np.float32(acc + ch3[:, ci, idx])
+                out[:, k] = np.float32(acc / np.float32(s1 - s0))
+                k += 1
+        return out
+
+    P_tr_raw = _pool(front.simulate_c99(X_tr))
+    P_val_raw = _pool(front.simulate_c99(X_val))
+    P_te_raw = _pool(front.simulate_c99(X_te))
+
+    mu = np.mean(P_tr_raw.astype(np.float64), axis=0).astype(np.float32)
+    sd = np.std(P_tr_raw.astype(np.float64), axis=0)
+    inv_sd = np.where(sd > 1e-6, 1.0 / sd, 1.0).astype(np.float32)
+
+    P_tr = np.clip((P_tr_raw - mu) * inv_sd, -8.0, 8.0).astype(np.float32)
+    P_val = np.clip((P_val_raw - mu) * inv_sd, -8.0, 8.0).astype(np.float32)
+    P_te = np.clip((P_te_raw - mu) * inv_sd, -8.0, 8.0).astype(np.float32)
+
+    mlp, _ = distill_edge_mlp_gpu(
+        P_tr, y_tr, X_val=P_val, y_val=y_val, hidden_sizes=(27, 19),
+        n_classes=4, alpha=1.0, beta_feat=0.0, epochs=30, device="cpu", seed=0,
+    )
+    qlayers: list[QuantizedLayer] = []
+    h_cal = P_val
+    for li, (w, b) in enumerate(mlp.layers):
+        qc, sc, zp = gptq_quantize_weights(w, bits=4, X_cal=h_cal, per_channel=True, mode="symmetric_full", block_size=32)
+        ql = QuantizedLayer(
+            packed_weights=pack_4bit(qc),  # type: ignore[arg-type]
+            scale=sc,
+            bias=b,
+            shape=w.shape,
+            bits=4,
+            per_channel=True,
+            mode="symmetric_full",
+            zero_point=zp,
+        )
+        qlayers.append(ql)
+        if li < len(mlp.layers) - 1:
+            wd, bd = ql.dequantize()
+            h_cal = np.maximum(h_cal @ wd + bd, np.float32(0.0))
+    qmodel = QuantizedModel(layers=qlayers, activation="relu")
+
+    c_src, fixed_spec = export_combined_c99_translation_unit(
+        qmodel,
+        front=front,
+        raw_seq_len=84,
+        n_pool_bins=n_bins,
+        pool_mu_f32=mu,
+        pool_inv_sd_f32=inv_sd,
+        X_cal=P_val,
+        prefix="unit_rt",
+    )
+    assert "unit_rt_sgsnv_transform_3ch" in c_src
+    assert "unit_rt_w4a8_infer_fixed" in c_src
+    assert "unit_rt_infer_spectrum_e2e" in c_src
+    assert "malloc(" not in c_src and "calloc(" not in c_src
+    assert fixed_spec["input_dim"] == 42 and fixed_spec["output_dim"] == 4
+
+    c99_rep = compile_and_benchmark_native_c99(
+        qmodel,
+        P_te,
+        y_eval=y_te,
+        X_cal=P_val,
+        front=front,
+        X_raw_spectra=X_te,
+        n_pool_bins=n_bins,
+        pool_mu_f32=mu,
+        pool_inv_sd_f32=inv_sd,
+        prefix="unit_rt",
+        n_warmup=32,
+        n_outer=80,
+        inner_rep=8,
+        py_sim_iters=40,
+        require_compiler=False,
+    )
+    if c99_rep["compiled"]:
+        assert c99_rep["fixed_point_parity"]["is_100pct_bit_exact"] is True
+        assert c99_rep["fixed_point_parity"]["max_abs_diff_i32"] == 0
+        assert c99_rep["fixed_point_parity"]["bit_exact_logit_rate"] == 1.0
+        assert c99_rep["native_c99_w4a8_latency"]["median_us"] > 0.0
+        e2e = c99_rep["e2e_sgsnv_plus_w4a8"]
+        assert e2e is not None
+        assert e2e["logit_max_abs_diff_i32"] == 0
+        assert e2e["logit_bit_exact_rate"] == 1.0
+        assert e2e["top1_agreement_with_py_c99"] == 1.0
+    else:
+        assert "skip_reason" in c99_rep
+
+    # Also verify CLI smoke entrypoint
+    c99_json = tmp_path / "c99_smoke.json"
+    rc_c99 = bench_c99_cli.main(["--smoke", "--json-out", str(c99_json)])
+    assert rc_c99 == 0
+    c99_payload = json.loads(c99_json.read_text(encoding="utf-8"))
+    assert c99_payload["schema_version"] == "lab-feet-native-c99-benchmark/v1"
+    assert c99_payload["block_cholesky_gptq_1751x256"]["rel_mse_diff"] < 1e-6
+    assert c99_payload["block_cholesky_gptq_1751x256"]["code_exact_match_rate"] >= 0.9995

@@ -1,0 +1,248 @@
+{
+  "schema_version": "lab-feet-native-c99-benchmark/v1",
+  "platform": "Linux-5.14.0-687.61.1.el9_8.x86_64-x86_64-with-glibc2.34",
+  "system": "linux",
+  "cpu_name": "AMD EPYC 9634 84-Core Processor",
+  "hostname": "g19",
+  "slurm_job_id": "3494059",
+  "slurm_job_name": "ag_r03_hpc99",
+  "smoke": false,
+  "wall_time_s": 21.8788,
+  "nir_dataset_source": "ethanol_nir_spectroscopy (SHA-256 verified)",
+  "fused_sgsnv_6ch_throughput": {
+    "n_spectra": 403,
+    "n_wavelengths": 1751,
+    "elapsed_ms": 129.591,
+    "spectra_per_sec": 3109.8
+  },
+  "block_cholesky_gptq_1751x256": {
+    "shape": [
+      1751,
+      256
+    ],
+    "n_cal": 504,
+    "bits": 4,
+    "block_size": 32,
+    "scalar_gptq_median_ms": 1015.485,
+    "block_cholesky_gptq_median_ms": 415.208,
+    "speedup_x": 2.446,
+    "scalar_act_mse": 0.0001068356981907376,
+    "block_cholesky_act_mse": 0.0001068356981907376,
+    "abs_mse_diff": 0.0,
+    "rel_mse_diff": 0.0,
+    "code_exact_match_rate": 1.0
+  },
+  "digits_seed0_w4a8_c99": {
+    "compiled": true,
+    "compiler": "gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+    "cflags": [
+      "-std=c99",
+      "-O3",
+      "-ffp-contract=off",
+      "-shared",
+      "-fPIC",
+      "-march=native"
+    ],
+    "c99_source_bytes": 22819,
+    "shared_library_bytes": 21328,
+    "packed_weight_payload_bytes": 1520,
+    "scratch_arena_bytes": 128,
+    "input_dim": 64,
+    "output_dim": 10,
+    "n_eval_samples": 540,
+    "test_acc": 0.9852,
+    "fixed_point_parity": {
+      "bit_exact_logit_rate": 1.0,
+      "max_abs_diff_i32": 0,
+      "top1_agreement_with_py_c99": 1.0,
+      "is_100pct_bit_exact": true
+    },
+    "native_c99_w4a8_latency": {
+      "median_ns": 1955.62,
+      "amortized_mean_ns": 1965.18,
+      "median_us": 1.9556,
+      "amortized_mean_us": 1.9652,
+      "p95_us": 2.0907,
+      "p99_us": 2.1716,
+      "iqr_us": 0.0529
+    },
+    "ctypes_single_call_median_us": 3.215,
+    "python_c99_sim_median_us": 41.121,
+    "python_c99_sim_p95_us": 45.942,
+    "speedup_vs_python_c99_sim_x": 21.03,
+    "e2e_sgsnv_plus_w4a8": null,
+    "python_wht_gptq_w4a8_sim_median_us": 139.782,
+    "python_wht_gptq_w4a8_sim_p95_us": 189.196,
+    "speedup_vs_python_wht_gptq_sim_x": 71.48
+  },
+  "nir_1751_sgsnv_plus_w4a8_c99": {
+    "compiled": true,
+    "compiler": "gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+    "cflags": [
+      "-std=c99",
+      "-O3",
+      "-ffp-contract=off",
+      "-shared",
+      "-fPIC",
+      "-march=native"
+    ],
+    "c99_source_bytes": 119946,
+    "shared_library_bytes": 50536,
+    "packed_weight_payload_bytes": 13728,
+    "scratch_arena_bytes": 384,
+    "input_dim": 192,
+    "output_dim": 4,
+    "n_eval_samples": 500,
+    "test_acc": 0.718,
+    "fixed_point_parity": {
+      "bit_exact_logit_rate": 1.0,
+      "max_abs_diff_i32": 0,
+      "top1_agreement_with_py_c99": 1.0,
+      "is_100pct_bit_exact": true
+    },
+    "native_c99_w4a8_latency": {
+      "median_ns": 20654.62,
+      "amortized_mean_ns": 20868.69,
+      "median_us": 20.6546,
+      "amortized_mean_us": 20.8687,
+      "p95_us": 23.0198,
+      "p99_us": 23.7893,
+      "iqr_us": 1.4089
+    },
+    "ctypes_single_call_median_us": 23.4155,
+    "python_c99_sim_median_us": 92.516,
+    "python_c99_sim_p95_us": 102.499,
+    "speedup_vs_python_c99_sim_x": 4.48,
+    "e2e_sgsnv_plus_w4a8": {
+      "raw_seq_len": 1751,
+      "n_pool_bins": 64,
+      "n_eval_spectra": 500,
+      "xq_bit_exact_rate": 1.0,
+      "xq_max_abs_diff_i8": 0,
+      "logit_bit_exact_rate": 1.0,
+      "logit_max_abs_diff_i32": 0,
+      "top1_agreement_with_py_c99": 1.0,
+      "test_acc": 0.718,
+      "native_c99_e2e_latency": {
+        "median_ns": 75077.75,
+        "amortized_mean_ns": 75342.71,
+        "median_us": 75.0778,
+        "amortized_mean_us": 75.3427,
+        "p95_us": 80.1173,
+        "p99_us": 81.4224,
+        "iqr_us": 3.7706
+      },
+      "python_c99_e2e_sim_median_us": 58592.235,
+      "speedup_vs_python_e2e_sim_x": 780.42
+    }
+  },
+  "xeon_gold_6240_n1914_run": {
+    "slurm_job_id": "3493012",
+    "hostname": "n1914",
+    "cpu_name": "Intel(R) Xeon(R) Gold 6240 CPU @ 2.60GHz",
+    "digits_seed0_w4a8_c99": {
+      "compiled": true,
+      "compiler": "gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+      "cflags": [
+        "-std=c99",
+        "-O3",
+        "-ffp-contract=off",
+        "-shared",
+        "-fPIC",
+        "-march=native"
+      ],
+      "c99_source_bytes": 22819,
+      "shared_library_bytes": 21272,
+      "packed_weight_payload_bytes": 1520,
+      "scratch_arena_bytes": 128,
+      "input_dim": 64,
+      "output_dim": 10,
+      "n_eval_samples": 540,
+      "test_acc": 0.9852,
+      "fixed_point_parity": {
+        "bit_exact_logit_rate": 1.0,
+        "max_abs_diff_i32": 0,
+        "top1_agreement_with_py_c99": 1.0,
+        "is_100pct_bit_exact": true
+      },
+      "native_c99_w4a8_latency": {
+        "median_ns": 2280.84,
+        "amortized_mean_ns": 2288.89,
+        "median_us": 2.2808,
+        "amortized_mean_us": 2.2889,
+        "p95_us": 2.3708,
+        "p99_us": 2.4046,
+        "iqr_us": 0.0126
+      },
+      "ctypes_single_call_median_us": 3.2805,
+      "python_c99_sim_median_us": 52.934,
+      "python_c99_sim_p95_us": 56.323,
+      "speedup_vs_python_c99_sim_x": 23.21,
+      "e2e_sgsnv_plus_w4a8": null,
+      "python_wht_gptq_w4a8_sim_median_us": 242.44,
+      "python_wht_gptq_w4a8_sim_p95_us": 260.444,
+      "speedup_vs_python_wht_gptq_sim_x": 106.3
+    },
+    "nir_1751_sgsnv_plus_w4a8_c99": {
+      "compiled": true,
+      "compiler": "gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+      "cflags": [
+        "-std=c99",
+        "-O3",
+        "-ffp-contract=off",
+        "-shared",
+        "-fPIC",
+        "-march=native"
+      ],
+      "c99_source_bytes": 119944,
+      "shared_library_bytes": 46552,
+      "packed_weight_payload_bytes": 13728,
+      "scratch_arena_bytes": 384,
+      "input_dim": 192,
+      "output_dim": 4,
+      "n_eval_samples": 500,
+      "test_acc": 0.716,
+      "fixed_point_parity": {
+        "bit_exact_logit_rate": 1.0,
+        "max_abs_diff_i32": 0,
+        "top1_agreement_with_py_c99": 1.0,
+        "is_100pct_bit_exact": true
+      },
+      "native_c99_w4a8_latency": {
+        "median_ns": 21428.12,
+        "amortized_mean_ns": 21443.75,
+        "median_us": 21.4281,
+        "amortized_mean_us": 21.4438,
+        "p95_us": 21.6964,
+        "p99_us": 21.8151,
+        "iqr_us": 0.2054
+      },
+      "ctypes_single_call_median_us": 22.512,
+      "python_c99_sim_median_us": 120.363,
+      "python_c99_sim_p95_us": 131.968,
+      "speedup_vs_python_c99_sim_x": 5.62,
+      "e2e_sgsnv_plus_w4a8": {
+        "raw_seq_len": 1751,
+        "n_pool_bins": 64,
+        "n_eval_spectra": 500,
+        "xq_bit_exact_rate": 1.0,
+        "xq_max_abs_diff_i8": 0,
+        "logit_bit_exact_rate": 1.0,
+        "logit_max_abs_diff_i32": 0,
+        "top1_agreement_with_py_c99": 1.0,
+        "test_acc": 0.716,
+        "native_c99_e2e_latency": {
+          "median_ns": 88120.5,
+          "amortized_mean_ns": 88419.05,
+          "median_us": 88.1205,
+          "amortized_mean_us": 88.419,
+          "p95_us": 88.5539,
+          "p99_us": 89.0238,
+          "iqr_us": 0.3688
+        },
+        "python_c99_e2e_sim_median_us": 79181.163,
+        "speedup_vs_python_e2e_sim_x": 898.56
+      }
+    }
+  }
+}
