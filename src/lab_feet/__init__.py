@@ -108,6 +108,39 @@ from .serialize import (
     to_binary_buffer,
 )
 
+_SPECTRAL_GPU_EXPORTS = frozenset(
+    {
+        "EdgeMLP",
+        "MultiScaleSpectralTeacher1D",
+        "QuantizedEdgeMLP",
+        "QuantizedSpectralStudent1D",
+        "SavitzkyGolaySNVTransform",
+        "SpectralStudent1D",
+        "benchmark_block_cholesky_gptq",
+        "compile_and_benchmark_native_c99",
+        "compute_savgol_kernel",
+        "default_savgol_windows",
+        "distill_edge_mlp_gpu",
+        "distill_spectral_student1d_gpu",
+        "export_combined_c99_translation_unit",
+        "prepare_raw_splits",
+        "quantize_edge_mlp_wht_gptq",
+        "resolve_compute_device",
+        "run_dataset_gpu_distill_quantize",
+        "simulate_c99_spectrum_e2e",
+        "train_multiscale_spectral_teacher",
+        "verify_onnx_qlinear_parity",
+    }
+)
+
+
+def __getattr__(name: str):  # type: ignore[no-untyped-def]
+    if name in _SPECTRAL_GPU_EXPORTS:
+        from . import spectral_gpu as _sg
+
+        return getattr(_sg, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
 __version__ = "0.2.0"
 
 __all__ = [
@@ -199,4 +232,24 @@ __all__ = [
     "walsh_hadamard_rotate",
     "walsh_hadamard_unrotate",
     "zero_mean_logits",
+    "EdgeMLP",
+    "MultiScaleSpectralTeacher1D",
+    "QuantizedEdgeMLP",
+    "QuantizedSpectralStudent1D",
+    "SavitzkyGolaySNVTransform",
+    "SpectralStudent1D",
+    "benchmark_block_cholesky_gptq",
+    "compile_and_benchmark_native_c99",
+    "compute_savgol_kernel",
+    "default_savgol_windows",
+    "distill_edge_mlp_gpu",
+    "distill_spectral_student1d_gpu",
+    "export_combined_c99_translation_unit",
+    "prepare_raw_splits",
+    "quantize_edge_mlp_wht_gptq",
+    "resolve_compute_device",
+    "run_dataset_gpu_distill_quantize",
+    "simulate_c99_spectrum_e2e",
+    "train_multiscale_spectral_teacher",
+    "verify_onnx_qlinear_parity",
 ]

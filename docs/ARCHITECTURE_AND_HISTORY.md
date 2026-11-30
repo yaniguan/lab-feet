@@ -21,6 +21,7 @@
 - `lab_feet.serialize`: Flat little-endian `LFT1` binary container (`8 + 28 * L` header bytes + exact `model.nbytes` payload) and `.npz` persistence.
 - `lab_feet.equivariant`: $SO(3)$-equivariant scalar multiplicity weight quantizer and spatial-axis rounding guard for [`YLM`](https://github.com/yaniguan/YLM) spherical-harmonic force heads.
 - `lab_feet.datasets`: Typed, SPDX-license-gated `OpenEdgeDataset` registry (`OPEN_EDGE_DATASETS`, 10 real public datasets with pinned SHA-256 digests and exact archive byte sizes, failing on mismatch unless `allow_unverified_sha256=True`), leakage-free `DeterministicFeatureNormalizer`, `split_mode="random" | "temporal"`, and multi-batch `evaluate_temporal_drift_abstaining_int4` (`#36`).
+- `lab_feet.spectral_gpu`: Zero-leakage per-sample `SavitzkyGolaySNVTransform` (`[SNV(x), d1(x), d2(x)]` analytical Vandermonde Savitzky-Golay derivatives + log-magnitude SNV + FFT band-energy channels, verified across NumPy, PyTorch, and C99), `MultiScaleSpectralTeacher1D` (`~0.64M–0.72M` parameter multi-branch dilated 1D ResNet `dilation = 1, 2, 4, 8` + Squeeze-and-Excitation + GPU spectral Mixup), and feature-aligned distillation (`T^2 * KL + alpha * CE + beta * cosine_feature_loss` vs matched same-trainer `CE` controls) into `EdgeMLP` and `SpectralStudent1D`, quantized via `WHT + SmoothQuant + Cholesky GPTQ` `4-bit W4A8` (`int32` accumulators) with `LFT1` binary + `ONNX opset >= 21 qlinear` parity (`scripts/train_real10_gpu.py`).
 
 ---
 
