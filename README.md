@@ -95,6 +95,28 @@ Evaluated on the full `uci_gas_sensor_drift` archive (`9,989,262 B`, SHA-256 `91
 
 - **Empirical takeaway**: Under gradual multi-year MOX chemical baseline shift without rail saturation, the static 5-gate monitor abstains on only `1.43%–29.19%` of samples and does not improve accepted accuracy on `Batch 5` (`38.37%` vs `45.69%` naive) or `Batch 6` (`50.68%` vs `50.96%`). `MSP` cuts silent errors substantially further on `Batches 6–9` (`11.91%–37.22%`), while unlabeled Test-Time Batch Normalization + Conformal Risk Control (`TTN+CRC`) compensates baseline/gain drift across `Batches 4–9` (`66.00%–88.08%` accepted accuracy).
 
+## Bioprocess Batch Operation & Sensor-Drift Telemetry Pipeline (`src/lab_feet/bioprocess_log_pipeline.py`)
+
+`lab_feet.bioprocess_log_pipeline` provides a zero-`scipy` / zero-`pandas` / zero-`torch` L0 edge telemetry pipeline for industrial fermentation batch logs and multi-year chemical sensor-drift streams:
+
+- **Supported Sources & Fail-Closed SPDX License Gate (`verify_bioprocess_license`)**:
+  - **IndPenSim / `indpensim-bench`** (`10.17632/pdnjz7zz5x.1` `CC-BY-4.0`, `10.5281/zenodo.24544536` `Apache-2.0`, `Penicillium` `10.5281/zenodo.24375106` `MIT`): parses CSV and JSON/JSONL fermentation logs via Python stdlib `csv`/`json` + `numpy`, detects batch boundaries from explicit batch IDs or `Time (h)` resets across batches `1–100` (`recipe_driven` `1–30`, `operator_controlled` `31–60`, `raman_apc` `61–90`, `fault_injected` `91–100` / `fault_ref > 0`), and handles zero-Raman instrument warm-up/dropout rows via strictly causal within-batch forward-fill (zero future lookahead).
+  - **UCI Gas Sensor Array Drift** (`10.24432/C5RP6W` `CC-BY-4.0`): parses `batch1.dat`..`batch10.dat` SVMLight `128`-dim MOX sensor features across `36` chronological drift months.
+  - Rejects `UNASSERTED` and non-commercial (`-NC`) sources fail-closed when `commercial_only=True`.
+- **3-Stage Leakage-Free Edge Conditioning & `BPT1` Telemetry Export**:
+  1. **Stage 1 — Batch/Regime-Aware Chronological Split**: keeps entire fermentation batches intact (`normal_vs_fault` or `regime_ablation` `R1 -> R2`) with zero within-batch row leakage, and splits UCI Gas Sensor Drift strictly monotonically by chronological month batches (`1–6` train, `7–8` val, `9–10` drift test).
+  2. **Stage 2 — Pure-NumPy `SG-SNV` + Setpoint Conditioning (`fit_on_train_only=True`)**: applies polynomial Vandermonde Savitzky-Golay smoothing/derivatives + per-sample `SNV` to online Raman spectra concatenated with online process variables (`Fs`, `Fg`, agitator power, `pH`, `T`, `DO2`, `V`) scaled strictly using training-split `robust_iqr` (`median`/`IQR`) or `zscore` statistics.
+  3. **Stage 3 — Edge `int8`/`W4A8` Quantized Packet & IEEE 802.3 `CRC-32`**: packs `int8` telemetry frames, scale factors, training normalizer SHA-256, and optional `W8A8`/`W4A8` `LFT1` soft-sensor weights into `BPT1` binary packets verified fail-closed by IEEE 802.3 `CRC-32`.
+
+```bash
+# Verify pinned SHA-256 archives (24544536_indpensim_bench.zip & UCI Gas Drift) into data/bioprocess_logs/manifest.json
+python scripts/fetch_bioprocess_logs.py --smoke-pipeline
+
+# Run Stage 1-3 bioprocess telemetry CLI and inspect CRC-32-verified BPT1 packet
+python -m lab_feet.bioprocess_log_pipeline --smoke --export-packet reports/bioprocess_w4a8.bpt1
+python -m lab_feet.bioprocess_log_pipeline --inspect-packet reports/bioprocess_w4a8.bpt1
+```
+
 ## Open-source repos
 
 Stars as of 2026-11-18.
@@ -184,11 +206,13 @@ lab-feet/
 ├── schema/
 │   └── benchmark_report.schema.json  # Draft 2020-12 JSON Schema for benchmark JSON reports
 ├── scripts/
+│   ├── fetch_bioprocess_logs.py      # IndPenSim & UCI Gas Drift SHA-256 verifier & manifest builder
 │   ├── fetch_open_datasets.py        # SHA-256-verified dataset fetcher, --smoke-distill & --smoke-drift
 │   └── train_real10_gpu.py           # Wave 8 3-seed GPU spectral teacher + KD + W4A8 + ONNX qlinear runner
 ├── src/lab_feet/
 │   ├── __init__.py                   # Public package API
 │   ├── benchmarks.py                 # Single-seed & N-seed digits + synthetic toy benchmarks
+│   ├── bioprocess_log_pipeline.py    # IndPenSim & UCI Gas Drift Stage 1-3 SG-SNV, W4A8 & CRC-32 pipeline
 │   ├── cli.py                        # `lab-feet` CLI (benchmark, inspect-binary, export-c/onnx)
 │   ├── datasets.py                   # 10-dataset SHA-256 registry, temporal splits & drift baselines
 │   ├── distill.py                    # Zero-mean MSE & hybrid T^2 KL + CE / plain CE Adam trainer
@@ -202,6 +226,7 @@ lab-feet/
 │   └── spectral_gpu.py               # SavitzkyGolaySNVTransform, MultiScaleSpectralTeacher1D & W4A8 KD
 ├── tests/
 │   ├── test_autolab_wire.py          # Fail-closed autolab-wire/v1 L0 packet & provenance tests (#35)
+│   ├── test_bioprocess_log_pipeline.py # IndPenSim/UCI Gas splits, causal Raman, SG-SNV & CRC-32 tests
 │   ├── test_community_extensions.py  # Int4 OOD monitor SRAM, logits & Lean 5-gate parity tests
 │   ├── test_distill_quantize.py      # Offline pytest suite covering issues #1..#37 & ONNX Runtime
 │   ├── test_open_datasets_2026.py    # 10-dataset parsers, SHA-256 gate, temporal split & drift tests
