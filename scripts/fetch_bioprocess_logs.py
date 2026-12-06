@@ -55,8 +55,10 @@ from lab_feet.bioprocess_log_pipeline import (  # noqa: E402
 from lab_feet.datasets import DEFAULT_DATA_DIR, fetch_open_edge_dataset_archive  # noqa: E402
 
 DEFAULT_BIOPROCESS_DIR = DEFAULT_DATA_DIR / "bioprocess_logs"
+# Extra cache locations are config-driven: set LAB_FEET_ZENODO_CACHE_DIR to a directory
+# holding previously downloaded Zenodo archives. The repo-relative default is checked first.
 _DEFAULT_ZENODO_CACHE_CANDIDATES: tuple[Path, ...] = (
-    Path(r"C:\Users\yanig\.gemini\antigravity\brain\c71e01d3-4bd5-4d18-ac6d-e5250d450367\scratch\zenodo_cache"),
+    DEFAULT_DATA_DIR / "zenodo_cache",
 )
 
 

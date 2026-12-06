@@ -27,6 +27,7 @@ import ast
 import csv
 import io
 import json
+import os
 import subprocess
 import sys
 import zipfile
@@ -75,8 +76,10 @@ from lab_feet.bioprocess_log_pipeline import (  # noqa: E402
     verify_bioprocess_license,
 )
 
-CACHED_INDPENSIM_BENCH_ZIP = Path(
-    r"C:\Users\yanig\.gemini\antigravity\brain\c71e01d3-4bd5-4d18-ac6d-e5250d450367\scratch\zenodo_cache\24544536_indpensim_bench.zip"
+# Optional real archive for the slow integration test. Point LAB_FEET_ZENODO_CACHE_DIR at a
+# directory containing the Zenodo download; the test is skipped when the file is absent.
+CACHED_INDPENSIM_BENCH_ZIP = (
+    Path(os.environ.get("LAB_FEET_ZENODO_CACHE_DIR", "data/zenodo_cache")) / "24544536_indpensim_bench.zip"
 )
 
 
