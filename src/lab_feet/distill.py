@@ -65,6 +65,67 @@ def kl_divergence_soft_targets(
     return float((temperature**2) * np.mean(kl_per_sample))
 
 
+def _weighted_kl(
+    teacher_logits: np.ndarray,
+    student_logits: np.ndarray,
+    temperature: float,
+    weights: np.ndarray,
+) -> float:
+    """Batch-mean `T^2 * w_i * KL_i` (same scale as `kl_divergence_soft_targets` when `w = 1`)."""
+    log_p = _log_softmax(np.asarray(teacher_logits, dtype=np.float64) / temperature)
+    log_q = _log_softmax(np.asarray(student_logits, dtype=np.float64) / temperature)
+    kl = np.sum(np.exp(log_p) * (log_p - log_q), axis=1)
+    return float((temperature**2) * np.mean(np.asarray(weights, dtype=np.float64) * kl))
+
+
+def teacher_kl_sample_weights(
+    teacher_logits: np.ndarray,
+    y: np.ndarray,
+    *,
+    mode: str = "mask",
+) -> np.ndarray:
+    """Per-sample KL weights from teacher quality on the training labels (#43).
+
+    - `"mask"`: 1 where the teacher's argmax equals the label, 0 where it is wrong.
+    - `"mask_conf"`: the mask times the teacher's softmax probability of the true label.
+    - `"none"`: all ones (the current fixed-alpha objective).
+    """
+    z = np.asarray(teacher_logits, dtype=np.float64)
+    y_i = np.asarray(y, dtype=np.int64)
+    if z.ndim != 2 or z.shape[0] != y_i.shape[0]:
+        raise ValueError("teacher_logits must be (n, C) with one label per row.")
+    if mode == "none":
+        return np.ones(len(y_i), dtype=np.float32)
+    correct = (z.argmax(axis=1) == y_i).astype(np.float64)
+    if mode == "mask":
+        return correct.astype(np.float32)
+    if mode == "mask_conf":
+        p_true = softmax(z)[np.arange(len(y_i)), y_i]
+        return (correct * p_true).astype(np.float32)
+    raise ValueError(f"unknown mode {mode!r}; expected 'none', 'mask' or 'mask_conf'.")
+
+
+def dataset_level_kd_gate(
+    teacher_gate_acc: float,
+    ce_student_gate_acc: float,
+    *,
+    alpha: float = 0.25,
+) -> dict[str, float | bool | str]:
+    """Dataset-level distillation gate (#43).
+
+    If the teacher is less accurate than a same-trainer CE student on a held-out gate split, fall back
+    to pure CE (`alpha = 1.0`); otherwise keep `alpha`. Returns the decision for the run report.
+    """
+    use_kd = float(teacher_gate_acc) >= float(ce_student_gate_acc)
+    return {
+        "teacher_gate_acc": round(float(teacher_gate_acc), 4),
+        "ce_student_gate_acc": round(float(ce_student_gate_acc), 4),
+        "use_kd": bool(use_kd),
+        "alpha": float(alpha) if use_kd else 1.0,
+        "reason": "teacher >= CE student on gate split" if use_kd else "teacher < CE student on gate split; fall back to CE",
+    }
+
+
 def distill_kl_student(
     X_tr: np.ndarray,
     y_tr: np.ndarray,
@@ -80,11 +141,16 @@ def distill_kl_student(
     batch_size: int = 64,
     epochs: int = 220,
     seed: int = 0,
+    kl_sample_weights: np.ndarray | None = None,
 ) -> tuple[list[tuple[np.ndarray, np.ndarray]], TrainingDiagnostics]:
     """Train a ReLU MLP student with exact hybrid KL-divergence (`T^2` scaled) + hard-label CE loss.
 
     Objective:
         L(theta) = (1 - alpha) * T^2 * KL(p_T || q_T) + alpha * CE(y, z_s) + 0.5 * wd * ||W||_F^2
+
+    `kl_sample_weights` (optional, shape `(n_samples,)`, values in `[0, 1]`) scales the KL term per
+    training sample, e.g. from `teacher_kl_sample_weights` to drop the soft target on samples the
+    teacher misclassifies (#43). `None` keeps the unweighted objective exactly.
 
     Uses a scoped `np.random.default_rng(seed)` (never mutating global RNG state) and selects
     the best checkpoint on `(X_val, y_val)` when validation data is supplied.
@@ -95,6 +161,14 @@ def distill_kl_student(
         raise ValueError(f"alpha must be in [0, 1], got {alpha}.")
     if len(hidden_sizes) < 1:
         raise ValueError("hidden_sizes must have at least one hidden layer.")
+
+    w_kl: np.ndarray | None = None
+    if kl_sample_weights is not None:
+        w_kl = np.asarray(kl_sample_weights, dtype=np.float32).reshape(-1)
+        if w_kl.shape[0] != np.asarray(X_tr).shape[0]:
+            raise ValueError("kl_sample_weights must have one weight per training sample.")
+        if not np.all(np.isfinite(w_kl)) or np.any(w_kl < 0.0) or np.any(w_kl > 1.0):
+            raise ValueError("kl_sample_weights must be finite and in [0, 1].")
 
     rng = np.random.default_rng(seed)
     X_f = np.asarray(X_tr, dtype=np.float32)
@@ -156,6 +230,8 @@ def distill_kl_student(
             # Soft-target gradient: d/dz_s [T^2 * KL(p_T || q_T)] = T * (softmax(z_s / T) - p_T)
             q_soft = softmax(z_out / np.float32(temperature)).astype(np.float32)
             grad_kl = np.float32(temperature) * (q_soft - pt_b)
+            if w_kl is not None:
+                grad_kl = grad_kl * w_kl[idx_b][:, None]
 
             # Hard-label gradient: d/dz_s [CE(y, z_s)] = softmax(z_s) - one_hot(y)
             q_hard = softmax(z_out).astype(np.float32)
@@ -165,9 +241,12 @@ def distill_kl_student(
             dz = ((np.float32(1.0 - alpha) * grad_kl) + (np.float32(alpha) * grad_ce)) / np.float32(bsz)
 
             # Track batch loss
-            kl_val = kl_divergence_soft_targets(
-                teacher_logits_tr[idx_b], z_out, temperature
-            )
+            if w_kl is None:
+                kl_val = kl_divergence_soft_targets(
+                    teacher_logits_tr[idx_b], z_out, temperature
+                )
+            else:
+                kl_val = _weighted_kl(teacher_logits_tr[idx_b], z_out, temperature, w_kl[idx_b])
             log_q1 = _log_softmax(z_out)
             ce_val = float(-np.mean(log_q1[np.arange(len(idx_b)), yb]))
             epoch_loss_sum += ((1.0 - alpha) * kl_val + alpha * ce_val) * bsz
