@@ -74,6 +74,26 @@ Each seed `s in 0..9` independently splits `scikit-learn` digits (`1,797` `8x8` 
 - **1D Residual Spectral Conv/MLP (`SpectralResNet1D`)**: On translation-structured 40-point `mnist1d` waveforms, moving from a flat MLP (`0.5484`) to `SpectralResNet1D` (`39,146` params, `156.6 KB` fp32 -> `21.7 KB` packed `4-bit` `WHT+GPTQ W4A8`) lifts test accuracy to **`0.9352 +- 0.0057`**.
 - **Random vs Temporal Split (`--smoke-distill`, `#36`)**: On 10-batch `uci_gas_sensor_drift` (`seed 0`), random splitting across all 36 months gives `0.9925` (`KL+CE` / `4-bit MSE`), hiding chronological drift; `split_mode="temporal"` (early batches `train`/`val`, later aging batches `test`) exposes the real drift drop to `0.7285` (`KL+CE`) / `0.7219` (`4-bit MSE`).
 
+## Wave 8 GPU 3-Seed Receipt (`benchmarks/results/wave8_real10_gpu.json`)
+
+Archived receipt from `scripts/train_real10_gpu.py --device cuda --seeds 0,1,2` (`schema_version = lab-feet-wave8-gpu/v1`, `NVIDIA L40S`, `torch 2.11.0+cu128`, `smoke = false`, `total_wall_time_s = 1675.4063`, `max_peak_vram_mb = 650.65`). Values are test accuracy `mean +- std` (population `std`) over seeds `0, 1, 2`, copied from `datasets_3seed.<dataset_id>`; per-seed values are in each `per_seed` list:
+
+| Dataset (`dataset_id`) | `MultiScaleSpectralTeacher1D` FP32 (Random) | `EdgeMLP` WHT+GPTQ `W4A8` (Random) | `SpectralStudent1D` WHT+GPTQ `W4A8` (Random) | `EdgeMLP` ONNX `qlinear` Top-1 Agreement | Temporal Split (Teacher / `EdgeMLP W4A8`) |
+|---|---:|---:|---:|---:|---:|
+| `mnist1d` | `0.9902 +- 0.0020` | `0.6007 +- 0.0136` | `0.9677 +- 0.0038` | `0.9245 +- 0.0690` | *(no batches)* |
+| `uci_gas_sensor_drift` | `0.9956 +- 0.0011` | `0.9951 +- 0.0005` | `0.9910 +- 0.0009` | `0.9901 +- 0.0107` | `0.7658 +- 0.0199` / `0.7743 +- 0.0065` |
+| `uci_har_inertial` | `0.9828 +- 0.0106` | `0.9701 +- 0.0115` | `0.9570 +- 0.0205` | `0.9858 +- 0.0076` | *(no batches)* |
+| `cwru_bearing_vibration` | `0.9792 +- 0.0033` | `0.9776 +- 0.0031` | `0.9498 +- 0.0157` | `0.9626 +- 0.0165` | `0.5000 +- 0.0000` / `0.5000 +- 0.0000` |
+| `uci_hydraulic_vibration` | `0.5054 +- 0.0218` | `0.4982 +- 0.0150` | `0.5085 +- 0.0062` | `0.9294 +- 0.0743` | `0.5082 +- 0.0000` / `0.5059 +- 0.0006` |
+| `sers_bacteria_raman_2026` | `0.9222 +- 0.0157` | `0.9111 +- 0.0416` | `0.8889 +- 0.0685` | `0.9889 +- 0.0157` | `0.4815 +- 0.0729` / `0.4907 +- 0.0131` |
+| `ethanol_nir_spectroscopy` | `0.7958 +- 0.0494` | `0.7951 +- 0.0423` | `0.7465 +- 0.0683` | `0.9627 +- 0.0473` | `0.7133 +- 0.0198` / `0.7133 +- 0.0152` |
+| `olive_oil_ftir` | `0.9333 +- 0.0000` | `0.8556 +- 0.0157` | `0.8445 +- 0.0314` | `0.9667 +- 0.0272` | `0.9111 +- 0.0157` / `0.8778 +- 0.0157` |
+| `coffee_ftir` | `1.0000 +- 0.0000` | `0.9762 +- 0.0337` | `0.7857 +- 0.0583` | `0.9881 +- 0.0168` | `1.0000 +- 0.0000` / `1.0000 +- 0.0000` |
+| `meat_ftir` | `0.9833 +- 0.0236` | `1.0000 +- 0.0000` | `0.9278 +- 0.0797` | `0.9778 +- 0.0157` | `0.9611 +- 0.0157` / `0.9778 +- 0.0314` |
+
+- **`mnist1d` headline**: `SpectralStudent1D` (`37,530` params, `21,120 B` packed `4-bit`) WHT+GPTQ `W4A8` reaches `0.9677 +- 0.0038` (per seed `0.971`, `0.9696`, `0.9624`) vs `0.9902 +- 0.0020` for the `661,122`-param FP32 teacher (per seed `0.993`, `0.9888`, `0.9888`).
+- **Consistency check**: `tests/test_wave8_gpu_receipt.py` (stdlib `json` only) verifies the receipt keys against the script's payload and that every stored `mean`, `std`, `min`, and `max` agrees with its `per_seed` list within rounding.
+
 ## Real 36-Month Gas-Sensor Drift Abstention (`--smoke-drift`, `#36`)
 
 Evaluated on the full `uci_gas_sensor_drift` archive (`9,989,262 B`, SHA-256 `91e8f466f202...`; `13,910` samples, `128` MOX features, `6` classes, trained & calibrated strictly on **Batch 1** and tested across chronological **Batches 2..10**). All score baselines (`MSP` = `1 - max softmax`, Hendrycks & Gimpel 2017; `Energy` = `-logsumexp(logits)`, Liu et al. NeurIPS 2020) are calibrated to match the 5-gate monitor's **`4.49%`** Batch-1 calibration abstain rate, alongside unlabeled Test-Time Batch Normalization + Conformal Risk Control (`TTN+CRC`):
