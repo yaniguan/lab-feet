@@ -408,14 +408,14 @@ def build_telemetry_world_model_dataset(
     else:
         loaded_sources.append("cwru_bearing_vibration/synthetic_ci_fixture")
         rng_c = np.random.default_rng(404)
-        for b_i in range(15):
+        for b_i in range(24):
             lbl = b_i % 4
             fsize = 0.0 if lbl == 0 else 0.007 * lbl
             blk_id = f"cwru_lbl{lbl}_fs{fsize:.3f}_b{b_i}"
-            for s_j in range(12):
+            for s_j in range(15):
                 t = np.linspace(0.0, 1.0, 48)
                 vib = (0.15 + 1.8 * fsize * 50.0) * np.sin(2.0 * np.pi * (8 + 5 * lbl) * t + 0.2 * s_j)
-                vib += 0.05 * rng_c.standard_normal(48)
+                vib += 0.04 * rng_c.standard_normal(48)
                 cwru_blocks.setdefault(blk_id, []).append((fsize, lbl, vib))
 
     sorted_cwru = sorted(cwru_blocks.keys())

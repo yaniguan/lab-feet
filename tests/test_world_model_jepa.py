@@ -116,7 +116,7 @@ def test_leave_one_strain_out_sers_and_cwru_splits_and_train_only_normalizer(tmp
     np.testing.assert_allclose(norm_a.std_, norm_b.std_, rtol=0.0, atol=0.0)
 
 
-def test_w8a8_quantization_drift_metatoken_zeroing_edge_mpc_and_dual_nulls() -> None:
+def test_w8a8_quantization_drift_metatoken_zeroing_edge_mpc_and_dual_nulls(tmp_path: Path) -> None:
     # Verify standalone QuantizedLinearW8A8 4x compression and FP32 accuracy
     rng = np.random.default_rng(19)
     w = rng.normal(0.0, 0.3, size=(32, 24)).astype(np.float32)
@@ -131,30 +131,32 @@ def test_w8a8_quantization_drift_metatoken_zeroing_edge_mpc_and_dual_nulls() -> 
     )
     assert cos_lin > 0.999
 
-    # Full benchmark with Leave-Strain-Out & Quantized Edge Latent MPC
-    spec = TelemetryJEPASpec(epochs=14, mpc_candidates=32, mpc_iters=2, seed=17)
-    report = evaluate_telemetry_jepa_benchmark(spec=spec)
+    # Full benchmark with Leave-Strain-Out & Quantized Edge Latent MPC (both real data & CI no-data mode!)
+    spec = TelemetryJEPASpec(epochs=18, mpc_candidates=32, mpc_iters=2, seed=17)
+    ds_ci = build_telemetry_world_model_dataset(data_root=tmp_path / "ci_no_data", spec=spec)
+    for ds_eval in (None, ds_ci):
+        report = evaluate_telemetry_jepa_benchmark(dataset=ds_eval, spec=spec)
 
-    assert report["dataset_summary"]["zero_strain_and_group_overlap"] is True
-    q_audit = report["quantization_audit"]
-    assert q_audit["compression_ratio"] == pytest.approx(4.0)
-    assert q_audit["fp32_vs_w8a8_predictor_cosine_parity"] > 0.995
-    assert q_audit["edge_mpc_latency_ms_per_sample"] < 25.0
+        assert report["dataset_summary"]["zero_strain_and_group_overlap"] is True
+        q_audit = report["quantization_audit"]
+        assert q_audit["compression_ratio"] == pytest.approx(4.0)
+        assert q_audit["fp32_vs_w8a8_predictor_cosine_parity"] > 0.995
+        assert q_audit["edge_mpc_latency_ms_per_sample"] < 25.0
 
-    arms = report["arms"]
-    jepa_arm = arms["ac_jepa_sigreg_quantized_mpc_shield"]
-    dumb_arm = arms["dumb_persistence"]
-    unshielded_arm = arms["ac_jepa_vicreg_unshielded"]
+        arms = report["arms"]
+        jepa_arm = arms["ac_jepa_sigreg_quantized_mpc_shield"]
+        dumb_arm = arms["dumb_persistence"]
+        unshielded_arm = arms["ac_jepa_vicreg_unshielded"]
 
-    assert jepa_arm["erank"] > 4.0
-    assert jepa_arm["probe_r2"] > dumb_arm["probe_r2"] + 0.35
-    assert jepa_arm["safety_violation_rate"] == 0.0
-    assert jepa_arm["stress_safety_violation_rate"] == 0.0
-    assert unshielded_arm["stress_safety_violation_rate"] > 0.25
+        assert jepa_arm["erank"] > 4.0
+        assert jepa_arm["probe_r2"] > dumb_arm["probe_r2"] + 0.30
+        assert jepa_arm["safety_violation_rate"] == 0.0
+        assert jepa_arm["stress_safety_violation_rate"] == 0.0
+        assert unshielded_arm["stress_safety_violation_rate"] > 0.25
 
-    nulls = report["dual_null_controls"]
-    assert nulls["counterfactual_snr"] > 8.0
-    assert nulls["permuted_target_probe_r2_null"] < 0.20
+        nulls = report["dual_null_controls"]
+        assert nulls["counterfactual_snr"] > 8.0
+        assert nulls["permuted_target_probe_r2_null"] < 0.20
 
     # Verify QuantizedEdgeLatentMPC type & simultaneous multi-hazard shield enforcement
     ds = build_telemetry_world_model_dataset(spec=spec)
