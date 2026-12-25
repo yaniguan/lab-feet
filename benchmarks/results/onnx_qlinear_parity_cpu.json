@@ -1,0 +1,1478 @@
+{
+  "issue": 48,
+  "split": "random",
+  "student": {
+    "kind": "EdgeMLP same-trainer CE (CPU)",
+    "hidden_sizes": [
+      96,
+      64
+    ],
+    "epochs": 150
+  },
+  "quantizer": "quantize_edge_mlp_wht_gptq bits=4, W4A8",
+  "python": "3.13.5",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "datasets": {
+    "mnist1d": {
+      "w4a8_acc": {
+        "mean": 0.6511,
+        "min": 0.6464,
+        "max": 0.654,
+        "per_seed": [
+          0.654,
+          0.6464,
+          0.6528
+        ]
+      },
+      "exporter_current": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.6511,
+          "min": 0.6464,
+          "max": 0.654,
+          "per_seed": [
+            0.654,
+            0.6464,
+            0.6528
+          ]
+        },
+        "graph_is_forward_int8": true,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "exporter_legacy": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 0.9615,
+          "min": 0.9208,
+          "max": 0.983,
+          "per_seed": [
+            0.983,
+            0.9808,
+            0.9208
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.6467,
+          "min": 0.6408,
+          "max": 0.652,
+          "per_seed": [
+            0.652,
+            0.6408,
+            0.6472
+          ]
+        },
+        "graph_is_forward_int8": false,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "n_test": 1000,
+          "w4a8_acc": 0.654,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 17948,
+            "onnx_proto_bytes": 36581,
+            "qlinear_test_acc": 0.654,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.654,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 17948,
+            "onnx_proto_bytes": 36211,
+            "qlinear_test_acc": 0.652,
+            "qlinear_top1_agreement_with_w4a8": 0.983,
+            "py_graph_test_acc": 0.652,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 1,
+          "n_test": 1250,
+          "w4a8_acc": 0.6464,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 17948,
+            "onnx_proto_bytes": 36581,
+            "qlinear_test_acc": 0.6464,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.6464,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 17948,
+            "onnx_proto_bytes": 36211,
+            "qlinear_test_acc": 0.6408,
+            "qlinear_top1_agreement_with_w4a8": 0.9808,
+            "py_graph_test_acc": 0.6408,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 2,
+          "n_test": 1250,
+          "w4a8_acc": 0.6528,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 17948,
+            "onnx_proto_bytes": 36581,
+            "qlinear_test_acc": 0.6528,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.6528,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 17948,
+            "onnx_proto_bytes": 36211,
+            "qlinear_test_acc": 0.6472,
+            "qlinear_top1_agreement_with_w4a8": 0.9208,
+            "py_graph_test_acc": 0.6472,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        }
+      ]
+    },
+    "uci_gas_sensor_drift": {
+      "w4a8_acc": {
+        "mean": 0.9922,
+        "min": 0.9905,
+        "max": 0.9937,
+        "per_seed": [
+          0.9937,
+          0.9925,
+          0.9905
+        ]
+      },
+      "exporter_current": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.9922,
+          "min": 0.9905,
+          "max": 0.9937,
+          "per_seed": [
+            0.9937,
+            0.9925,
+            0.9905
+          ]
+        },
+        "graph_is_forward_int8": true,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "exporter_legacy": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 0.9986,
+          "min": 0.9977,
+          "max": 0.9994,
+          "per_seed": [
+            0.9977,
+            0.9986,
+            0.9994
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.9918,
+          "min": 0.9902,
+          "max": 0.9934,
+          "per_seed": [
+            0.9919,
+            0.9934,
+            0.9902
+          ]
+        },
+        "graph_is_forward_int8": false,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "n_test": 3478,
+          "w4a8_acc": 0.9937,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44860,
+            "onnx_proto_bytes": 90433,
+            "qlinear_test_acc": 0.9937,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9937,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44860,
+            "onnx_proto_bytes": 90063,
+            "qlinear_test_acc": 0.9919,
+            "qlinear_top1_agreement_with_w4a8": 0.9977,
+            "py_graph_test_acc": 0.9919,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 1,
+          "n_test": 3478,
+          "w4a8_acc": 0.9925,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44860,
+            "onnx_proto_bytes": 90433,
+            "qlinear_test_acc": 0.9925,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9925,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44860,
+            "onnx_proto_bytes": 90063,
+            "qlinear_test_acc": 0.9934,
+            "qlinear_top1_agreement_with_w4a8": 0.9986,
+            "py_graph_test_acc": 0.9934,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 2,
+          "n_test": 3478,
+          "w4a8_acc": 0.9905,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44860,
+            "onnx_proto_bytes": 90433,
+            "qlinear_test_acc": 0.9905,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9905,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44860,
+            "onnx_proto_bytes": 90063,
+            "qlinear_test_acc": 0.9902,
+            "qlinear_top1_agreement_with_w4a8": 0.9994,
+            "py_graph_test_acc": 0.9902,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        }
+      ]
+    },
+    "uci_har_inertial": {
+      "w4a8_acc": {
+        "mean": 0.9564,
+        "min": 0.9298,
+        "max": 0.9705,
+        "per_seed": [
+          0.9298,
+          0.9689,
+          0.9705
+        ]
+      },
+      "exporter_current": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.9564,
+          "min": 0.9298,
+          "max": 0.9705,
+          "per_seed": [
+            0.9298,
+            0.9689,
+            0.9705
+          ]
+        },
+        "graph_is_forward_int8": true,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "exporter_legacy": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 0.9941,
+          "min": 0.9938,
+          "max": 0.9946,
+          "per_seed": [
+            0.9939,
+            0.9946,
+            0.9938
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.9565,
+          "min": 0.9315,
+          "max": 0.9705,
+          "per_seed": [
+            0.9315,
+            0.9674,
+            0.9705
+          ]
+        },
+        "graph_is_forward_int8": false,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "n_test": 2947,
+          "w4a8_acc": 0.9298,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44860,
+            "onnx_proto_bytes": 90433,
+            "qlinear_test_acc": 0.9298,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9298,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44860,
+            "onnx_proto_bytes": 90063,
+            "qlinear_test_acc": 0.9315,
+            "qlinear_top1_agreement_with_w4a8": 0.9939,
+            "py_graph_test_acc": 0.9315,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 1,
+          "n_test": 2575,
+          "w4a8_acc": 0.9689,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44860,
+            "onnx_proto_bytes": 90433,
+            "qlinear_test_acc": 0.9689,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9689,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44860,
+            "onnx_proto_bytes": 90063,
+            "qlinear_test_acc": 0.9674,
+            "qlinear_top1_agreement_with_w4a8": 0.9946,
+            "py_graph_test_acc": 0.9674,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 2,
+          "n_test": 2575,
+          "w4a8_acc": 0.9705,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44860,
+            "onnx_proto_bytes": 90433,
+            "qlinear_test_acc": 0.9705,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9705,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44860,
+            "onnx_proto_bytes": 90063,
+            "qlinear_test_acc": 0.9705,
+            "qlinear_top1_agreement_with_w4a8": 0.9938,
+            "py_graph_test_acc": 0.9705,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        }
+      ]
+    },
+    "cwru_bearing_vibration": {
+      "w4a8_acc": {
+        "mean": 0.9734,
+        "min": 0.9706,
+        "max": 0.9765,
+        "per_seed": [
+          0.9732,
+          0.9706,
+          0.9765
+        ]
+      },
+      "exporter_current": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.9734,
+          "min": 0.9706,
+          "max": 0.9765,
+          "per_seed": [
+            0.9732,
+            0.9706,
+            0.9765
+          ]
+        },
+        "graph_is_forward_int8": true,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "exporter_legacy": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 0.9901,
+          "min": 0.989,
+          "max": 0.9906,
+          "per_seed": [
+            0.9906,
+            0.989,
+            0.9906
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.9714,
+          "min": 0.9677,
+          "max": 0.9752,
+          "per_seed": [
+            0.9712,
+            0.9677,
+            0.9752
+          ]
+        },
+        "graph_is_forward_int8": false,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "n_test": 5447,
+          "w4a8_acc": 0.9732,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 10508,
+            "onnx_proto_bytes": 21739,
+            "qlinear_test_acc": 0.9732,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9732,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 10508,
+            "onnx_proto_bytes": 21369,
+            "qlinear_test_acc": 0.9712,
+            "qlinear_top1_agreement_with_w4a8": 0.9906,
+            "py_graph_test_acc": 0.9712,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 1,
+          "n_test": 5447,
+          "w4a8_acc": 0.9706,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 10508,
+            "onnx_proto_bytes": 21739,
+            "qlinear_test_acc": 0.9706,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9706,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 10508,
+            "onnx_proto_bytes": 21369,
+            "qlinear_test_acc": 0.9677,
+            "qlinear_top1_agreement_with_w4a8": 0.989,
+            "py_graph_test_acc": 0.9677,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 2,
+          "n_test": 5447,
+          "w4a8_acc": 0.9765,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 10508,
+            "onnx_proto_bytes": 21739,
+            "qlinear_test_acc": 0.9765,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9765,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 10508,
+            "onnx_proto_bytes": 21369,
+            "qlinear_test_acc": 0.9752,
+            "qlinear_top1_agreement_with_w4a8": 0.9906,
+            "py_graph_test_acc": 0.9752,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        }
+      ]
+    },
+    "uci_hydraulic_vibration": {
+      "w4a8_acc": {
+        "mean": 0.9964,
+        "min": 0.9946,
+        "max": 0.9982,
+        "per_seed": [
+          0.9946,
+          0.9964,
+          0.9982
+        ]
+      },
+      "exporter_current": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.9964,
+          "min": 0.9946,
+          "max": 0.9982,
+          "per_seed": [
+            0.9946,
+            0.9964,
+            0.9982
+          ]
+        },
+        "graph_is_forward_int8": true,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "exporter_legacy": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.9964,
+          "min": 0.9946,
+          "max": 0.9982,
+          "per_seed": [
+            0.9946,
+            0.9964,
+            0.9982
+          ]
+        },
+        "graph_is_forward_int8": false,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "n_test": 552,
+          "w4a8_acc": 0.9946,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 23660,
+            "onnx_proto_bytes": 48047,
+            "qlinear_test_acc": 0.9946,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9946,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 23660,
+            "onnx_proto_bytes": 47677,
+            "qlinear_test_acc": 0.9946,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9946,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 1,
+          "n_test": 552,
+          "w4a8_acc": 0.9964,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 23660,
+            "onnx_proto_bytes": 48047,
+            "qlinear_test_acc": 0.9964,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9964,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 23660,
+            "onnx_proto_bytes": 47677,
+            "qlinear_test_acc": 0.9964,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9964,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 2,
+          "n_test": 552,
+          "w4a8_acc": 0.9982,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 23660,
+            "onnx_proto_bytes": 48047,
+            "qlinear_test_acc": 0.9982,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9982,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 23660,
+            "onnx_proto_bytes": 47677,
+            "qlinear_test_acc": 0.9982,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9982,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        }
+      ]
+    },
+    "sers_bacteria_raman_2026": {
+      "w4a8_acc": {
+        "mean": 0.9,
+        "min": 0.8667,
+        "max": 0.9333,
+        "per_seed": [
+          0.9333,
+          0.9,
+          0.8667
+        ]
+      },
+      "exporter_current": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.9,
+          "min": 0.8667,
+          "max": 0.9333,
+          "per_seed": [
+            0.9333,
+            0.9,
+            0.8667
+          ]
+        },
+        "graph_is_forward_int8": true,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "exporter_legacy": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 0.9667,
+          "min": 0.9333,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            0.9333,
+            0.9667
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.9111,
+          "min": 0.9,
+          "max": 0.9333,
+          "per_seed": [
+            0.9333,
+            0.9,
+            0.9
+          ]
+        },
+        "graph_is_forward_int8": false,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "n_test": 30,
+          "w4a8_acc": 0.9333,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44980,
+            "onnx_proto_bytes": 90652,
+            "qlinear_test_acc": 0.9333,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9333,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44980,
+            "onnx_proto_bytes": 90282,
+            "qlinear_test_acc": 0.9333,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9333,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 1,
+          "n_test": 30,
+          "w4a8_acc": 0.9,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44980,
+            "onnx_proto_bytes": 90652,
+            "qlinear_test_acc": 0.9,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44980,
+            "onnx_proto_bytes": 90282,
+            "qlinear_test_acc": 0.9,
+            "qlinear_top1_agreement_with_w4a8": 0.9333,
+            "py_graph_test_acc": 0.9,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 2,
+          "n_test": 30,
+          "w4a8_acc": 0.8667,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44980,
+            "onnx_proto_bytes": 90652,
+            "qlinear_test_acc": 0.8667,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.8667,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44980,
+            "onnx_proto_bytes": 90282,
+            "qlinear_test_acc": 0.9,
+            "qlinear_top1_agreement_with_w4a8": 0.9667,
+            "py_graph_test_acc": 0.9,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        }
+      ]
+    },
+    "ethanol_nir_spectroscopy": {
+      "w4a8_acc": {
+        "mean": 0.8423,
+        "min": 0.742,
+        "max": 0.8964,
+        "per_seed": [
+          0.742,
+          0.8964,
+          0.8884
+        ]
+      },
+      "exporter_current": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.8423,
+          "min": 0.742,
+          "max": 0.8964,
+          "per_seed": [
+            0.742,
+            0.8964,
+            0.8884
+          ]
+        },
+        "graph_is_forward_int8": true,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "exporter_legacy": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 0.9555,
+          "min": 0.8845,
+          "max": 0.994,
+          "per_seed": [
+            0.994,
+            0.988,
+            0.8845
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.8257,
+          "min": 0.74,
+          "max": 0.8924,
+          "per_seed": [
+            0.74,
+            0.8924,
+            0.8446
+          ]
+        },
+        "graph_is_forward_int8": false,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "n_test": 500,
+          "w4a8_acc": 0.742,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44780,
+            "onnx_proto_bytes": 90287,
+            "qlinear_test_acc": 0.742,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.742,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44780,
+            "onnx_proto_bytes": 89917,
+            "qlinear_test_acc": 0.74,
+            "qlinear_top1_agreement_with_w4a8": 0.994,
+            "py_graph_test_acc": 0.74,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 1,
+          "n_test": 251,
+          "w4a8_acc": 0.8964,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44780,
+            "onnx_proto_bytes": 90287,
+            "qlinear_test_acc": 0.8964,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.8964,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44780,
+            "onnx_proto_bytes": 89917,
+            "qlinear_test_acc": 0.8924,
+            "qlinear_top1_agreement_with_w4a8": 0.988,
+            "py_graph_test_acc": 0.8924,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 2,
+          "n_test": 251,
+          "w4a8_acc": 0.8884,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44780,
+            "onnx_proto_bytes": 90287,
+            "qlinear_test_acc": 0.8884,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.8884,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44780,
+            "onnx_proto_bytes": 89917,
+            "qlinear_test_acc": 0.8446,
+            "qlinear_top1_agreement_with_w4a8": 0.8845,
+            "py_graph_test_acc": 0.8446,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        }
+      ]
+    },
+    "olive_oil_ftir": {
+      "w4a8_acc": {
+        "mean": 0.9,
+        "min": 0.8,
+        "max": 0.9667,
+        "per_seed": [
+          0.9667,
+          0.9333,
+          0.8
+        ]
+      },
+      "exporter_current": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.9,
+          "min": 0.8,
+          "max": 0.9667,
+          "per_seed": [
+            0.9667,
+            0.9333,
+            0.8
+          ]
+        },
+        "graph_is_forward_int8": true,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "exporter_legacy": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.9,
+          "min": 0.8,
+          "max": 0.9667,
+          "per_seed": [
+            0.9667,
+            0.9333,
+            0.8
+          ]
+        },
+        "graph_is_forward_int8": false,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "n_test": 30,
+          "w4a8_acc": 0.9667,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44780,
+            "onnx_proto_bytes": 90287,
+            "qlinear_test_acc": 0.9667,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9667,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44780,
+            "onnx_proto_bytes": 89917,
+            "qlinear_test_acc": 0.9667,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9667,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 1,
+          "n_test": 15,
+          "w4a8_acc": 0.9333,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44780,
+            "onnx_proto_bytes": 90287,
+            "qlinear_test_acc": 0.9333,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9333,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44780,
+            "onnx_proto_bytes": 89917,
+            "qlinear_test_acc": 0.9333,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.9333,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 2,
+          "n_test": 15,
+          "w4a8_acc": 0.8,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44780,
+            "onnx_proto_bytes": 90287,
+            "qlinear_test_acc": 0.8,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.8,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44780,
+            "onnx_proto_bytes": 89917,
+            "qlinear_test_acc": 0.8,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.8,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        }
+      ]
+    },
+    "coffee_ftir": {
+      "w4a8_acc": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "exporter_current": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "onnx_acc": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "graph_is_forward_int8": true,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "exporter_legacy": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 0.9643,
+          "min": 0.9286,
+          "max": 1.0,
+          "per_seed": [
+            0.9643,
+            0.9286,
+            1.0
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.9643,
+          "min": 0.9286,
+          "max": 1.0,
+          "per_seed": [
+            0.9643,
+            0.9286,
+            1.0
+          ]
+        },
+        "graph_is_forward_int8": false,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "n_test": 28,
+          "w4a8_acc": 1.0,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44700,
+            "onnx_proto_bytes": 90141,
+            "qlinear_test_acc": 1.0,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 1.0,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44700,
+            "onnx_proto_bytes": 89771,
+            "qlinear_test_acc": 0.9643,
+            "qlinear_top1_agreement_with_w4a8": 0.9643,
+            "py_graph_test_acc": 0.9643,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 1,
+          "n_test": 14,
+          "w4a8_acc": 1.0,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44700,
+            "onnx_proto_bytes": 90141,
+            "qlinear_test_acc": 1.0,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 1.0,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44700,
+            "onnx_proto_bytes": 89771,
+            "qlinear_test_acc": 0.9286,
+            "qlinear_top1_agreement_with_w4a8": 0.9286,
+            "py_graph_test_acc": 0.9286,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 2,
+          "n_test": 14,
+          "w4a8_acc": 1.0,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44700,
+            "onnx_proto_bytes": 90141,
+            "qlinear_test_acc": 1.0,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 1.0,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44700,
+            "onnx_proto_bytes": 89771,
+            "qlinear_test_acc": 1.0,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 1.0,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        }
+      ]
+    },
+    "meat_ftir": {
+      "w4a8_acc": {
+        "mean": 0.9833,
+        "min": 0.95,
+        "max": 1.0,
+        "per_seed": [
+          0.95,
+          1.0,
+          1.0
+        ]
+      },
+      "exporter_current": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.9833,
+          "min": 0.95,
+          "max": 1.0,
+          "per_seed": [
+            0.95,
+            1.0,
+            1.0
+          ]
+        },
+        "graph_is_forward_int8": true,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "exporter_legacy": {
+        "onnx_top1_agreement_with_w4a8": {
+          "mean": 0.9889,
+          "min": 0.9667,
+          "max": 1.0,
+          "per_seed": [
+            0.9667,
+            1.0,
+            1.0
+          ]
+        },
+        "onnx_acc": {
+          "mean": 0.9944,
+          "min": 0.9833,
+          "max": 1.0,
+          "per_seed": [
+            0.9833,
+            1.0,
+            1.0
+          ]
+        },
+        "graph_is_forward_int8": false,
+        "ort_executed": true,
+        "ort_py_allclose": true
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "n_test": 60,
+          "w4a8_acc": 0.95,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44740,
+            "onnx_proto_bytes": 90214,
+            "qlinear_test_acc": 0.95,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 0.95,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44740,
+            "onnx_proto_bytes": 89844,
+            "qlinear_test_acc": 0.9833,
+            "qlinear_top1_agreement_with_w4a8": 0.9667,
+            "py_graph_test_acc": 0.9833,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 1,
+          "n_test": 30,
+          "w4a8_acc": 1.0,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44740,
+            "onnx_proto_bytes": 90214,
+            "qlinear_test_acc": 1.0,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 1.0,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44740,
+            "onnx_proto_bytes": 89844,
+            "qlinear_test_acc": 1.0,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 1.0,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        },
+        {
+          "seed": 2,
+          "n_test": 30,
+          "w4a8_acc": 1.0,
+          "exporter_current": {
+            "opset": 21,
+            "lft1_total_bytes": 44740,
+            "onnx_proto_bytes": 90214,
+            "qlinear_test_acc": 1.0,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 1.0,
+            "graph_is_forward_int8": true,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          },
+          "exporter_legacy": {
+            "opset": 21,
+            "lft1_total_bytes": 44740,
+            "onnx_proto_bytes": 89844,
+            "qlinear_test_acc": 1.0,
+            "qlinear_top1_agreement_with_w4a8": 1.0,
+            "py_graph_test_acc": 1.0,
+            "graph_is_forward_int8": false,
+            "ort_executed": true,
+            "ort_py_allclose": true
+          }
+        }
+      ]
+    }
+  },
+  "summary": {
+    "min_agreement_current": 1.0,
+    "min_agreement_legacy": 0.8845,
+    "current_meets_0_99_everywhere": true,
+    "onnx_acc_ge_w4a8_acc_everywhere": true
+  },
+  "wall_seconds": 1767.1
+}

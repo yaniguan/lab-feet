@@ -258,8 +258,10 @@ def test_step3_end_to_end_synthetic_data_w8a8_onnx_and_ood_closed_loop(tmp_path:
 
     op_types = [node["op_type"] for node in bundle.onnx_qlinear_graph["nodes"]]
     assert "QuantizeLinear" in op_types
-    assert "QLinearMatMul" in op_types
     assert "MatMulInteger" in op_types
+    # Statically calibrated clips -> the qlinear graph is the forward_int8 function (#48), with no
+    # extra QLinearMatMul requantization of hidden pre-bias outputs.
+    assert "QLinearMatMul" not in op_types
 
     # Validate binary ONNX ModelProto with onnx + onnxruntime when installed (required on Ubuntu CI)
     has_ort = importlib.util.find_spec("onnxruntime") is not None
@@ -268,6 +270,7 @@ def test_step3_end_to_end_synthetic_data_w8a8_onnx_and_ood_closed_loop(tmp_path:
         assert has_ort and has_onnx
 
     py_qlin_out = evaluate_quantized_graph(bundle.onnx_qlinear_graph, X_ood_norm)
+    assert np.array_equal(py_qlin_out, bundle.w8a8_model.forward_int8(X_ood_norm))
     if has_onnx:
         import onnx
 

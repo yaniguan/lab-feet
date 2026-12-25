@@ -32,6 +32,7 @@ TOP_LEVEL_KEYS = {
     "max_peak_vram_mb",
     "datasets_3seed",
     "uci_gas_sensor_drift_abstention",
+    "annotations",
 }
 DATASET_KEYS = {
     "dataset_id",
@@ -43,11 +44,13 @@ DATASET_KEYS = {
     "archive_bytes",
     "raw_sha256",
     "has_temporal_drift_batches",
+    "batch_split_kind",
     "seeds",
     "random_split",
 }
 SPLIT_KEYS = {
     "splits",
+    "majority_class_baseline",
     "front_end",
     "wall_time_s_total",
     "peak_vram_mb_max",
@@ -70,6 +73,7 @@ METRIC_PATHS = [
     ("spectral_student1d", "wht_gptq_w4a8_acc"),
     ("spectral_student1d", "head_onnx_qlinear_top1_agreement"),
     ("best_w4a8_student_acc",),
+    ("majority_class_baseline",),
 ]
 # Per-seed values and aggregates are each rounded to 4 decimals from unrounded inputs.
 MEAN_TOL = 1.5e-4
@@ -179,3 +183,19 @@ def test_drift_abstention_block(receipt: dict[str, Any]) -> None:
     for variant in ("full_128d_948B", "compact_32d_276B"):
         batches = drift[variant]["drift_batches"]
         assert [b["batch_id"] for b in batches] == list(range(2, 11))
+
+
+def test_majority_baselines_match_per_seed_details_and_near_majority_rows_are_annotated(
+    receipt: dict[str, Any],
+) -> None:
+    """#46: every split carries its majority-class baseline; a teacher within 2 points of it is flagged."""
+    annotations = receipt["annotations"]
+    for ds_id, split_name, summary in _iter_splits(receipt):
+        per_seed = [d["majority_class_baseline"] for d in summary["per_seed_details"]]
+        assert summary["majority_class_baseline"]["per_seed"] == per_seed, (ds_id, split_name)
+        teacher = summary["teacher_multiscale_fp32"]["test_acc"]["mean"]
+        if teacher <= summary["majority_class_baseline"]["mean"] + 0.02:
+            assert ds_id in annotations or f"{ds_id}.{split_name}" in annotations, (ds_id, split_name)
+    assert receipt["datasets_3seed"]["cwru_bearing_vibration"]["batch_split_kind"] == "severity_extrapolation"
+    assert receipt["datasets_3seed"]["uci_hydraulic_vibration"]["batch_split_kind"] == "cooler_regime"
+    assert receipt["datasets_3seed"]["uci_gas_sensor_drift"]["batch_split_kind"] == "chronological"

@@ -58,41 +58,87 @@ Each seed `s in 0..9` independently splits `scikit-learn` digits (`1,797` `8x8` 
 
 `lab_feet.datasets` (`OPEN_EDGE_DATASETS`) registers **10 commercial-safe SPDX-gated public sensor, vibration, gas-drift, Raman, NIR, and FT-IR datasets** with **pinned SHA-256 digests and exact archive byte sizes** (raising `DatasetIntegrityError` on mismatch unless `allow_unverified_sha256=True`). Results below are `mean` (`+- std`) test accuracies over 3 seeds (`0, 1, 2`):
 
-| Dataset (`dataset_id`) | Shape (`N x d`, `C`) | License | Teacher FP32 (Random) | Same-Trainer CE (Random) | KL+CE FP32 (Random) | `4-bit` WHT+GPTQ `W4A8` (Random) | Temporal Split (`KL+CE` / `4b-WHT`) | `SpectralResNet1D` `39.1k` `4-bit W4A8` |
-|---|---|---|---:|---:|---:|---:|---:|---:|
-| [`mnist1d`](https://github.com/greydanus/mnist1d) | `5,000 x 40` (10) | Apache-2.0 | `0.5891 +- 0.0120` | `0.5587 +- 0.0118` | `0.5484 +- 0.0077` | `0.5464` | *(no batches)* | **`0.9352 +- 0.0057`** |
-| [`uci_gas_sensor_drift`](https://archive.ics.uci.edu/dataset/224/gas+sensor+array+drift+dataset) | `13,910 x 128` (6, 10b) | CC-BY-4.0 | `0.9929 +- 0.0015` | `0.9929 +- 0.0005` | `0.9927 +- 0.0011` | `0.9920` | `0.7286` / `0.7224` | — |
-| [`uci_har_inertial`](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones) | `10,299 x 561` (6) | CC-BY-4.0 | `0.9690 +- 0.0189` | `0.9689 +- 0.0193` | `0.9685 +- 0.0209` | `0.9671` | *(no batches)* | — |
-| [`cwru_bearing_vibration`](https://huggingface.co/datasets/odysseywt/CWRU) | `21,786 x 17` (4, 5b) | MIT | `0.9772 +- 0.0005` | `0.9728 +- 0.0035` | `0.9717 +- 0.0004` | `0.9424` | `0.5000` / `0.6663` | — |
-| [`uci_hydraulic_vibration`](https://archive.ics.uci.edu/dataset/447/condition+monitoring+of+hydraulic+systems) | `2,205 x 60` (4, 3b) | CC-BY-4.0 | `0.4976 +- 0.0162` | `0.5024 +- 0.0148` | `0.5109 +- 0.0039` | `0.5199` | `0.5082` / `0.5082` | — |
-| [`sers_bacteria_raman_2026`](https://github.com/erkankaratas-eng/sers-gna-bacteria) | `117 x 1,215` (9, 3b) | MIT | `0.9111 +- 0.0416` | `0.8889 +- 0.0567` | `0.8778 +- 0.0157` | `0.8778` | `0.3796` / `0.3704` | `0.7444 +- 0.0685` |
-| [`ethanol_nir_spectroscopy`](https://zenodo.org/records/11190985) | `1,004 x 1,751` (4, 2b) | CC-BY-4.0 | `0.4827 +- 0.0391` | `0.7738 +- 0.0955` | `0.5584 +- 0.0548` | `0.5558` | `0.4873` / `0.4880` | `0.4116 +- 0.0132` |
-| [`olive_oil_ftir`](https://www.timeseriesclassification.com/description.php?Dataset=OliveOil) | `60 x 570` (4, 2b) | CC-BY-4.0 | `0.9333 +- 0.0000` | `0.8556 +- 0.0416` | `0.8667 +- 0.0544` | `0.8667` | `0.8889` / `0.8889` | `0.8000 +- 0.1088` |
-| [`coffee_ftir`](https://www.timeseriesclassification.com/description.php?Dataset=Coffee) | `56 x 286` (2, 2b) | CC-BY-4.0 | `0.9405 +- 0.0168` | `0.9405 +- 0.0168` | `0.9762 +- 0.0337` | `0.9762` | `0.9762` / `0.9643` | `0.7262 +- 0.1606` |
-| [`meat_ftir`](https://www.timeseriesclassification.com/description.php?Dataset=Meat) | `120 x 448` (3, 2b) | CC-BY-4.0 | `0.9667 +- 0.0471` | `0.9556 +- 0.0628` | `0.9667 +- 0.0471` | `0.9722` | `0.9167` / `0.9278` | `0.8944 +- 0.1057` |
+| Dataset (`dataset_id`) | Shape (`N x d`, `C`) | License | Majority Class (Random) | Teacher FP32 (Random) | Same-Trainer CE (Random) | KL+CE FP32 (Random) | `4-bit` WHT+GPTQ `W4A8` (Random) | Batch Split Kind | Batch Split (`KL+CE` / `4b-WHT` / Majority) | `SpectralResNet1D` `39.1k` `4-bit W4A8` |
+|---|---|---|---:|---:|---:|---:|---:|---|---:|---:|
+| [`mnist1d`](https://github.com/greydanus/mnist1d) | `5,000 x 40` (10) | Apache-2.0 | `0.1020` | `0.5891 +- 0.0120` | `0.5587 +- 0.0118` | `0.5484 +- 0.0077` | `0.5464` | — | *(no batches)* | **`0.9352 +- 0.0057`** |
+| [`uci_gas_sensor_drift`](https://archive.ics.uci.edu/dataset/224/gas+sensor+array+drift+dataset) | `13,910 x 128` (6, 10b) | CC-BY-4.0 | `0.2165` | `0.9929 +- 0.0015` | `0.9929 +- 0.0005` | `0.9927 +- 0.0011` | `0.9920` | chronological | `0.7286` / `0.7224` / `0.1722` | — |
+| [`uci_har_inertial`](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones) | `10,299 x 561` (6) | CC-BY-4.0 | `0.1865` | `0.9690 +- 0.0189` | `0.9689 +- 0.0193` | `0.9685 +- 0.0209` | `0.9671` | — | *(no batches)* | — |
+| [`cwru_bearing_vibration`](https://huggingface.co/datasets/odysseywt/CWRU) | `21,786 x 17` (4, 5b) | MIT | `0.3795` | `0.9769 +- 0.0004` | `0.9745 +- 0.0030` | `0.9720 +- 0.0021` | `0.9364` | fault-size severity extrapolation | `0.5000` / `0.6663` / `0.5000` (near majority) | — |
+| [`uci_hydraulic_vibration`](https://archive.ics.uci.edu/dataset/447/condition+monitoring+of+hydraulic+systems) | `2,205 x 60` (4, 3b) | CC-BY-4.0 | `0.5109` | `0.9921 +- 0.0031` | `0.9910 +- 0.0053` | `0.9922 +- 0.0034` | `0.9873` | cooler-condition regime | `0.5387` / `0.5014` / `0.5082` (near majority) | — |
+| [`sers_bacteria_raman_2026`](https://github.com/erkankaratas-eng/sers-gna-bacteria) | `117 x 1,215` (9, 3b) | MIT | `0.1333` | `0.9111 +- 0.0416` | `0.8889 +- 0.0567` | `0.8778 +- 0.0157` | `0.8778` | per-strain acquisition order | `0.3796` / `0.3704` / `0.1111` | `0.7444 +- 0.0685` |
+| [`ethanol_nir_spectroscopy`](https://zenodo.org/records/11190985) | `1,004 x 1,751` (4, 2b) | CC-BY-4.0 | `0.2513` | `0.4827 +- 0.0391` | `0.7738 +- 0.0955` | `0.5584 +- 0.0548` | `0.5558` | archive TRAIN/TEST | `0.4873` / `0.4880` / `0.2520` | `0.4116 +- 0.0132` |
+| [`olive_oil_ftir`](https://www.timeseriesclassification.com/description.php?Dataset=OliveOil) | `60 x 570` (4, 2b) | CC-BY-4.0 | `0.4000` | `0.9333 +- 0.0000` | `0.8556 +- 0.0416` | `0.8667 +- 0.0544` | `0.8667` | archive TRAIN/TEST | `0.8889` / `0.8889` / `0.4000` | `0.8000 +- 0.1088` |
+| [`coffee_ftir`](https://www.timeseriesclassification.com/description.php?Dataset=Coffee) | `56 x 286` (2, 2b) | CC-BY-4.0 | `0.5119` | `0.9405 +- 0.0168` | `0.9405 +- 0.0168` | `0.9762 +- 0.0337` | `0.9762` | archive TRAIN/TEST | `0.9762` / `0.9643` / `0.5357` | `0.7262 +- 0.1606` |
+| [`meat_ftir`](https://www.timeseriesclassification.com/description.php?Dataset=Meat) | `120 x 448` (3, 2b) | CC-BY-4.0 | `0.3333` | `0.9667 +- 0.0471` | `0.9556 +- 0.0628` | `0.9667 +- 0.0471` | `0.9722` | archive TRAIN/TEST | `0.9167` / `0.9278` / `0.3333` | `0.8944 +- 0.1057` |
 
+- **Majority-class baselines and batch split kinds (`#46`)**: "Majority" is the accuracy of the best constant predictor on the same test split (`majority_class_baseline`); splits whose teacher is within 2 points of it are flagged in the JSON (`teacher_within_2pts_of_majority`) and marked "near majority" here. Only `uci_gas_sensor_drift` batches are chronological; the other batch splits hold out a fault size, a cooler regime, a per-strain acquisition tertile or the archive's TEST file (`OpenEdgeDataset.batch_split_kind`).
+- **`uci_hydraulic_vibration` input (`#46`)**: the pump-vibration channel `VS1` carries no valve information (every model sat at the `0.5109` majority rate). The parser now uses 30 two-second means of pressure `PS1` (100 Hz) and 30 of volume flow `FS1` (10 Hz), still `60` features, which lifts the random-split teacher to `0.9921 +- 0.0031` (per seed `0.9891`, `0.9909`, `0.9964`). Holding out the 3 % cooler regime remains near majority (teacher `0.5228`, balanced accuracy `0.2873`).
+- **`cwru_bearing_vibration` severity extrapolation (`#46`)**: the batch split tests only on `0.028` in faults (`467` samples each of classes 1 and 2). Teacher and `KL+CE` predict class 2 for every sample on all 3 seeds (per-class recall `0 / 1`, balanced accuracy `0.5000`), so the `0.5000` is a collapse, not a drift measurement. Per-class recall and confusion matrices are stored per split in the JSON (`scripts/bench_real_datasets.py` regenerates rows).
 - **1D Residual Spectral Conv/MLP (`SpectralResNet1D`)**: On translation-structured 40-point `mnist1d` waveforms, moving from a flat MLP (`0.5484`) to `SpectralResNet1D` (`39,146` params, `156.6 KB` fp32 -> `21.7 KB` packed `4-bit` `WHT+GPTQ W4A8`) lifts test accuracy to **`0.9352 +- 0.0057`**.
-- **Random vs Temporal Split (`--smoke-distill`, `#36`)**: On 10-batch `uci_gas_sensor_drift` (`seed 0`), random splitting across all 36 months gives `0.9925` (`KL+CE` / `4-bit MSE`), hiding chronological drift; `split_mode="temporal"` (early batches `train`/`val`, later aging batches `test`) exposes the real drift drop to `0.7285` (`KL+CE`) / `0.7219` (`4-bit MSE`).
+- **Random vs Chronological Split (`--smoke-distill`, `#36`)**: On 10-batch `uci_gas_sensor_drift` (`seed 0`), random splitting across all 36 months gives `0.9925` (`KL+CE` / `4-bit MSE`), hiding chronological drift; `split_mode="temporal"` (early batches `train`/`val`, later aging batches `test`) exposes the real drift drop to `0.7285` (`KL+CE`) / `0.7219` (`4-bit MSE`).
+
+## Teacher-Quality Distillation Gating (`benchmarks/results/distill_gating.json`, `#43`, `#49`)
+
+`scripts/bench_distill_gating.py` trains six arms with the same student and trainer on random splits of all 10 open datasets (5 seeds for `ethanol_nir_spectroscopy`, 3 elsewhere): same-trainer `CE`, fixed `KL+CE` (`alpha = 0.25`, `T = 4`), `dataset_gate` (`KL+CE` unless the teacher scores below a CE student on an inner gate split carved from train, then `CE`), per-sample KL masking (`sample_mask`, `sample_mask_conf`) and a small `(alpha, T)` grid tuned on the inner split. A missing archive now aborts the run unless `--allow-skip` is passed, and `skipped` stores only the dataset id and exception type. Mean test accuracy (`wall_seconds = 1234.0`, CPU):
+
+| Dataset | Seeds | Majority | Teacher | CE | KL+CE | `dataset_gate` (CE picks) | `sample_mask` | `sample_mask_conf` | `tuned` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `mnist1d` | 3 | `0.1020` | `0.5913` | `0.5587` | `0.5555` | `0.5603` (1/3) | `0.5555` | `0.5582` | `0.5609` |
+| `uci_gas_sensor_drift` | 3 | `0.2165` | `0.9899` | `0.9905` | `0.9901` | `0.9901` (0/3) | `0.9902` | `0.9904` | `0.9903` |
+| `uci_har_inertial` | 3 | `0.1865` | `0.9644` | `0.9655` | `0.9626` | `0.9635` (1/3) | `0.9626` | `0.9653` | `0.9644` |
+| `cwru_bearing_vibration` | 3 | `0.3795` | `0.9715` | `0.9696` | `0.9685` | `0.9684` (1/3) | `0.9683` | `0.9684` | `0.9680` |
+| `uci_hydraulic_vibration` | 3 | `0.5109` | `0.9921` | `0.9910` | `0.9922` | `0.9946` (2/3) | `0.9922` | `0.9915` | `0.9909` |
+| `sers_bacteria_raman_2026` | 3 | `0.1333` | `0.9111` | `0.8889` | `0.8889` | `0.8778` (1/3) | `0.8889` | `0.8778` | `0.9000` |
+| `olive_oil_ftir` | 3 | `0.4000` | `0.9333` | `0.8556` | `0.8667` | `0.8667` (0/3) | `0.8667` | `0.8667` | `0.8778` |
+| `coffee_ftir` | 3 | `0.5119` | `0.9405` | `0.9405` | `0.9762` | `0.9643` (1/3) | `0.9762` | `0.9762` | `0.9286` |
+| `meat_ftir` | 3 | `0.3333` | `0.9667` | `0.9556` | `0.9667` | `0.9667` (0/3) | `0.9667` | `0.9667` | `0.9722` |
+| **`ethanol_nir_spectroscopy`** | 5 | `0.2512` | `0.4705` | `0.7862` | `0.5470` | `0.7862` (5/5) | `0.6674` | `0.6666` | `0.6199` |
+
+- **Weak-teacher dataset (`ethanol_nir_spectroscopy`)**: the teacher (`0.4705`) loses to CE (`0.7862`) by about 0.3, and fixed `KL+CE` costs `0.2392`. `dataset_gate` picks CE on all 5 seeds and matches CE exactly. The inner-split comparison alone is not enough here: it scores a proxy teacher refit on the inner split (gate-split accuracy `0.6612`-`0.7438`), while the teacher that actually produces the soft targets underfits its own training data (train accuracy `0.5033`-`0.6279`, sklearn stops it early). Against the CE student's gate accuracy (`0.7160`-`0.7934`) the proxy alone would keep KD on 1 of 5 seeds. The gate now caps the teacher score at the distillation teacher's training accuracy (`dataset_level_kd_gate(..., teacher_train_acc=...)`); the cap fires on all 5 ethanol seeds and on no other dataset (`gate.teacher_bound_by_train_acc`).
+- **Other datasets**: `dataset_gate` is within `0.005` of the better of CE and `KL+CE` on 7 of 9 datasets. It misses on `coffee_ftir` (`-0.0119`) and `sers_bacteria_raman_2026` (`-0.0111`), in each case one test sample on one seed (28 and 30 test samples), from the unchanged inner-split comparison.
+- **Pooled (32 runs)**: `dataset_gate` vs CE `8 / 17 / 7` (win / tie / loss, mean diff `+0.0034`); `KL+CE` vs CE `12 / 5 / 15` (`-0.0325`), driven by ethanol. Per-sample masking does not rescue ethanol (`sample_mask` `0.6674`). `success_criteria` in the JSON records these checks.
 
 ## Wave 8 GPU 3-Seed Receipt (`benchmarks/results/wave8_real10_gpu.json`)
 
 Archived receipt from `scripts/train_real10_gpu.py --device cuda --seeds 0,1,2` (`schema_version = lab-feet-wave8-gpu/v1`, `NVIDIA L40S`, `torch 2.11.0+cu128`, `smoke = false`, `total_wall_time_s = 1675.4063`, `max_peak_vram_mb = 650.65`). Values are test accuracy `mean +- std` (population `std`) over seeds `0, 1, 2`, copied from `datasets_3seed.<dataset_id>`; per-seed values are in each `per_seed` list:
 
-| Dataset (`dataset_id`) | `MultiScaleSpectralTeacher1D` FP32 (Random) | `EdgeMLP` WHT+GPTQ `W4A8` (Random) | `SpectralStudent1D` WHT+GPTQ `W4A8` (Random) | `EdgeMLP` ONNX `qlinear` Top-1 Agreement | Temporal Split (Teacher / `EdgeMLP W4A8`) |
-|---|---:|---:|---:|---:|---:|
-| `mnist1d` | `0.9902 +- 0.0020` | `0.6007 +- 0.0136` | `0.9677 +- 0.0038` | `0.9245 +- 0.0690` | *(no batches)* |
-| `uci_gas_sensor_drift` | `0.9956 +- 0.0011` | `0.9951 +- 0.0005` | `0.9910 +- 0.0009` | `0.9901 +- 0.0107` | `0.7658 +- 0.0199` / `0.7743 +- 0.0065` |
-| `uci_har_inertial` | `0.9828 +- 0.0106` | `0.9701 +- 0.0115` | `0.9570 +- 0.0205` | `0.9858 +- 0.0076` | *(no batches)* |
-| `cwru_bearing_vibration` | `0.9792 +- 0.0033` | `0.9776 +- 0.0031` | `0.9498 +- 0.0157` | `0.9626 +- 0.0165` | `0.5000 +- 0.0000` / `0.5000 +- 0.0000` |
-| `uci_hydraulic_vibration` | `0.5054 +- 0.0218` | `0.4982 +- 0.0150` | `0.5085 +- 0.0062` | `0.9294 +- 0.0743` | `0.5082 +- 0.0000` / `0.5059 +- 0.0006` |
-| `sers_bacteria_raman_2026` | `0.9222 +- 0.0157` | `0.9111 +- 0.0416` | `0.8889 +- 0.0685` | `0.9889 +- 0.0157` | `0.4815 +- 0.0729` / `0.4907 +- 0.0131` |
-| `ethanol_nir_spectroscopy` | `0.7958 +- 0.0494` | `0.7951 +- 0.0423` | `0.7465 +- 0.0683` | `0.9627 +- 0.0473` | `0.7133 +- 0.0198` / `0.7133 +- 0.0152` |
-| `olive_oil_ftir` | `0.9333 +- 0.0000` | `0.8556 +- 0.0157` | `0.8445 +- 0.0314` | `0.9667 +- 0.0272` | `0.9111 +- 0.0157` / `0.8778 +- 0.0157` |
-| `coffee_ftir` | `1.0000 +- 0.0000` | `0.9762 +- 0.0337` | `0.7857 +- 0.0583` | `0.9881 +- 0.0168` | `1.0000 +- 0.0000` / `1.0000 +- 0.0000` |
-| `meat_ftir` | `0.9833 +- 0.0236` | `1.0000 +- 0.0000` | `0.9278 +- 0.0797` | `0.9778 +- 0.0157` | `0.9611 +- 0.0157` / `0.9778 +- 0.0314` |
+| Dataset (`dataset_id`) | Majority Class (Random) | `MultiScaleSpectralTeacher1D` FP32 (Random) | `EdgeMLP` WHT+GPTQ `W4A8` (Random) | `SpectralStudent1D` WHT+GPTQ `W4A8` (Random) | `EdgeMLP` ONNX `qlinear` Top-1 Agreement (pre-`#48` exporter) | Batch Split (Teacher / `EdgeMLP W4A8` / Majority) |
+|---|---:|---:|---:|---:|---:|---:|
+| `mnist1d` | `0.1020` | `0.9902 +- 0.0020` | `0.6007 +- 0.0136` | `0.9677 +- 0.0038` | `0.9245 +- 0.0690` | *(no batches)* |
+| `uci_gas_sensor_drift` | `0.2165` | `0.9956 +- 0.0011` | `0.9951 +- 0.0005` | `0.9910 +- 0.0009` | `0.9901 +- 0.0107` | `0.7658 +- 0.0199` / `0.7743 +- 0.0065` / `0.1722` |
+| `uci_har_inertial` | `0.1865` | `0.9828 +- 0.0106` | `0.9701 +- 0.0115` | `0.9570 +- 0.0205` | `0.9858 +- 0.0076` | *(no batches)* |
+| `cwru_bearing_vibration` | `0.3795` | `0.9792 +- 0.0033` | `0.9776 +- 0.0031` | `0.9498 +- 0.0157` | `0.9626 +- 0.0165` | `0.5000 +- 0.0000` / `0.5000 +- 0.0000` / `0.5000` (near majority) |
+| `uci_hydraulic_vibration` (VS1 input, stale) | `0.5109` | `0.5054 +- 0.0218` | `0.4982 +- 0.0150` | `0.5085 +- 0.0062` | `0.9294 +- 0.0743` | `0.5082 +- 0.0000` / `0.5059 +- 0.0006` / `0.5082` (near majority) |
+| `sers_bacteria_raman_2026` | `0.1333` | `0.9222 +- 0.0157` | `0.9111 +- 0.0416` | `0.8889 +- 0.0685` | `0.9889 +- 0.0157` | `0.4815 +- 0.0729` / `0.4907 +- 0.0131` / `0.1111` |
+| `ethanol_nir_spectroscopy` | `0.2513` | `0.7958 +- 0.0494` | `0.7951 +- 0.0423` | `0.7465 +- 0.0683` | `0.9627 +- 0.0473` | `0.7133 +- 0.0198` / `0.7133 +- 0.0152` / `0.2520` |
+| `olive_oil_ftir` | `0.4000` | `0.9333 +- 0.0000` | `0.8556 +- 0.0157` | `0.8445 +- 0.0314` | `0.9667 +- 0.0272` | `0.9111 +- 0.0157` / `0.8778 +- 0.0157` / `0.4000` |
+| `coffee_ftir` | `0.5119` | `1.0000 +- 0.0000` | `0.9762 +- 0.0337` | `0.7857 +- 0.0583` | `0.9881 +- 0.0168` | `1.0000 +- 0.0000` / `1.0000 +- 0.0000` / `0.5357` |
+| `meat_ftir` | `0.3333` | `0.9833 +- 0.0236` | `1.0000 +- 0.0000` | `0.9278 +- 0.0797` | `0.9778 +- 0.0157` | `0.9611 +- 0.0157` / `0.9778 +- 0.0314` / `0.3333` |
 
 - **`mnist1d` headline**: `SpectralStudent1D` (`37,530` params, `21,120 B` packed `4-bit`) WHT+GPTQ `W4A8` reaches `0.9677 +- 0.0038` (per seed `0.971`, `0.9696`, `0.9624`) vs `0.9902 +- 0.0020` for the `661,122`-param FP32 teacher (per seed `0.993`, `0.9888`, `0.9888`).
+- **Stale rows and columns (`annotations` in the receipt)**: the `uci_hydraulic_vibration` row was trained on the VS1-only input and is at the majority-class rate in every column; the parser now uses PS1+FS1 (`#46`) and that row has not been rerun on GPU (the CPU table above has the regenerated numbers). The ONNX agreement column was measured with the pre-`#48` exporter (see the ONNX parity section below). Majority-class baselines were backfilled from labels only (`python scripts/train_real10_gpu.py --add-label-baselines benchmarks/results/wave8_real10_gpu.json`).
 - **Consistency check**: `tests/test_wave8_gpu_receipt.py` (stdlib `json` only) verifies the receipt keys against the script's payload and that every stored `mean`, `std`, `min`, and `max` agrees with its `per_seed` list within rounding.
+
+## ONNX `qlinear` = `forward_int8` (`benchmarks/results/onnx_qlinear_parity_cpu.json`, `#48`)
+
+The `qlinear` exporter used to derive its own input scales (`max(p99.9 * 1.15, max * 1.02) / 127`) and re-quantize every hidden pre-bias matmul output through `QLinearMatMul` before the bias, so the exported graph and the benchmarked `forward_int8` path were different functions (Wave 8 agreement as low as `0.8243`). For models with static calibrated clips (`calibrated_act_clip_max`), `export_quantized_graph(..., operator_mode="qlinear")` now emits per layer `Clip(+-clip)` -> `QuantizeLinear(clip / 127)` -> `MatMulInteger` -> `Cast` -> `Mul(x_scale * w_scale)` -> `Add(bias)` (-> `Relu`), the same arithmetic as `forward_int8`; ORT logits match it bit for bit on the digits tests (`tests/test_onnx_qlinear_forward_int8.py`, within one output LSB required). Models without static clips keep the calibrated `QLinearMatMul` path. `verify_onnx_qlinear_parity` re-attaches the clips after the `LFT1` round trip (LFT1 stores weights only), and the microduck W8A8 policy now calibrates its clips on the full validation range (OOD action `R^2` `0.9702` for both `forward_int8` and ONNX).
+
+`scripts/check_onnx_qlinear_parity.py` re-checks the Wave 8 `EdgeMLP` path on CPU: same random splits and edge features, `quantize_edge_mlp_wht_gptq` `W4A8`, ORT vs `forward_int8` top-1 agreement, 3 seeds. The students are CPU same-trainer CE students (the GPU KD students are not stored), so only the agreement columns are comparable with the GPU receipt (`wall_seconds = 1767.1`):
+
+| Dataset | CPU `EdgeMLP` `W4A8` Acc | Legacy exporter: ORT agreement (min) | Current exporter: ORT agreement (min) | Current: ONNX Acc | Wave 8 GPU receipt agreement (pre-`#48`, min) |
+|---|---:|---:|---:|---:|---:|
+| `mnist1d` | `0.6511` | `0.9615` (`0.9208`) | `1.0000` (`1.0000`) | `0.6511` | `0.8270` |
+| `uci_gas_sensor_drift` | `0.9922` | `0.9986` (`0.9977`) | `1.0000` (`1.0000`) | `0.9922` | `0.9750` |
+| `uci_har_inertial` | `0.9564` | `0.9941` (`0.9938`) | `1.0000` (`1.0000`) | `0.9564` | `0.9803` |
+| `cwru_bearing_vibration` | `0.9734` | `0.9901` (`0.9890`) | `1.0000` (`1.0000`) | `0.9734` | `0.9508` |
+| `uci_hydraulic_vibration` | `0.9964` | `1.0000` (`1.0000`) | `1.0000` (`1.0000`) | `0.9964` | `0.8243` |
+| `sers_bacteria_raman_2026` | `0.9000` | `0.9667` (`0.9333`) | `1.0000` (`1.0000`) | `0.9000` | `0.9667` |
+| `ethanol_nir_spectroscopy` | `0.8423` | `0.9555` (`0.8845`) | `1.0000` (`1.0000`) | `0.8423` | `0.8960` |
+| `olive_oil_ftir` | `0.9000` | `1.0000` (`1.0000`) | `1.0000` (`1.0000`) | `0.9000` | `0.9333` |
+| `coffee_ftir` | `1.0000` | `0.9643` (`0.9286`) | `1.0000` (`1.0000`) | `1.0000` | `0.9643` |
+| `meat_ftir` | `0.9833` | `0.9889` (`0.9667`) | `1.0000` (`1.0000`) | `0.9833` | `0.9667` |
+
+- Minimum agreement over all 30 dataset-seed pairs: current exporter `1.0000`, legacy exporter `0.8845`; ONNX accuracy equals `W4A8` accuracy everywhere. The GPU receipt's ONNX column has not been rerun.
 
 ## Real 36-Month Gas-Sensor Drift Abstention (`--smoke-drift`, `#36`)
 
@@ -114,6 +160,28 @@ Evaluated on the full `uci_gas_sensor_drift` archive (`9,989,262 B`, SHA-256 `91
 | `Batch 10` | 3,600 | 48.78 | 51.22 | 14.61 | 49.35 | 43.25 | 9.31 | 50.47 | 44.92 | 0.3665 | 0.72 | 48.94 | 50.69 | 0.3234 | 46.36 | 46.00 |
 
 - **Empirical takeaway**: Under gradual multi-year MOX chemical baseline shift without rail saturation, the static 5-gate monitor abstains on only `1.43%–29.19%` of samples and does not improve accepted accuracy on `Batch 5` (`38.37%` vs `45.69%` naive) or `Batch 6` (`50.68%` vs `50.96%`). `MSP` cuts silent errors substantially further on `Batches 6–9` (`11.91%–37.22%`), while unlabeled Test-Time Batch Normalization + Conformal Risk Control (`TTN+CRC`) compensates baseline/gain drift across `Batches 4–9` (`66.00%–88.08%` accepted accuracy).
+
+## Causal Streaming TTN on Label-Blocked Gas Drift (`benchmarks/results/streaming_ttn_gas_drift.json`, `#42`, `#47`)
+
+`scripts/replay_streaming_ttn.py` replays drift Batches `2..10` through the same int4 classifier and TTN+CRC threshold as above, but with the causal `StreamingTTN` normalizer instead of whole-batch statistics, in **file order** and **shuffled within each batch**. The raw batch files are blocked by label (`Dataset/batch6.dat` runs: `2x23, 1x264, 2x100, 3x110, 4x29, 5x140, 6x9, 1x250, 2x451, 5x466, 6x458`), which is also how a bench instrument measures. A plain window or EMA sitting inside a 466-sample run of one class reads that class's mean as drift and subtracts it. Two label-shift robust modes use the classifier's prediction on the normalized sample:
+
+- `class_ema`: one int16 EMA of `x - source_class_mean[c_hat]` per predicted class; the drift offset is the average over classes seen (category-balanced, after RoTTA, CVPR 2023).
+- `balanced_window`: `k` samples with at most `ceil(k / C)` per predicted class (prediction-balanced reservoir, after NOTE, NeurIPS 2022).
+
+Batch 6 accepted accuracy % (best setting per mode by file order, `freeze_on_safe_hold = False`; SRAM is the fixed-point state):
+
+| Setting | `full_128d` SRAM | `full_128d` File | `full_128d` Shuffled | `mcu_32d` SRAM | `mcu_32d` File | `mcu_32d` Shuffled |
+|---|---:|---:|---:|---:|---:|---:|
+| No TTN (`no_ttn_crc`) | 0 B | 56.19 | 56.19 | 0 B | 40.07 | 40.07 |
+| Full-batch TTN+CRC (non-causal reference) | — | 88.08 | 88.08 | — | 66.39 | 66.39 |
+| `window` k=32 | 8,194 B | 55.31 | 87.43 | 2,050 B | 36.54 | 50.87 |
+| `ema` rate=0.01 | 514 B | 60.46 | 88.12 | 130 B | 47.05 | 67.84 |
+| `class_ema` rate=0.01 | 1,539 B | **89.28** | **91.49** | 387 B | **72.19** | 63.08 |
+| `class_ema` rate=0.02 | 1,539 B | **91.44** | **90.55** | 387 B | 63.08 | 63.32 |
+| `balanced_window` k=36 | 9,254 B | 83.17 | 87.64 | 2,342 B | 61.37 | 60.04 |
+
+- **What works**: `class_ema` removes the order dependence. In `full_128d` every `class_ema` setting meets the accuracy rule (Batch 6 `>= 69.5` and silent error `<=` naive in all batches) in **both** orders (`settings_meeting_accuracy_rule_in_both_orders_ignoring_sram_budget`), against a best of `60.46` in file order for the plain modes.
+- **What does not (yet)**: no setting meets the full rule *within the 512 B SRAM budget*, so `settings_meeting_success_in_both_orders` is still empty for both `full_128d` and `mcu_32d`. Per-class state for 128 features and 6 classes is `1,539 B`. In `mcu_32d` `class_ema` fits (`387 B`) and meets the rule in file order (`72.19`) but reaches only `63.08` shuffled, below the `69.5` bar and below the non-causal full-batch reference (`66.39`). `balanced_window` needs `k >= 36` to help and does not fit either budget. A plain window of `k = 1` is the identity and was removed from the grid; plain EMA state is `514 B` at 128 features. Full-batch TTN+CRC remains the only drift compensation that fits the 128-feature budget.
 
 ## Bioprocess Batch Operation & Sensor-Drift Telemetry Pipeline (`src/lab_feet/bioprocess_log_pipeline.py`)
 

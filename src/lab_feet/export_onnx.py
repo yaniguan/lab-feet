@@ -136,6 +136,160 @@ def _make_initializer_entry(name: str, dtype_name: str, dims: list[int], raw_byt
     }
 
 
+def _has_static_act_clips(model: QuantizedModel) -> bool:
+    clips = model.calibrated_act_clip_max
+    return (
+        clips is not None
+        and len(clips) == len(model.layers)
+        and all(np.isfinite(c) and float(c) > 0.0 for c in clips)
+    )
+
+
+def _emit_forward_int8_qlinear(
+    model: QuantizedModel,
+    act_op: str | None,
+    initializers: list[dict[str, Any]],
+    nodes: list[dict[str, Any]],
+) -> None:
+    """Append nodes computing exactly `forward_int8` with the model's static per-layer clips (#48).
+
+    Per layer: `Clip(+-clip)` -> `QuantizeLinear(clip / 127)` -> `MatMulInteger` -> `Cast` ->
+    `Mul(x_scale * w_scale)` -> `Add(bias)`, with the activation on hidden layers. The float `Clip`
+    reproduces the symmetric `[-127, 127]` range of `_quantize_activations_int8` (a bare
+    `QuantizeLinear` would saturate at `-128`).
+    """
+    clips = model.calibrated_act_clip_max
+    assert clips is not None
+    initializers.append(
+        _make_initializer_entry("zero_zp_i8", "INT8", [], np.array(0, dtype=np.int8).tobytes())
+    )
+    cur_tensor = "input"
+    n_layers = len(model.layers)
+    for idx, layer in enumerate(model.layers):
+        d_in, d_out = layer.shape
+        is_hidden = idx < n_layers - 1
+        p = f"l{idx}"
+
+        # Same float32 arithmetic as `_quantize_activations_int8`: amax = clip, scale = amax / 127.
+        clip_f32 = np.float32(clips[idx])
+        x_scale_f32 = np.float32(clip_f32 / np.float32(127.0))
+        initializers.append(
+            _make_initializer_entry(f"{p}_clip_lo", "FLOAT", [], np.array(-clip_f32, dtype="<f4").tobytes())
+        )
+        initializers.append(
+            _make_initializer_entry(f"{p}_clip_hi", "FLOAT", [], np.array(clip_f32, dtype="<f4").tobytes())
+        )
+        initializers.append(
+            _make_initializer_entry(f"{p}_x_scale", "FLOAT", [], np.array(x_scale_f32, dtype="<f4").tobytes())
+        )
+        clipped = f"{p}_in_clipped"
+        nodes.append(
+            {
+                "name": f"{p}_clip_input",
+                "op_type": "Clip",
+                "inputs": [cur_tensor, f"{p}_clip_lo", f"{p}_clip_hi"],
+                "outputs": [clipped],
+                "attributes": {},
+            }
+        )
+        x_q = f"{p}_in_q"
+        nodes.append(
+            {
+                "name": f"{p}_quantize_input",
+                "op_type": "QuantizeLinear",
+                "inputs": [clipped, f"{p}_x_scale", "zero_zp_i8"],
+                "outputs": [x_q],
+                "attributes": {},
+            }
+        )
+
+        w_i8 = np.ascontiguousarray(layer.unpack_codes(), dtype=np.int8)
+        initializers.append(_make_initializer_entry(f"{p}_w_i8", "INT8", [d_in, d_out], w_i8.tobytes()))
+        if layer.per_channel:
+            ws_raw = np.ascontiguousarray(layer.scale.reshape(d_out), dtype="<f4").tobytes()
+            ws_dims = [d_out]
+            wzp = (
+                layer.zero_point.reshape(d_out).astype(np.int8)
+                if layer.zero_point is not None
+                else np.zeros(d_out, dtype=np.int8)
+            )
+            wzp_dims = [d_out]
+        else:
+            ws_raw = np.array(float(layer.scale.reshape(-1)[0]), dtype="<f4").tobytes()
+            ws_dims = []
+            wzp_val = int(layer.zero_point.reshape(-1)[0]) if layer.zero_point is not None else 0
+            wzp = np.array(wzp_val, dtype=np.int8)
+            wzp_dims = []
+        initializers.append(_make_initializer_entry(f"{p}_w_scale", "FLOAT", ws_dims, ws_raw))
+        initializers.append(_make_initializer_entry(f"{p}_w_zp", "INT8", wzp_dims, wzp.tobytes()))
+        b_raw = np.ascontiguousarray(layer.bias.reshape(d_out), dtype="<f4").tobytes()
+        initializers.append(_make_initializer_entry(f"{p}_bias", "FLOAT", [d_out], b_raw))
+
+        mm_i32 = f"{p}_mm_i32"
+        nodes.append(
+            {
+                "name": f"{p}_matmul_integer",
+                "op_type": "MatMulInteger",
+                "inputs": [x_q, f"{p}_w_i8", "zero_zp_i8", f"{p}_w_zp"],
+                "outputs": [mm_i32],
+                "attributes": {},
+            }
+        )
+        mm_f32_raw = f"{p}_mm_f32_raw"
+        nodes.append(
+            {
+                "name": f"{p}_cast_acc",
+                "op_type": "Cast",
+                "inputs": [mm_i32],
+                "outputs": [mm_f32_raw],
+                "attributes": {"to": ONNX_FLOAT},
+            }
+        )
+        xw_scale = f"{p}_xw_scale"
+        nodes.append(
+            {
+                "name": f"{p}_mul_xw_scale",
+                "op_type": "Mul",
+                "inputs": [f"{p}_x_scale", f"{p}_w_scale"],
+                "outputs": [xw_scale],
+                "attributes": {},
+            }
+        )
+        mm_f32 = f"{p}_mm_f32"
+        nodes.append(
+            {
+                "name": f"{p}_rescale_acc",
+                "op_type": "Mul",
+                "inputs": [mm_f32_raw, xw_scale],
+                "outputs": [mm_f32],
+                "attributes": {},
+            }
+        )
+        add_out = "logits" if not is_hidden else (f"{p}_pre_act" if act_op is not None else f"{p}_out")
+        nodes.append(
+            {
+                "name": f"{p}_add_bias",
+                "op_type": "Add",
+                "inputs": [mm_f32, f"{p}_bias"],
+                "outputs": [add_out],
+                "attributes": {},
+            }
+        )
+        cur_tensor = add_out
+        if is_hidden and act_op is not None:
+            act_out = f"{p}_act"
+            nodes.append(
+                {
+                    "name": f"{p}_{act_op.lower()}",
+                    "op_type": act_op,
+                    "inputs": [add_out],
+                    "outputs": [act_out],
+                    "attributes": {},
+                }
+            )
+            cur_tensor = act_out
+
+
 def export_quantized_graph(
     model: QuantizedModel,
     *,
@@ -152,8 +306,14 @@ def export_quantized_graph(
         initializers with `DequantizeLinear` (`opset >= 21`) + `MatMul` + `Add` + activation,
         which ONNX Runtime fuses into `DynamicQuantizeMatMul` / `MatMulNBits` SIMD kernels while
         maintaining exact dequantized graph semantics.
-      - `'qlinear'`: Emits static `W8A8` / `WbA8` `QuantizeLinear` + `QLinearMatMul` +
-        `DequantizeLinear` + `Add` + activation nodes using calibrated activation scales.
+      - `'qlinear'`: Emits a static `W8A8` / `WbA8` integer graph. When the model carries
+        `calibrated_act_clip_max` (one positive clip per layer), the graph computes the same function
+        as `QuantizedModel.forward_int8` (#48): every layer quantizes its input once with scale
+        `clip / 127` (`Clip` -> `QuantizeLinear`, symmetric `[-127, 127]`), then runs `MatMulInteger`
+        -> `Cast` -> `Mul(x_scale * w_scale)` -> `Add(bias)` (-> activation on hidden layers). Models
+        without calibrated clips (whose `forward_int8` uses dynamic per-sample scales) fall back to
+        scales calibrated on `X_cal` with hidden `QLinearMatMul` nodes, which add one extra int8
+        rounding of the pre-bias matmul output per hidden layer.
     """
     if opset < 21:
         raise ValueError(f"ONNX INT4 quantized graph export requires opset >= 21, got {opset}.")
@@ -260,8 +420,10 @@ def export_quantized_graph(
                 cur_tensor = act_out
             else:
                 cur_tensor = add_out
+    elif _has_static_act_clips(model) and input_scale is None:
+        _emit_forward_int8_qlinear(model, act_op, initializers, nodes)
     else:
-        # Static integer mode:
+        # Static integer mode without calibrated per-layer clips:
         # - Hidden layers: `QuantizeLinear` -> `QLinearMatMul` (pre-bias calibrated scale & zp) ->
         #   `DequantizeLinear` -> `Add` -> activation -> `QuantizeLinear` (post-activation scale).
         # - Final output layer: `MatMulInteger` (`int8 x int8 -> int32`) -> `Cast` (`FLOAT`) ->
@@ -639,6 +801,10 @@ def evaluate_quantized_graph(graph_spec: dict[str, Any], x: np.ndarray) -> np.nd
             res = np.matmul(ins[0].astype(np.float32), ins[1].astype(np.float32)).astype(np.float32)
         elif op == "Add":
             res = (ins[0].astype(np.float32) + ins[1].astype(np.float32)).astype(np.float32)
+        elif op == "Clip":
+            lo = ins[1].astype(np.float32) if len(ins) >= 2 else np.float32(-np.inf)
+            hi = ins[2].astype(np.float32) if len(ins) >= 3 else np.float32(np.inf)
+            res = np.minimum(np.maximum(ins[0].astype(np.float32), lo), hi).astype(np.float32)
         elif op == "Relu":
             res = np.maximum(ins[0], np.float32(0.0)).astype(np.float32)
         elif op == "Tanh":

@@ -1,11 +1,13 @@
-"""Teacher-quality gating for distillation, benchmark arms (#43).
+"""Teacher-quality gating for distillation, benchmark arms (#43, #49).
 
 Arms, all with the same student architecture and trainer:
 
 - ``ce``: same-trainer CE student (``alpha = 1.0``).
 - ``kl_ce``: the current fixed objective (``alpha = 0.25``, ``T = 4``).
 - ``dataset_gate``: ``kl_ce`` unless the teacher is worse than a CE student on
-  an inner gate split carved from train, in which case ``ce``.
+  an inner gate split carved from train, in which case ``ce``. The teacher score is
+  capped by the distillation teacher's own training accuracy (#49), because the
+  proxy teacher fit on the inner split can converge very differently.
 - ``sample_mask``: ``kl_ce`` with the KL term dropped on training samples the
   teacher misclassifies.
 - ``sample_mask_conf``: as above, scaled by teacher confidence in the label.
@@ -102,7 +104,8 @@ def run_gating_arms(
         if any(g["alpha"] == 1.0 and g["temperature"] == temperature for g in grid_scores) \
         else accuracy(_train(X_in, y_in, t_logits_in, 1.0, temperature), X_gate, y_gate)
     teacher_gate_acc = accuracy(t_in_layers, X_gate, y_gate)
-    gate = dataset_level_kd_gate(teacher_gate_acc, ce_gate_acc, alpha=alpha)
+    teacher_train_acc = float((t_logits_tr.argmax(axis=1) == y_tr).mean())
+    gate = dataset_level_kd_gate(teacher_gate_acc, ce_gate_acc, alpha=alpha, teacher_train_acc=teacher_train_acc)
     best = max(grid_scores, key=lambda g: (g["gate_acc"], -abs(g["alpha"] - alpha)))
 
     arms_layers: dict[str, Any] = {}
@@ -122,7 +125,7 @@ def run_gating_arms(
     out: dict[str, Any] = {
         "seed": int(seed),
         "teacher_test_acc": round(accuracy(t_layers, X_te, y_te), 4),
-        "teacher_train_acc": round(float((t_logits_tr.argmax(axis=1) == y_tr).mean()), 4),
+        "teacher_train_acc": round(teacher_train_acc, 4),
         "gate": gate,
         "tuned_choice": {"alpha": best["alpha"], "temperature": best["temperature"]},
         "grid": grid_scores,
@@ -161,4 +164,64 @@ def summarize(per_run: Sequence[dict[str, Any]], *, tie_eps: float = 0.0) -> dic
     return summary
 
 
-__all__ = ["ARMS", "DEFAULT_GRID", "run_gating_arms", "summarize"]
+def gate_success_criteria(
+    runs_by_dataset: dict[str, Sequence[dict[str, Any]]],
+    *,
+    weak_teacher_dataset: str = "ethanol_nir_spectroscopy",
+    weak_teacher_tol: float = 0.02,
+    other_tol: float = 0.005,
+) -> dict[str, Any]:
+    """Evaluate the #49 success and kill criteria for ``dataset_gate``.
+
+    - On ``weak_teacher_dataset`` the gate must pick CE on most seeds and its mean test accuracy
+      must be within ``weak_teacher_tol`` of the CE arm. If it picks KD on most seeds instead, the
+      kill criterion is triggered (the inner split cannot detect the teacher's deficit).
+    - On every other dataset, the mean ``dataset_gate`` accuracy must be at most ``other_tol``
+      below the better of the CE and KL+CE means.
+    """
+    per_dataset: dict[str, Any] = {}
+    for ds_id, runs in runs_by_dataset.items():
+        n = len(runs)
+        if n == 0:
+            continue
+        means = {
+            arm: float(np.mean([r["arms"][arm]["test_acc"] for r in runs]))
+            for arm in ("ce", "kl_ce", "dataset_gate")
+        }
+        best_ref = max(means["ce"], means["kl_ce"])
+        per_dataset[ds_id] = {
+            "n_runs": n,
+            "gate_selected_ce": int(sum(not r["gate"]["use_kd"] for r in runs)),
+            "mean_teacher_test_acc": round(float(np.mean([r["teacher_test_acc"] for r in runs])), 4),
+            "mean_test_acc": {k: round(v, 4) for k, v in means.items()},
+            "gate_minus_ce": round(means["dataset_gate"] - means["ce"], 4),
+            "gate_minus_best_of_ce_kl_ce": round(means["dataset_gate"] - best_ref, 4),
+        }
+
+    weak: dict[str, Any] | None = None
+    if weak_teacher_dataset in per_dataset:
+        row = per_dataset[weak_teacher_dataset]
+        majority_ce = row["gate_selected_ce"] * 2 > row["n_runs"]
+        weak = {
+            "dataset_id": weak_teacher_dataset,
+            "gate_selected_ce_on_most_seeds": bool(majority_ce),
+            "gate_within_tol_of_ce": bool(abs(row["gate_minus_ce"]) <= weak_teacher_tol),
+            "tol": weak_teacher_tol,
+            "kill_criterion_triggered": not majority_ce,
+        }
+        weak["passed"] = bool(weak["gate_selected_ce_on_most_seeds"] and weak["gate_within_tol_of_ce"])
+
+    others = {k: v for k, v in per_dataset.items() if k != weak_teacher_dataset}
+    failing = sorted(k for k, v in others.items() if v["gate_minus_best_of_ce_kl_ce"] < -other_tol)
+    return {
+        "per_dataset": per_dataset,
+        "weak_teacher": weak,
+        "other_datasets": {
+            "tol": other_tol,
+            "failing": failing,
+            "passed": not failing,
+        },
+    }
+
+
+__all__ = ["ARMS", "DEFAULT_GRID", "gate_success_criteria", "run_gating_arms", "summarize"]

@@ -72,3 +72,97 @@ def test_run_gating_arms_smoke():
     assert out["gate"]["alpha"] in (0.25, 1.0)
     s = summarize([out, out])
     assert s["kl_ce"]["wtl_vs_ce"][0] + s["kl_ce"]["wtl_vs_ce"][1] + s["kl_ce"]["wtl_vs_ce"][2] == 2
+
+
+def test_gate_is_capped_by_distillation_teacher_train_accuracy():
+    """#49: the proxy teacher can look strong on the gate split while the real teacher underfits."""
+    g = dataset_level_kd_gate(0.74, 0.716, alpha=0.25, teacher_train_acc=0.598)
+    assert g["use_kd"] is False and g["alpha"] == 1.0
+    assert g["teacher_bound_by_train_acc"] is True
+    assert "train accuracy" in g["reason"]
+    g = dataset_level_kd_gate(0.9, 0.8, alpha=0.25, teacher_train_acc=1.0)
+    assert g["use_kd"] is True and g["teacher_bound_by_train_acc"] is False
+
+
+def _fake_run(seed, teacher, ce, kl, use_kd):
+    gate = kl if use_kd else ce
+    arms = {a: {"test_acc": kl} for a in ARMS}
+    arms["ce"] = {"test_acc": ce}
+    arms["kl_ce"] = {"test_acc": kl}
+    arms["dataset_gate"] = {"test_acc": gate}
+    return {"seed": seed, "teacher_test_acc": teacher, "gate": {"use_kd": use_kd}, "arms": arms}
+
+
+def test_gate_success_criteria_success_and_kill():
+    from lab_feet.distill_gating import gate_success_criteria
+
+    ok = gate_success_criteria(
+        {
+            "ethanol_nir_spectroscopy": [_fake_run(s, 0.48, 0.78, 0.55, s == 0) for s in range(5)],
+            "mnist1d": [_fake_run(s, 0.59, 0.56, 0.555, True) for s in range(3)],
+        }
+    )
+    assert ok["weak_teacher"]["gate_selected_ce_on_most_seeds"] is True
+    assert ok["per_dataset"]["ethanol_nir_spectroscopy"]["gate_selected_ce"] == 4
+    # 4/5 CE seeds, one KD seed 0.23 below CE -> mean gap 0.046 > 0.02.
+    assert ok["weak_teacher"]["passed"] is False and ok["weak_teacher"]["kill_criterion_triggered"] is False
+    assert ok["other_datasets"]["passed"] is True
+
+    kill = gate_success_criteria(
+        {"ethanol_nir_spectroscopy": [_fake_run(s, 0.48, 0.78, 0.55, True) for s in range(5)]}
+    )
+    assert kill["weak_teacher"]["kill_criterion_triggered"] is True
+
+    bad_other = gate_success_criteria({"meat_ftir": [_fake_run(s, 0.9, 0.95, 0.97, False) for s in range(3)]})
+    assert bad_other["other_datasets"]["failing"] == ["meat_ftir"]
+
+
+def test_bench_script_fails_on_missing_dataset_unless_allow_skip(tmp_path, capsys):
+    import json
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root))
+    import scripts.bench_distill_gating as bench
+
+    empty = tmp_path / "data"
+    empty.mkdir()
+    out = tmp_path / "gating.json"
+    rc = bench.main(["--data-dir", str(empty), "--datasets", "coffee_ftir", "--digits-seeds", "0", "--json-out", str(out)])
+    assert rc == 2 and not out.exists()
+    assert "--allow-skip" in capsys.readouterr().err
+
+    rc = bench.main(
+        ["--data-dir", str(empty), "--datasets", "coffee_ftir", "--digits-seeds", "0", "--allow-skip", "--json-out", str(out)]
+    )
+    assert rc == 0
+    report = json.loads(out.read_text())
+    assert report["skipped"] == {"coffee_ftir": {"error": "FileNotFoundError"}}
+    assert str(tmp_path) not in out.read_text()
+
+
+def test_committed_gating_receipt_has_all_datasets_and_no_local_paths():
+    import json
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "benchmarks" / "results" / "distill_gating.json"
+    text = path.read_text(encoding="utf-8")
+    report = json.loads(text)
+    assert report["skipped"] == {}
+    assert "/workspace" not in text and "/home/" not in text and "\\\\Users" not in text
+    open_ds = set(report["datasets"]) - {"sklearn_digits"}
+    assert len(open_ds) == 10
+    assert report["datasets"]["ethanol_nir_spectroscopy"]["n_seeds"] >= 5
+    crit = report["success_criteria"]
+    assert crit["weak_teacher"]["dataset_id"] == "ethanol_nir_spectroscopy"
+    for ds_id, row in crit["per_dataset"].items():
+        runs = report["datasets"][ds_id]["runs"]
+        assert row["gate_selected_ce"] == sum(not r["gate"]["use_kd"] for r in runs)
+    # README section is generated from this receipt (#49).
+    readme = (path.parents[2] / "README.md").read_text(encoding="utf-8")
+    assert "benchmarks/results/distill_gating.json" in readme
+    eth = report["datasets"]["ethanol_nir_spectroscopy"]["summary"]
+    for arm in ("ce", "kl_ce", "dataset_gate"):
+        assert f"`{eth[arm]['mean_test_acc']:.4f}`" in readme
+    assert crit["weak_teacher"]["passed"] is True

@@ -1,5 +1,8 @@
 {
-  "issue": 43,
+  "issues": [
+    43,
+    49
+  ],
   "datasets": {
     "sklearn_digits": {
       "n_seeds": 10,
@@ -99,6 +102,8 @@
             "ce_student_gate_acc": 0.963,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -183,6 +188,8 @@
             "ce_student_gate_acc": 0.9907,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -267,6 +274,8 @@
             "ce_student_gate_acc": 0.9769,
             "use_kd": false,
             "alpha": 1.0,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher < CE student on gate split; fall back to CE"
           },
           "tuned_choice": {
@@ -351,6 +360,8 @@
             "ce_student_gate_acc": 0.9537,
             "use_kd": false,
             "alpha": 1.0,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher < CE student on gate split; fall back to CE"
           },
           "tuned_choice": {
@@ -435,6 +446,8 @@
             "ce_student_gate_acc": 0.9769,
             "use_kd": false,
             "alpha": 1.0,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher < CE student on gate split; fall back to CE"
           },
           "tuned_choice": {
@@ -519,6 +532,8 @@
             "ce_student_gate_acc": 0.9676,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -603,6 +618,8 @@
             "ce_student_gate_acc": 0.9769,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -687,6 +704,8 @@
             "ce_student_gate_acc": 0.9491,
             "use_kd": false,
             "alpha": 1.0,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher < CE student on gate split; fall back to CE"
           },
           "tuned_choice": {
@@ -771,6 +790,8 @@
             "ce_student_gate_acc": 0.9722,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -855,6 +876,8 @@
             "ce_student_gate_acc": 0.9722,
             "use_kd": false,
             "alpha": 1.0,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher < CE student on gate split; fall back to CE"
           },
           "tuned_choice": {
@@ -934,6 +957,7 @@
     },
     "mnist1d": {
       "n_seeds": 3,
+      "mean_majority_class_baseline": 0.102,
       "summary": {
         "ce": {
           "mean_test_acc": 0.5587,
@@ -1030,6 +1054,8 @@
             "ce_student_gate_acc": 0.5344,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -1104,7 +1130,8 @@
               "wht_gptq_w4a8_test_acc": 0.546
             }
           },
-          "train_capped_to": null
+          "train_capped_to": null,
+          "majority_class_baseline": 0.106
         },
         {
           "seed": 1,
@@ -1115,6 +1142,8 @@
             "ce_student_gate_acc": 0.535,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -1189,7 +1218,8 @@
               "wht_gptq_w4a8_test_acc": 0.5536
             }
           },
-          "train_capped_to": null
+          "train_capped_to": null,
+          "majority_class_baseline": 0.1
         },
         {
           "seed": 2,
@@ -1200,6 +1230,8 @@
             "ce_student_gate_acc": 0.5583,
             "use_kd": false,
             "alpha": 1.0,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher < CE student on gate split; fall back to CE"
           },
           "tuned_choice": {
@@ -1274,12 +1306,14 @@
               "wht_gptq_w4a8_test_acc": 0.5568
             }
           },
-          "train_capped_to": null
+          "train_capped_to": null,
+          "majority_class_baseline": 0.1
         }
       ]
     },
     "uci_gas_sensor_drift": {
       "n_seeds": 3,
+      "mean_majority_class_baseline": 0.2165,
       "summary": {
         "ce": {
           "mean_test_acc": 0.9905,
@@ -1376,6 +1410,8 @@
             "ce_student_gate_acc": 0.99,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -1450,7 +1486,8 @@
               "wht_gptq_w4a8_test_acc": 0.9888
             }
           },
-          "train_capped_to": 4000
+          "train_capped_to": 4000,
+          "majority_class_baseline": 0.2165
         },
         {
           "seed": 1,
@@ -1461,6 +1498,8 @@
             "ce_student_gate_acc": 0.9875,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 0.9992,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -1535,7 +1574,8 @@
               "wht_gptq_w4a8_test_acc": 0.9908
             }
           },
-          "train_capped_to": 4000
+          "train_capped_to": 4000,
+          "majority_class_baseline": 0.2165
         },
         {
           "seed": 2,
@@ -1546,6 +1586,8 @@
             "ce_student_gate_acc": 0.9938,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 0.9998,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -1620,12 +1662,14 @@
               "wht_gptq_w4a8_test_acc": 0.9908
             }
           },
-          "train_capped_to": 4000
+          "train_capped_to": 4000,
+          "majority_class_baseline": 0.2165
         }
       ]
     },
     "cwru_bearing_vibration": {
       "n_seeds": 3,
+      "mean_majority_class_baseline": 0.3795,
       "summary": {
         "ce": {
           "mean_test_acc": 0.9696,
@@ -1722,6 +1766,8 @@
             "ce_student_gate_acc": 0.945,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 0.9905,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -1796,7 +1842,8 @@
               "wht_gptq_w4a8_test_acc": 0.9359
             }
           },
-          "train_capped_to": 4000
+          "train_capped_to": 4000,
+          "majority_class_baseline": 0.3795
         },
         {
           "seed": 1,
@@ -1807,6 +1854,8 @@
             "ce_student_gate_acc": 0.9663,
             "use_kd": false,
             "alpha": 1.0,
+            "teacher_train_acc": 0.9932,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher < CE student on gate split; fall back to CE"
           },
           "tuned_choice": {
@@ -1881,7 +1930,8 @@
               "wht_gptq_w4a8_test_acc": 0.9477
             }
           },
-          "train_capped_to": 4000
+          "train_capped_to": 4000,
+          "majority_class_baseline": 0.3795
         },
         {
           "seed": 2,
@@ -1892,6 +1942,8 @@
             "ce_student_gate_acc": 0.96,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 0.9942,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -1966,279 +2018,289 @@
               "wht_gptq_w4a8_test_acc": 0.9402
             }
           },
-          "train_capped_to": 4000
+          "train_capped_to": 4000,
+          "majority_class_baseline": 0.3795
         }
       ]
     },
     "uci_hydraulic_vibration": {
       "n_seeds": 3,
+      "mean_majority_class_baseline": 0.5109,
       "summary": {
         "ce": {
-          "mean_test_acc": 0.5084,
-          "mean_wht_gptq_w4a8_test_acc": 0.5103,
+          "mean_test_acc": 0.991,
+          "mean_wht_gptq_w4a8_test_acc": 0.9891,
           "wtl_vs_tuned": [
-            0,
-            0,
-            3
+            1,
+            1,
+            1
           ],
-          "mean_diff_vs_tuned": -0.0097
+          "mean_diff_vs_tuned": 0.0
         },
         "kl_ce": {
-          "mean_test_acc": 0.5097,
-          "mean_wht_gptq_w4a8_test_acc": 0.5169,
+          "mean_test_acc": 0.9922,
+          "mean_wht_gptq_w4a8_test_acc": 0.9873,
           "wtl_vs_ce": [
-            1,
+            2,
             0,
-            2
+            1
           ],
           "mean_diff_vs_ce": 0.0012,
           "wtl_vs_tuned": [
-            1,
+            2,
             0,
-            2
+            1
           ],
-          "mean_diff_vs_tuned": -0.0084
+          "mean_diff_vs_tuned": 0.0012
         },
         "dataset_gate": {
-          "mean_test_acc": 0.5018,
-          "mean_wht_gptq_w4a8_test_acc": 0.5091,
+          "mean_test_acc": 0.9946,
+          "mean_wht_gptq_w4a8_test_acc": 0.9915,
           "wtl_vs_ce": [
-            0,
+            1,
             2,
-            1
-          ],
-          "mean_diff_vs_ce": -0.0066,
-          "wtl_vs_tuned": [
-            0,
-            0,
-            3
-          ],
-          "mean_diff_vs_tuned": -0.0163
-        },
-        "sample_mask": {
-          "mean_test_acc": 0.5211,
-          "mean_wht_gptq_w4a8_test_acc": 0.5157,
-          "wtl_vs_ce": [
-            3,
-            0,
             0
           ],
-          "mean_diff_vs_ce": 0.0127,
-          "wtl_vs_tuned": [
-            2,
-            0,
-            1
-          ],
-          "mean_diff_vs_tuned": 0.003
-        },
-        "sample_mask_conf": {
-          "mean_test_acc": 0.526,
-          "mean_wht_gptq_w4a8_test_acc": 0.5199,
-          "wtl_vs_ce": [
-            3,
-            0,
-            0
-          ],
-          "mean_diff_vs_ce": 0.0175,
+          "mean_diff_vs_ce": 0.0036,
           "wtl_vs_tuned": [
             2,
             1,
             0
           ],
-          "mean_diff_vs_tuned": 0.0079
+          "mean_diff_vs_tuned": 0.0037
+        },
+        "sample_mask": {
+          "mean_test_acc": 0.9922,
+          "mean_wht_gptq_w4a8_test_acc": 0.9873,
+          "wtl_vs_ce": [
+            2,
+            0,
+            1
+          ],
+          "mean_diff_vs_ce": 0.0012,
+          "wtl_vs_tuned": [
+            2,
+            0,
+            1
+          ],
+          "mean_diff_vs_tuned": 0.0012
+        },
+        "sample_mask_conf": {
+          "mean_test_acc": 0.9915,
+          "mean_wht_gptq_w4a8_test_acc": 0.9873,
+          "wtl_vs_ce": [
+            2,
+            0,
+            1
+          ],
+          "mean_diff_vs_ce": 0.0006,
+          "wtl_vs_tuned": [
+            2,
+            0,
+            1
+          ],
+          "mean_diff_vs_tuned": 0.0006
         },
         "tuned": {
-          "mean_test_acc": 0.5181,
-          "mean_wht_gptq_w4a8_test_acc": 0.5169,
+          "mean_test_acc": 0.9909,
+          "mean_wht_gptq_w4a8_test_acc": 0.9891,
           "wtl_vs_ce": [
-            3,
-            0,
-            0
+            1,
+            1,
+            1
           ],
-          "mean_diff_vs_ce": 0.0097
+          "mean_diff_vs_ce": -0.0
         }
       },
       "runs": [
         {
           "seed": 0,
-          "teacher_test_acc": 0.4909,
-          "teacher_train_acc": 0.7821,
+          "teacher_test_acc": 0.9891,
+          "teacher_train_acc": 1.0,
           "gate": {
-            "teacher_gate_acc": 0.4981,
-            "ce_student_gate_acc": 0.5057,
+            "teacher_gate_acc": 0.9774,
+            "ce_student_gate_acc": 0.9887,
             "use_kd": false,
             "alpha": 1.0,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher < CE student on gate split; fall back to CE"
           },
           "tuned_choice": {
-            "alpha": 0.5,
-            "temperature": 4.0
-          },
-          "grid": [
-            {
-              "alpha": 0.25,
-              "temperature": 2.0,
-              "gate_acc": 0.4755
-            },
-            {
-              "alpha": 0.25,
-              "temperature": 4.0,
-              "gate_acc": 0.4906
-            },
-            {
-              "alpha": 0.5,
-              "temperature": 2.0,
-              "gate_acc": 0.4981
-            },
-            {
-              "alpha": 0.5,
-              "temperature": 4.0,
-              "gate_acc": 0.5132
-            },
-            {
-              "alpha": 0.75,
-              "temperature": 2.0,
-              "gate_acc": 0.4868
-            },
-            {
-              "alpha": 0.75,
-              "temperature": 4.0,
-              "gate_acc": 0.4943
-            },
-            {
-              "alpha": 1.0,
-              "temperature": 2.0,
-              "gate_acc": 0.5057
-            },
-            {
-              "alpha": 1.0,
-              "temperature": 4.0,
-              "gate_acc": 0.5057
-            }
-          ],
-          "arms": {
-            "ce": {
-              "test_acc": 0.5199,
-              "wht_gptq_w4a8_test_acc": 0.5181
-            },
-            "kl_ce": {
-              "test_acc": 0.5163,
-              "wht_gptq_w4a8_test_acc": 0.5199
-            },
-            "dataset_gate": {
-              "test_acc": 0.5199,
-              "wht_gptq_w4a8_test_acc": 0.5181
-            },
-            "sample_mask": {
-              "test_acc": 0.5344,
-              "wht_gptq_w4a8_test_acc": 0.5344
-            },
-            "sample_mask_conf": {
-              "test_acc": 0.5326,
-              "wht_gptq_w4a8_test_acc": 0.529
-            },
-            "tuned": {
-              "test_acc": 0.5254,
-              "wht_gptq_w4a8_test_acc": 0.5236
-            }
-          },
-          "train_capped_to": null
-        },
-        {
-          "seed": 1,
-          "teacher_test_acc": 0.4855,
-          "teacher_train_acc": 0.854,
-          "gate": {
-            "teacher_gate_acc": 0.4906,
-            "ce_student_gate_acc": 0.4868,
-            "use_kd": true,
-            "alpha": 0.25,
-            "reason": "teacher >= CE student on gate split"
-          },
-          "tuned_choice": {
-            "alpha": 0.5,
+            "alpha": 0.75,
             "temperature": 2.0
           },
           "grid": [
             {
               "alpha": 0.25,
               "temperature": 2.0,
-              "gate_acc": 0.5132
+              "gate_acc": 0.9736
             },
             {
               "alpha": 0.25,
               "temperature": 4.0,
-              "gate_acc": 0.5094
+              "gate_acc": 0.9774
             },
             {
               "alpha": 0.5,
               "temperature": 2.0,
-              "gate_acc": 0.5245
+              "gate_acc": 0.9811
             },
             {
               "alpha": 0.5,
               "temperature": 4.0,
-              "gate_acc": 0.483
+              "gate_acc": 0.9811
             },
             {
               "alpha": 0.75,
               "temperature": 2.0,
-              "gate_acc": 0.4717
+              "gate_acc": 0.9887
             },
             {
               "alpha": 0.75,
               "temperature": 4.0,
-              "gate_acc": 0.5019
+              "gate_acc": 0.9774
             },
             {
               "alpha": 1.0,
               "temperature": 2.0,
-              "gate_acc": 0.4868
+              "gate_acc": 0.9887
             },
             {
               "alpha": 1.0,
               "temperature": 4.0,
-              "gate_acc": 0.4868
+              "gate_acc": 0.9887
             }
           ],
           "arms": {
             "ce": {
-              "test_acc": 0.5018,
-              "wht_gptq_w4a8_test_acc": 0.4982
+              "test_acc": 0.9964,
+              "wht_gptq_w4a8_test_acc": 0.9964
             },
             "kl_ce": {
-              "test_acc": 0.4819,
-              "wht_gptq_w4a8_test_acc": 0.4946
+              "test_acc": 0.9873,
+              "wht_gptq_w4a8_test_acc": 0.9819
             },
             "dataset_gate": {
-              "test_acc": 0.4819,
-              "wht_gptq_w4a8_test_acc": 0.4946
+              "test_acc": 0.9964,
+              "wht_gptq_w4a8_test_acc": 0.9964
             },
             "sample_mask": {
-              "test_acc": 0.5091,
-              "wht_gptq_w4a8_test_acc": 0.4946
+              "test_acc": 0.9873,
+              "wht_gptq_w4a8_test_acc": 0.9819
             },
             "sample_mask_conf": {
-              "test_acc": 0.5236,
-              "wht_gptq_w4a8_test_acc": 0.5145
+              "test_acc": 0.9891,
+              "wht_gptq_w4a8_test_acc": 0.9855
             },
             "tuned": {
-              "test_acc": 0.5072,
-              "wht_gptq_w4a8_test_acc": 0.5181
+              "test_acc": 0.9909,
+              "wht_gptq_w4a8_test_acc": 0.9855
             }
           },
-          "train_capped_to": null
+          "train_capped_to": null,
+          "majority_class_baseline": 0.5109
+        },
+        {
+          "seed": 1,
+          "teacher_test_acc": 0.9909,
+          "teacher_train_acc": 1.0,
+          "gate": {
+            "teacher_gate_acc": 0.9887,
+            "ce_student_gate_acc": 0.9962,
+            "use_kd": false,
+            "alpha": 1.0,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
+            "reason": "teacher < CE student on gate split; fall back to CE"
+          },
+          "tuned_choice": {
+            "alpha": 1.0,
+            "temperature": 2.0
+          },
+          "grid": [
+            {
+              "alpha": 0.25,
+              "temperature": 2.0,
+              "gate_acc": 0.9925
+            },
+            {
+              "alpha": 0.25,
+              "temperature": 4.0,
+              "gate_acc": 0.9887
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 2.0,
+              "gate_acc": 0.9925
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 4.0,
+              "gate_acc": 0.9925
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 2.0,
+              "gate_acc": 0.9887
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 4.0,
+              "gate_acc": 0.9925
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 2.0,
+              "gate_acc": 0.9962
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 4.0,
+              "gate_acc": 0.9962
+            }
+          ],
+          "arms": {
+            "ce": {
+              "test_acc": 0.9928,
+              "wht_gptq_w4a8_test_acc": 0.9891
+            },
+            "kl_ce": {
+              "test_acc": 0.9946,
+              "wht_gptq_w4a8_test_acc": 0.9909
+            },
+            "dataset_gate": {
+              "test_acc": 0.9928,
+              "wht_gptq_w4a8_test_acc": 0.9891
+            },
+            "sample_mask": {
+              "test_acc": 0.9946,
+              "wht_gptq_w4a8_test_acc": 0.9909
+            },
+            "sample_mask_conf": {
+              "test_acc": 0.9946,
+              "wht_gptq_w4a8_test_acc": 0.9909
+            },
+            "tuned": {
+              "test_acc": 0.9928,
+              "wht_gptq_w4a8_test_acc": 0.9891
+            }
+          },
+          "train_capped_to": null,
+          "majority_class_baseline": 0.5109
         },
         {
           "seed": 2,
-          "teacher_test_acc": 0.5163,
-          "teacher_train_acc": 0.8548,
+          "teacher_test_acc": 0.9964,
+          "teacher_train_acc": 1.0,
           "gate": {
-            "teacher_gate_acc": 0.4906,
-            "ce_student_gate_acc": 0.5057,
-            "use_kd": false,
-            "alpha": 1.0,
-            "reason": "teacher < CE student on gate split; fall back to CE"
+            "teacher_gate_acc": 0.9811,
+            "ce_student_gate_acc": 0.9811,
+            "use_kd": true,
+            "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
+            "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
             "alpha": 0.5,
@@ -2248,76 +2310,78 @@
             {
               "alpha": 0.25,
               "temperature": 2.0,
-              "gate_acc": 0.5057
+              "gate_acc": 0.9736
             },
             {
               "alpha": 0.25,
               "temperature": 4.0,
-              "gate_acc": 0.5094
+              "gate_acc": 0.9774
             },
             {
               "alpha": 0.5,
               "temperature": 2.0,
-              "gate_acc": 0.5208
+              "gate_acc": 0.9811
             },
             {
               "alpha": 0.5,
               "temperature": 4.0,
-              "gate_acc": 0.5283
+              "gate_acc": 0.9849
             },
             {
               "alpha": 0.75,
               "temperature": 2.0,
-              "gate_acc": 0.5094
+              "gate_acc": 0.9849
             },
             {
               "alpha": 0.75,
               "temperature": 4.0,
-              "gate_acc": 0.5132
+              "gate_acc": 0.9849
             },
             {
               "alpha": 1.0,
               "temperature": 2.0,
-              "gate_acc": 0.5057
+              "gate_acc": 0.9811
             },
             {
               "alpha": 1.0,
               "temperature": 4.0,
-              "gate_acc": 0.5057
+              "gate_acc": 0.9811
             }
           ],
           "arms": {
             "ce": {
-              "test_acc": 0.5036,
-              "wht_gptq_w4a8_test_acc": 0.5145
+              "test_acc": 0.9837,
+              "wht_gptq_w4a8_test_acc": 0.9819
             },
             "kl_ce": {
-              "test_acc": 0.5308,
-              "wht_gptq_w4a8_test_acc": 0.5362
+              "test_acc": 0.9946,
+              "wht_gptq_w4a8_test_acc": 0.9891
             },
             "dataset_gate": {
-              "test_acc": 0.5036,
-              "wht_gptq_w4a8_test_acc": 0.5145
+              "test_acc": 0.9946,
+              "wht_gptq_w4a8_test_acc": 0.9891
             },
             "sample_mask": {
-              "test_acc": 0.5199,
-              "wht_gptq_w4a8_test_acc": 0.5181
+              "test_acc": 0.9946,
+              "wht_gptq_w4a8_test_acc": 0.9891
             },
             "sample_mask_conf": {
-              "test_acc": 0.5217,
-              "wht_gptq_w4a8_test_acc": 0.5163
+              "test_acc": 0.9909,
+              "wht_gptq_w4a8_test_acc": 0.9855
             },
             "tuned": {
-              "test_acc": 0.5217,
-              "wht_gptq_w4a8_test_acc": 0.5091
+              "test_acc": 0.9891,
+              "wht_gptq_w4a8_test_acc": 0.9928
             }
           },
-          "train_capped_to": null
+          "train_capped_to": null,
+          "majority_class_baseline": 0.5109
         }
       ]
     },
     "sers_bacteria_raman_2026": {
       "n_seeds": 3,
+      "mean_majority_class_baseline": 0.1333,
       "summary": {
         "ce": {
           "mean_test_acc": 0.8889,
@@ -2414,6 +2478,8 @@
             "ce_student_gate_acc": 0.9286,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -2488,7 +2554,8 @@
               "wht_gptq_w4a8_test_acc": 0.9333
             }
           },
-          "train_capped_to": null
+          "train_capped_to": null,
+          "majority_class_baseline": 0.1333
         },
         {
           "seed": 1,
@@ -2499,6 +2566,8 @@
             "ce_student_gate_acc": 0.9286,
             "use_kd": false,
             "alpha": 1.0,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher < CE student on gate split; fall back to CE"
           },
           "tuned_choice": {
@@ -2573,7 +2642,8 @@
               "wht_gptq_w4a8_test_acc": 0.8667
             }
           },
-          "train_capped_to": null
+          "train_capped_to": null,
+          "majority_class_baseline": 0.1333
         },
         {
           "seed": 2,
@@ -2584,6 +2654,8 @@
             "ce_student_gate_acc": 0.7857,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -2658,12 +2730,546 @@
               "wht_gptq_w4a8_test_acc": 0.9
             }
           },
-          "train_capped_to": null
+          "train_capped_to": null,
+          "majority_class_baseline": 0.1333
+        }
+      ]
+    },
+    "ethanol_nir_spectroscopy": {
+      "n_seeds": 5,
+      "mean_majority_class_baseline": 0.2512,
+      "summary": {
+        "ce": {
+          "mean_test_acc": 0.7862,
+          "mean_wht_gptq_w4a8_test_acc": 0.7826,
+          "wtl_vs_tuned": [
+            4,
+            1,
+            0
+          ],
+          "mean_diff_vs_tuned": 0.1662
+        },
+        "kl_ce": {
+          "mean_test_acc": 0.547,
+          "mean_wht_gptq_w4a8_test_acc": 0.543,
+          "wtl_vs_ce": [
+            0,
+            0,
+            5
+          ],
+          "mean_diff_vs_ce": -0.2392,
+          "wtl_vs_tuned": [
+            0,
+            0,
+            5
+          ],
+          "mean_diff_vs_tuned": -0.0729
+        },
+        "dataset_gate": {
+          "mean_test_acc": 0.7862,
+          "mean_wht_gptq_w4a8_test_acc": 0.7826,
+          "wtl_vs_ce": [
+            0,
+            5,
+            0
+          ],
+          "mean_diff_vs_ce": 0.0,
+          "wtl_vs_tuned": [
+            4,
+            1,
+            0
+          ],
+          "mean_diff_vs_tuned": 0.1662
+        },
+        "sample_mask": {
+          "mean_test_acc": 0.6674,
+          "mean_wht_gptq_w4a8_test_acc": 0.6511,
+          "wtl_vs_ce": [
+            0,
+            0,
+            5
+          ],
+          "mean_diff_vs_ce": -0.1188,
+          "wtl_vs_tuned": [
+            4,
+            0,
+            1
+          ],
+          "mean_diff_vs_tuned": 0.0475
+        },
+        "sample_mask_conf": {
+          "mean_test_acc": 0.6666,
+          "mean_wht_gptq_w4a8_test_acc": 0.661,
+          "wtl_vs_ce": [
+            0,
+            0,
+            5
+          ],
+          "mean_diff_vs_ce": -0.1196,
+          "wtl_vs_tuned": [
+            4,
+            0,
+            1
+          ],
+          "mean_diff_vs_tuned": 0.0467
+        },
+        "tuned": {
+          "mean_test_acc": 0.6199,
+          "mean_wht_gptq_w4a8_test_acc": 0.6139,
+          "wtl_vs_ce": [
+            0,
+            1,
+            4
+          ],
+          "mean_diff_vs_ce": -0.1662
+        }
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "teacher_test_acc": 0.452,
+          "teacher_train_acc": 0.598,
+          "gate": {
+            "teacher_gate_acc": 0.7407,
+            "ce_student_gate_acc": 0.716,
+            "use_kd": false,
+            "alpha": 1.0,
+            "teacher_train_acc": 0.598,
+            "teacher_bound_by_train_acc": true,
+            "reason": "teacher train accuracy < CE student on gate split; fall back to CE"
+          },
+          "tuned_choice": {
+            "alpha": 0.5,
+            "temperature": 2.0
+          },
+          "grid": [
+            {
+              "alpha": 0.25,
+              "temperature": 2.0,
+              "gate_acc": 0.7407
+            },
+            {
+              "alpha": 0.25,
+              "temperature": 4.0,
+              "gate_acc": 0.7531
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 2.0,
+              "gate_acc": 0.7778
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 4.0,
+              "gate_acc": 0.7037
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 2.0,
+              "gate_acc": 0.7778
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 4.0,
+              "gate_acc": 0.7284
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 2.0,
+              "gate_acc": 0.716
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 4.0,
+              "gate_acc": 0.716
+            }
+          ],
+          "arms": {
+            "ce": {
+              "test_acc": 0.64,
+              "wht_gptq_w4a8_test_acc": 0.634
+            },
+            "kl_ce": {
+              "test_acc": 0.496,
+              "wht_gptq_w4a8_test_acc": 0.484
+            },
+            "dataset_gate": {
+              "test_acc": 0.64,
+              "wht_gptq_w4a8_test_acc": 0.634
+            },
+            "sample_mask": {
+              "test_acc": 0.58,
+              "wht_gptq_w4a8_test_acc": 0.586
+            },
+            "sample_mask_conf": {
+              "test_acc": 0.58,
+              "wht_gptq_w4a8_test_acc": 0.592
+            },
+            "tuned": {
+              "test_acc": 0.514,
+              "wht_gptq_w4a8_test_acc": 0.508
+            }
+          },
+          "train_capped_to": null,
+          "majority_class_baseline": 0.252
+        },
+        {
+          "seed": 1,
+          "teacher_test_acc": 0.5378,
+          "teacher_train_acc": 0.6279,
+          "gate": {
+            "teacher_gate_acc": 0.6612,
+            "ce_student_gate_acc": 0.7934,
+            "use_kd": false,
+            "alpha": 1.0,
+            "teacher_train_acc": 0.6279,
+            "teacher_bound_by_train_acc": true,
+            "reason": "teacher train accuracy < CE student on gate split; fall back to CE"
+          },
+          "tuned_choice": {
+            "alpha": 1.0,
+            "temperature": 2.0
+          },
+          "grid": [
+            {
+              "alpha": 0.25,
+              "temperature": 2.0,
+              "gate_acc": 0.7355
+            },
+            {
+              "alpha": 0.25,
+              "temperature": 4.0,
+              "gate_acc": 0.7273
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 2.0,
+              "gate_acc": 0.7438
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 4.0,
+              "gate_acc": 0.6777
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 2.0,
+              "gate_acc": 0.6446
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 4.0,
+              "gate_acc": 0.7355
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 2.0,
+              "gate_acc": 0.7934
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 4.0,
+              "gate_acc": 0.7934
+            }
+          ],
+          "arms": {
+            "ce": {
+              "test_acc": 0.8247,
+              "wht_gptq_w4a8_test_acc": 0.8088
+            },
+            "kl_ce": {
+              "test_acc": 0.6295,
+              "wht_gptq_w4a8_test_acc": 0.6375
+            },
+            "dataset_gate": {
+              "test_acc": 0.8247,
+              "wht_gptq_w4a8_test_acc": 0.8088
+            },
+            "sample_mask": {
+              "test_acc": 0.6972,
+              "wht_gptq_w4a8_test_acc": 0.6853
+            },
+            "sample_mask_conf": {
+              "test_acc": 0.757,
+              "wht_gptq_w4a8_test_acc": 0.7211
+            },
+            "tuned": {
+              "test_acc": 0.8247,
+              "wht_gptq_w4a8_test_acc": 0.8088
+            }
+          },
+          "train_capped_to": null,
+          "majority_class_baseline": 0.251
+        },
+        {
+          "seed": 2,
+          "teacher_test_acc": 0.4582,
+          "teacher_train_acc": 0.5033,
+          "gate": {
+            "teacher_gate_acc": 0.6777,
+            "ce_student_gate_acc": 0.7355,
+            "use_kd": false,
+            "alpha": 1.0,
+            "teacher_train_acc": 0.5033,
+            "teacher_bound_by_train_acc": true,
+            "reason": "teacher train accuracy < CE student on gate split; fall back to CE"
+          },
+          "tuned_choice": {
+            "alpha": 0.5,
+            "temperature": 2.0
+          },
+          "grid": [
+            {
+              "alpha": 0.25,
+              "temperature": 2.0,
+              "gate_acc": 0.7273
+            },
+            {
+              "alpha": 0.25,
+              "temperature": 4.0,
+              "gate_acc": 0.719
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 2.0,
+              "gate_acc": 0.7769
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 4.0,
+              "gate_acc": 0.7107
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 2.0,
+              "gate_acc": 0.7355
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 4.0,
+              "gate_acc": 0.7107
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 2.0,
+              "gate_acc": 0.7355
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 4.0,
+              "gate_acc": 0.7355
+            }
+          ],
+          "arms": {
+            "ce": {
+              "test_acc": 0.8566,
+              "wht_gptq_w4a8_test_acc": 0.8606
+            },
+            "kl_ce": {
+              "test_acc": 0.5498,
+              "wht_gptq_w4a8_test_acc": 0.5458
+            },
+            "dataset_gate": {
+              "test_acc": 0.8566,
+              "wht_gptq_w4a8_test_acc": 0.8606
+            },
+            "sample_mask": {
+              "test_acc": 0.6494,
+              "wht_gptq_w4a8_test_acc": 0.6414
+            },
+            "sample_mask_conf": {
+              "test_acc": 0.6972,
+              "wht_gptq_w4a8_test_acc": 0.6813
+            },
+            "tuned": {
+              "test_acc": 0.6255,
+              "wht_gptq_w4a8_test_acc": 0.6255
+            }
+          },
+          "train_capped_to": null,
+          "majority_class_baseline": 0.251
+        },
+        {
+          "seed": 3,
+          "teacher_test_acc": 0.506,
+          "teacher_train_acc": 0.5498,
+          "gate": {
+            "teacher_gate_acc": 0.7025,
+            "ce_student_gate_acc": 0.7769,
+            "use_kd": false,
+            "alpha": 1.0,
+            "teacher_train_acc": 0.5498,
+            "teacher_bound_by_train_acc": true,
+            "reason": "teacher train accuracy < CE student on gate split; fall back to CE"
+          },
+          "tuned_choice": {
+            "alpha": 0.5,
+            "temperature": 2.0
+          },
+          "grid": [
+            {
+              "alpha": 0.25,
+              "temperature": 2.0,
+              "gate_acc": 0.7686
+            },
+            {
+              "alpha": 0.25,
+              "temperature": 4.0,
+              "gate_acc": 0.7603
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 2.0,
+              "gate_acc": 0.7769
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 4.0,
+              "gate_acc": 0.7603
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 2.0,
+              "gate_acc": 0.7686
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 4.0,
+              "gate_acc": 0.7521
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 2.0,
+              "gate_acc": 0.7769
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 4.0,
+              "gate_acc": 0.7769
+            }
+          ],
+          "arms": {
+            "ce": {
+              "test_acc": 0.8207,
+              "wht_gptq_w4a8_test_acc": 0.8088
+            },
+            "kl_ce": {
+              "test_acc": 0.5657,
+              "wht_gptq_w4a8_test_acc": 0.5657
+            },
+            "dataset_gate": {
+              "test_acc": 0.8207,
+              "wht_gptq_w4a8_test_acc": 0.8088
+            },
+            "sample_mask": {
+              "test_acc": 0.6813,
+              "wht_gptq_w4a8_test_acc": 0.6494
+            },
+            "sample_mask_conf": {
+              "test_acc": 0.6454,
+              "wht_gptq_w4a8_test_acc": 0.6733
+            },
+            "tuned": {
+              "test_acc": 0.6215,
+              "wht_gptq_w4a8_test_acc": 0.6135
+            }
+          },
+          "train_capped_to": null,
+          "majority_class_baseline": 0.251
+        },
+        {
+          "seed": 4,
+          "teacher_test_acc": 0.3984,
+          "teacher_train_acc": 0.5548,
+          "gate": {
+            "teacher_gate_acc": 0.7438,
+            "ce_student_gate_acc": 0.7934,
+            "use_kd": false,
+            "alpha": 1.0,
+            "teacher_train_acc": 0.5548,
+            "teacher_bound_by_train_acc": true,
+            "reason": "teacher train accuracy < CE student on gate split; fall back to CE"
+          },
+          "tuned_choice": {
+            "alpha": 0.25,
+            "temperature": 2.0
+          },
+          "grid": [
+            {
+              "alpha": 0.25,
+              "temperature": 2.0,
+              "gate_acc": 0.8182
+            },
+            {
+              "alpha": 0.25,
+              "temperature": 4.0,
+              "gate_acc": 0.7521
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 2.0,
+              "gate_acc": 0.8017
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 4.0,
+              "gate_acc": 0.7686
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 2.0,
+              "gate_acc": 0.8017
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 4.0,
+              "gate_acc": 0.7934
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 2.0,
+              "gate_acc": 0.7934
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 4.0,
+              "gate_acc": 0.7934
+            }
+          ],
+          "arms": {
+            "ce": {
+              "test_acc": 0.7888,
+              "wht_gptq_w4a8_test_acc": 0.8008
+            },
+            "kl_ce": {
+              "test_acc": 0.494,
+              "wht_gptq_w4a8_test_acc": 0.4821
+            },
+            "dataset_gate": {
+              "test_acc": 0.7888,
+              "wht_gptq_w4a8_test_acc": 0.8008
+            },
+            "sample_mask": {
+              "test_acc": 0.7291,
+              "wht_gptq_w4a8_test_acc": 0.6932
+            },
+            "sample_mask_conf": {
+              "test_acc": 0.6534,
+              "wht_gptq_w4a8_test_acc": 0.6375
+            },
+            "tuned": {
+              "test_acc": 0.5139,
+              "wht_gptq_w4a8_test_acc": 0.5139
+            }
+          },
+          "train_capped_to": null,
+          "majority_class_baseline": 0.251
         }
       ]
     },
     "olive_oil_ftir": {
       "n_seeds": 3,
+      "mean_majority_class_baseline": 0.4,
       "summary": {
         "ce": {
           "mean_test_acc": 0.8556,
@@ -2760,6 +3366,8 @@
             "ce_student_gate_acc": 1.0,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -2834,7 +3442,8 @@
               "wht_gptq_w4a8_test_acc": 0.9
             }
           },
-          "train_capped_to": null
+          "train_capped_to": null,
+          "majority_class_baseline": 0.4
         },
         {
           "seed": 1,
@@ -2845,6 +3454,8 @@
             "ce_student_gate_acc": 0.875,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -2919,7 +3530,8 @@
               "wht_gptq_w4a8_test_acc": 0.9333
             }
           },
-          "train_capped_to": null
+          "train_capped_to": null,
+          "majority_class_baseline": 0.4
         },
         {
           "seed": 2,
@@ -2930,6 +3542,8 @@
             "ce_student_gate_acc": 1.0,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -3004,12 +3618,370 @@
               "wht_gptq_w4a8_test_acc": 0.8
             }
           },
-          "train_capped_to": null
+          "train_capped_to": null,
+          "majority_class_baseline": 0.4
+        }
+      ]
+    },
+    "coffee_ftir": {
+      "n_seeds": 3,
+      "mean_majority_class_baseline": 0.5119,
+      "summary": {
+        "ce": {
+          "mean_test_acc": 0.9405,
+          "mean_wht_gptq_w4a8_test_acc": 0.9405,
+          "wtl_vs_tuned": [
+            1,
+            1,
+            1
+          ],
+          "mean_diff_vs_tuned": 0.0119
+        },
+        "kl_ce": {
+          "mean_test_acc": 0.9762,
+          "mean_wht_gptq_w4a8_test_acc": 0.9762,
+          "wtl_vs_ce": [
+            2,
+            1,
+            0
+          ],
+          "mean_diff_vs_ce": 0.0357,
+          "wtl_vs_tuned": [
+            1,
+            2,
+            0
+          ],
+          "mean_diff_vs_tuned": 0.0476
+        },
+        "dataset_gate": {
+          "mean_test_acc": 0.9643,
+          "mean_wht_gptq_w4a8_test_acc": 0.9643,
+          "wtl_vs_ce": [
+            1,
+            2,
+            0
+          ],
+          "mean_diff_vs_ce": 0.0238,
+          "wtl_vs_tuned": [
+            1,
+            1,
+            1
+          ],
+          "mean_diff_vs_tuned": 0.0357
+        },
+        "sample_mask": {
+          "mean_test_acc": 0.9762,
+          "mean_wht_gptq_w4a8_test_acc": 0.9762,
+          "wtl_vs_ce": [
+            2,
+            1,
+            0
+          ],
+          "mean_diff_vs_ce": 0.0357,
+          "wtl_vs_tuned": [
+            1,
+            2,
+            0
+          ],
+          "mean_diff_vs_tuned": 0.0476
+        },
+        "sample_mask_conf": {
+          "mean_test_acc": 0.9762,
+          "mean_wht_gptq_w4a8_test_acc": 0.9762,
+          "wtl_vs_ce": [
+            2,
+            1,
+            0
+          ],
+          "mean_diff_vs_ce": 0.0357,
+          "wtl_vs_tuned": [
+            1,
+            2,
+            0
+          ],
+          "mean_diff_vs_tuned": 0.0476
+        },
+        "tuned": {
+          "mean_test_acc": 0.9286,
+          "mean_wht_gptq_w4a8_test_acc": 0.9047,
+          "wtl_vs_ce": [
+            1,
+            1,
+            1
+          ],
+          "mean_diff_vs_ce": -0.0119
+        }
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "teacher_test_acc": 0.9643,
+          "teacher_train_acc": 1.0,
+          "gate": {
+            "teacher_gate_acc": 0.8,
+            "ce_student_gate_acc": 1.0,
+            "use_kd": false,
+            "alpha": 1.0,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
+            "reason": "teacher < CE student on gate split; fall back to CE"
+          },
+          "tuned_choice": {
+            "alpha": 0.25,
+            "temperature": 2.0
+          },
+          "grid": [
+            {
+              "alpha": 0.25,
+              "temperature": 2.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 0.25,
+              "temperature": 4.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 2.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 4.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 2.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 4.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 2.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 4.0,
+              "gate_acc": 1.0
+            }
+          ],
+          "arms": {
+            "ce": {
+              "test_acc": 0.9643,
+              "wht_gptq_w4a8_test_acc": 0.9643
+            },
+            "kl_ce": {
+              "test_acc": 1.0,
+              "wht_gptq_w4a8_test_acc": 1.0
+            },
+            "dataset_gate": {
+              "test_acc": 0.9643,
+              "wht_gptq_w4a8_test_acc": 0.9643
+            },
+            "sample_mask": {
+              "test_acc": 1.0,
+              "wht_gptq_w4a8_test_acc": 1.0
+            },
+            "sample_mask_conf": {
+              "test_acc": 1.0,
+              "wht_gptq_w4a8_test_acc": 1.0
+            },
+            "tuned": {
+              "test_acc": 1.0,
+              "wht_gptq_w4a8_test_acc": 1.0
+            }
+          },
+          "train_capped_to": null,
+          "majority_class_baseline": 0.5357
+        },
+        {
+          "seed": 1,
+          "teacher_test_acc": 0.9286,
+          "teacher_train_acc": 1.0,
+          "gate": {
+            "teacher_gate_acc": 1.0,
+            "ce_student_gate_acc": 1.0,
+            "use_kd": true,
+            "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
+            "reason": "teacher >= CE student on gate split"
+          },
+          "tuned_choice": {
+            "alpha": 0.25,
+            "temperature": 2.0
+          },
+          "grid": [
+            {
+              "alpha": 0.25,
+              "temperature": 2.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 0.25,
+              "temperature": 4.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 2.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 4.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 2.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 4.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 2.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 4.0,
+              "gate_acc": 1.0
+            }
+          ],
+          "arms": {
+            "ce": {
+              "test_acc": 0.9286,
+              "wht_gptq_w4a8_test_acc": 0.9286
+            },
+            "kl_ce": {
+              "test_acc": 0.9286,
+              "wht_gptq_w4a8_test_acc": 0.9286
+            },
+            "dataset_gate": {
+              "test_acc": 0.9286,
+              "wht_gptq_w4a8_test_acc": 0.9286
+            },
+            "sample_mask": {
+              "test_acc": 0.9286,
+              "wht_gptq_w4a8_test_acc": 0.9286
+            },
+            "sample_mask_conf": {
+              "test_acc": 0.9286,
+              "wht_gptq_w4a8_test_acc": 0.9286
+            },
+            "tuned": {
+              "test_acc": 0.9286,
+              "wht_gptq_w4a8_test_acc": 0.8571
+            }
+          },
+          "train_capped_to": null,
+          "majority_class_baseline": 0.5
+        },
+        {
+          "seed": 2,
+          "teacher_test_acc": 0.9286,
+          "teacher_train_acc": 1.0,
+          "gate": {
+            "teacher_gate_acc": 1.0,
+            "ce_student_gate_acc": 1.0,
+            "use_kd": true,
+            "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
+            "reason": "teacher >= CE student on gate split"
+          },
+          "tuned_choice": {
+            "alpha": 0.25,
+            "temperature": 2.0
+          },
+          "grid": [
+            {
+              "alpha": 0.25,
+              "temperature": 2.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 0.25,
+              "temperature": 4.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 2.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 4.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 2.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 4.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 2.0,
+              "gate_acc": 1.0
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 4.0,
+              "gate_acc": 1.0
+            }
+          ],
+          "arms": {
+            "ce": {
+              "test_acc": 0.9286,
+              "wht_gptq_w4a8_test_acc": 0.9286
+            },
+            "kl_ce": {
+              "test_acc": 1.0,
+              "wht_gptq_w4a8_test_acc": 1.0
+            },
+            "dataset_gate": {
+              "test_acc": 1.0,
+              "wht_gptq_w4a8_test_acc": 1.0
+            },
+            "sample_mask": {
+              "test_acc": 1.0,
+              "wht_gptq_w4a8_test_acc": 1.0
+            },
+            "sample_mask_conf": {
+              "test_acc": 1.0,
+              "wht_gptq_w4a8_test_acc": 1.0
+            },
+            "tuned": {
+              "test_acc": 0.8571,
+              "wht_gptq_w4a8_test_acc": 0.8571
+            }
+          },
+          "train_capped_to": null,
+          "majority_class_baseline": 0.5
         }
       ]
     },
     "meat_ftir": {
       "n_seeds": 3,
+      "mean_majority_class_baseline": 0.3333,
       "summary": {
         "ce": {
           "mean_test_acc": 0.9556,
@@ -3106,6 +4078,8 @@
             "ce_student_gate_acc": 1.0,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -3180,7 +4154,8 @@
               "wht_gptq_w4a8_test_acc": 0.9167
             }
           },
-          "train_capped_to": null
+          "train_capped_to": null,
+          "majority_class_baseline": 0.3333
         },
         {
           "seed": 1,
@@ -3191,6 +4166,8 @@
             "ce_student_gate_acc": 1.0,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -3265,7 +4242,8 @@
               "wht_gptq_w4a8_test_acc": 1.0
             }
           },
-          "train_capped_to": null
+          "train_capped_to": null,
+          "majority_class_baseline": 0.3333
         },
         {
           "seed": 2,
@@ -3276,6 +4254,8 @@
             "ce_student_gate_acc": 1.0,
             "use_kd": true,
             "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
             "reason": "teacher >= CE student on gate split"
           },
           "tuned_choice": {
@@ -3350,16 +4330,369 @@
               "wht_gptq_w4a8_test_acc": 1.0
             }
           },
-          "train_capped_to": null
+          "train_capped_to": null,
+          "majority_class_baseline": 0.3333
+        }
+      ]
+    },
+    "uci_har_inertial": {
+      "n_seeds": 3,
+      "mean_majority_class_baseline": 0.1865,
+      "summary": {
+        "ce": {
+          "mean_test_acc": 0.9655,
+          "mean_wht_gptq_w4a8_test_acc": 0.9653,
+          "wtl_vs_tuned": [
+            1,
+            1,
+            1
+          ],
+          "mean_diff_vs_tuned": 0.001
+        },
+        "kl_ce": {
+          "mean_test_acc": 0.9626,
+          "mean_wht_gptq_w4a8_test_acc": 0.9618,
+          "wtl_vs_ce": [
+            1,
+            0,
+            2
+          ],
+          "mean_diff_vs_ce": -0.0028,
+          "wtl_vs_tuned": [
+            1,
+            0,
+            2
+          ],
+          "mean_diff_vs_tuned": -0.0018
+        },
+        "dataset_gate": {
+          "mean_test_acc": 0.9635,
+          "mean_wht_gptq_w4a8_test_acc": 0.9626,
+          "wtl_vs_ce": [
+            1,
+            1,
+            1
+          ],
+          "mean_diff_vs_ce": -0.0019,
+          "wtl_vs_tuned": [
+            1,
+            1,
+            1
+          ],
+          "mean_diff_vs_tuned": -0.0009
+        },
+        "sample_mask": {
+          "mean_test_acc": 0.9626,
+          "mean_wht_gptq_w4a8_test_acc": 0.9618,
+          "wtl_vs_ce": [
+            1,
+            0,
+            2
+          ],
+          "mean_diff_vs_ce": -0.0028,
+          "wtl_vs_tuned": [
+            1,
+            0,
+            2
+          ],
+          "mean_diff_vs_tuned": -0.0018
+        },
+        "sample_mask_conf": {
+          "mean_test_acc": 0.9653,
+          "mean_wht_gptq_w4a8_test_acc": 0.9639,
+          "wtl_vs_ce": [
+            1,
+            0,
+            2
+          ],
+          "mean_diff_vs_ce": -0.0001,
+          "wtl_vs_tuned": [
+            2,
+            0,
+            1
+          ],
+          "mean_diff_vs_tuned": 0.0009
+        },
+        "tuned": {
+          "mean_test_acc": 0.9644,
+          "mean_wht_gptq_w4a8_test_acc": 0.964,
+          "wtl_vs_ce": [
+            1,
+            1,
+            1
+          ],
+          "mean_diff_vs_ce": -0.001
+        }
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "teacher_test_acc": 0.941,
+          "teacher_train_acc": 1.0,
+          "gate": {
+            "teacher_gate_acc": 0.98,
+            "ce_student_gate_acc": 0.9775,
+            "use_kd": true,
+            "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
+            "reason": "teacher >= CE student on gate split"
+          },
+          "tuned_choice": {
+            "alpha": 0.25,
+            "temperature": 2.0
+          },
+          "grid": [
+            {
+              "alpha": 0.25,
+              "temperature": 2.0,
+              "gate_acc": 0.9838
+            },
+            {
+              "alpha": 0.25,
+              "temperature": 4.0,
+              "gate_acc": 0.9812
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 2.0,
+              "gate_acc": 0.9825
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 4.0,
+              "gate_acc": 0.9775
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 2.0,
+              "gate_acc": 0.975
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 4.0,
+              "gate_acc": 0.98
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 2.0,
+              "gate_acc": 0.9775
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 4.0,
+              "gate_acc": 0.9775
+            }
+          ],
+          "arms": {
+            "ce": {
+              "test_acc": 0.9454,
+              "wht_gptq_w4a8_test_acc": 0.9457
+            },
+            "kl_ce": {
+              "test_acc": 0.9365,
+              "wht_gptq_w4a8_test_acc": 0.9359
+            },
+            "dataset_gate": {
+              "test_acc": 0.9365,
+              "wht_gptq_w4a8_test_acc": 0.9359
+            },
+            "sample_mask": {
+              "test_acc": 0.9365,
+              "wht_gptq_w4a8_test_acc": 0.9359
+            },
+            "sample_mask_conf": {
+              "test_acc": 0.9406,
+              "wht_gptq_w4a8_test_acc": 0.9396
+            },
+            "tuned": {
+              "test_acc": 0.9403,
+              "wht_gptq_w4a8_test_acc": 0.9396
+            }
+          },
+          "train_capped_to": 4000,
+          "majority_class_baseline": 0.1822
+        },
+        {
+          "seed": 1,
+          "teacher_test_acc": 0.9779,
+          "teacher_train_acc": 1.0,
+          "gate": {
+            "teacher_gate_acc": 0.9825,
+            "ce_student_gate_acc": 0.9712,
+            "use_kd": true,
+            "alpha": 0.25,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
+            "reason": "teacher >= CE student on gate split"
+          },
+          "tuned_choice": {
+            "alpha": 0.5,
+            "temperature": 4.0
+          },
+          "grid": [
+            {
+              "alpha": 0.25,
+              "temperature": 2.0,
+              "gate_acc": 0.9788
+            },
+            {
+              "alpha": 0.25,
+              "temperature": 4.0,
+              "gate_acc": 0.9762
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 2.0,
+              "gate_acc": 0.975
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 4.0,
+              "gate_acc": 0.9838
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 2.0,
+              "gate_acc": 0.9812
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 4.0,
+              "gate_acc": 0.98
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 2.0,
+              "gate_acc": 0.9712
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 4.0,
+              "gate_acc": 0.9712
+            }
+          ],
+          "arms": {
+            "ce": {
+              "test_acc": 0.9759,
+              "wht_gptq_w4a8_test_acc": 0.9755
+            },
+            "kl_ce": {
+              "test_acc": 0.979,
+              "wht_gptq_w4a8_test_acc": 0.9771
+            },
+            "dataset_gate": {
+              "test_acc": 0.979,
+              "wht_gptq_w4a8_test_acc": 0.9771
+            },
+            "sample_mask": {
+              "test_acc": 0.979,
+              "wht_gptq_w4a8_test_acc": 0.9771
+            },
+            "sample_mask_conf": {
+              "test_acc": 0.9806,
+              "wht_gptq_w4a8_test_acc": 0.9794
+            },
+            "tuned": {
+              "test_acc": 0.9779,
+              "wht_gptq_w4a8_test_acc": 0.9775
+            }
+          },
+          "train_capped_to": 4000,
+          "majority_class_baseline": 0.1887
+        },
+        {
+          "seed": 2,
+          "teacher_test_acc": 0.9744,
+          "teacher_train_acc": 1.0,
+          "gate": {
+            "teacher_gate_acc": 0.9663,
+            "ce_student_gate_acc": 0.9738,
+            "use_kd": false,
+            "alpha": 1.0,
+            "teacher_train_acc": 1.0,
+            "teacher_bound_by_train_acc": false,
+            "reason": "teacher < CE student on gate split; fall back to CE"
+          },
+          "tuned_choice": {
+            "alpha": 1.0,
+            "temperature": 2.0
+          },
+          "grid": [
+            {
+              "alpha": 0.25,
+              "temperature": 2.0,
+              "gate_acc": 0.9537
+            },
+            {
+              "alpha": 0.25,
+              "temperature": 4.0,
+              "gate_acc": 0.9725
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 2.0,
+              "gate_acc": 0.97
+            },
+            {
+              "alpha": 0.5,
+              "temperature": 4.0,
+              "gate_acc": 0.97
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 2.0,
+              "gate_acc": 0.9225
+            },
+            {
+              "alpha": 0.75,
+              "temperature": 4.0,
+              "gate_acc": 0.97
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 2.0,
+              "gate_acc": 0.9738
+            },
+            {
+              "alpha": 1.0,
+              "temperature": 4.0,
+              "gate_acc": 0.9738
+            }
+          ],
+          "arms": {
+            "ce": {
+              "test_acc": 0.9751,
+              "wht_gptq_w4a8_test_acc": 0.9748
+            },
+            "kl_ce": {
+              "test_acc": 0.9724,
+              "wht_gptq_w4a8_test_acc": 0.9724
+            },
+            "dataset_gate": {
+              "test_acc": 0.9751,
+              "wht_gptq_w4a8_test_acc": 0.9748
+            },
+            "sample_mask": {
+              "test_acc": 0.9724,
+              "wht_gptq_w4a8_test_acc": 0.9724
+            },
+            "sample_mask_conf": {
+              "test_acc": 0.9748,
+              "wht_gptq_w4a8_test_acc": 0.9728
+            },
+            "tuned": {
+              "test_acc": 0.9751,
+              "wht_gptq_w4a8_test_acc": 0.9748
+            }
+          },
+          "train_capped_to": 4000,
+          "majority_class_baseline": 0.1887
         }
       ]
     }
   },
-  "skipped": {
-    "ethanol_nir_spectroscopy": "FileNotFoundError: Archive for 'ethanol_nir_spectroscopy' not found at /workspace/resolve_all/data/lab-feet/ethanol_nir_spectroscopy/EthanolLevel.zip. Run `python scripts/fetch_open_datasets.py --data",
-    "coffee_ftir": "FileNotFoundError: Archive for 'coffee_ftir' not found at /workspace/resolve_all/data/lab-feet/coffee_ftir/Coffee.zip. Run `python scripts/fetch_open_datasets.py --dataset coffee_ftir` or pass `auto_d",
-    "uci_har_inertial": "FileNotFoundError: Archive for 'uci_har_inertial' not found at /workspace/resolve_all/data/lab-feet/uci_har_inertial/human_activity_recognition_using_smartphones.zip. Run `python scripts/fetch_open_da"
-  },
+  "skipped": {},
   "pooled_open_datasets": {
     "datasets": [
       "mnist1d",
@@ -3367,104 +4700,247 @@
       "cwru_bearing_vibration",
       "uci_hydraulic_vibration",
       "sers_bacteria_raman_2026",
+      "ethanol_nir_spectroscopy",
       "olive_oil_ftir",
-      "meat_ftir"
+      "coffee_ftir",
+      "meat_ftir",
+      "uci_har_inertial"
     ],
-    "n_runs": 21,
+    "n_runs": 32,
     "summary": {
       "ce": {
-        "mean_test_acc": 0.8182,
-        "mean_wht_gptq_w4a8_test_acc": 0.8171,
+        "mean_test_acc": 0.8837,
+        "mean_wht_gptq_w4a8_test_acc": 0.8821,
         "wtl_vs_tuned": [
-          5,
-          7,
+          12,
+          11,
           9
         ],
-        "mean_diff_vs_tuned": -0.0086
+        "mean_diff_vs_tuned": 0.0225
       },
       "kl_ce": {
-        "mean_test_acc": 0.8209,
-        "mean_wht_gptq_w4a8_test_acc": 0.8192,
+        "mean_test_acc": 0.8512,
+        "mean_wht_gptq_w4a8_test_acc": 0.8482,
         "wtl_vs_ce": [
-          8,
-          4,
-          9
-        ],
-        "mean_diff_vs_ce": 0.0027,
-        "wtl_vs_tuned": [
+          12,
           5,
-          8,
-          8
+          15
         ],
-        "mean_diff_vs_tuned": -0.0059
+        "mean_diff_vs_ce": -0.0325,
+        "wtl_vs_tuned": [
+          8,
+          10,
+          14
+        ],
+        "mean_diff_vs_tuned": -0.0101
       },
       "dataset_gate": {
-        "mean_test_acc": 0.8188,
-        "mean_wht_gptq_w4a8_test_acc": 0.8168,
+        "mean_test_acc": 0.8871,
+        "mean_wht_gptq_w4a8_test_acc": 0.8842,
         "wtl_vs_ce": [
-          5,
-          9,
+          8,
+          17,
           7
         ],
-        "mean_diff_vs_ce": 0.0006,
+        "mean_diff_vs_ce": 0.0034,
         "wtl_vs_tuned": [
-          3,
-          9,
-          9
+          11,
+          13,
+          8
         ],
-        "mean_diff_vs_tuned": -0.0079
+        "mean_diff_vs_tuned": 0.0259
       },
       "sample_mask": {
-        "mean_test_acc": 0.8225,
-        "mean_wht_gptq_w4a8_test_acc": 0.8199,
+        "mean_test_acc": 0.87,
+        "mean_wht_gptq_w4a8_test_acc": 0.8657,
         "wtl_vs_ce": [
-          10,
-          4,
-          7
+          12,
+          5,
+          15
         ],
-        "mean_diff_vs_ce": 0.0043,
+        "mean_diff_vs_ce": -0.0137,
         "wtl_vs_tuned": [
-          6,
-          8,
-          7
+          12,
+          10,
+          10
         ],
-        "mean_diff_vs_tuned": -0.0043
+        "mean_diff_vs_tuned": 0.0088
       },
       "sample_mask_conf": {
-        "mean_test_acc": 0.822,
-        "mean_wht_gptq_w4a8_test_acc": 0.816,
+        "mean_test_acc": 0.8693,
+        "mean_wht_gptq_w4a8_test_acc": 0.8645,
         "wtl_vs_ce": [
-          10,
-          5,
-          6
-        ],
-        "mean_diff_vs_ce": 0.0038,
-        "wtl_vs_tuned": [
-          8,
+          12,
           6,
-          7
+          14
         ],
-        "mean_diff_vs_tuned": -0.0047
+        "mean_diff_vs_ce": -0.0144,
+        "wtl_vs_tuned": [
+          15,
+          7,
+          10
+        ],
+        "mean_diff_vs_tuned": 0.0081
       },
       "tuned": {
-        "mean_test_acc": 0.8268,
-        "mean_wht_gptq_w4a8_test_acc": 0.8215,
+        "mean_test_acc": 0.8612,
+        "mean_wht_gptq_w4a8_test_acc": 0.8545,
         "wtl_vs_ce": [
           9,
-          7,
-          5
+          11,
+          12
         ],
-        "mean_diff_vs_ce": 0.0086
+        "mean_diff_vs_ce": -0.0225
       }
     },
     "mean_of_dataset_means": {
-      "ce": 0.8182,
-      "kl_ce": 0.8209,
-      "dataset_gate": 0.8188,
-      "sample_mask": 0.8225,
-      "sample_mask_conf": 0.822,
-      "tuned": 0.8268
+      "ce": 0.8902,
+      "kl_ce": 0.8714,
+      "dataset_gate": 0.8939,
+      "sample_mask": 0.8835,
+      "sample_mask_conf": 0.8828,
+      "tuned": 0.8773
     }
   },
-  "wall_seconds": 1385.4
+  "success_criteria": {
+    "per_dataset": {
+      "mnist1d": {
+        "n_runs": 3,
+        "gate_selected_ce": 1,
+        "mean_teacher_test_acc": 0.5913,
+        "mean_test_acc": {
+          "ce": 0.5587,
+          "kl_ce": 0.5555,
+          "dataset_gate": 0.5603
+        },
+        "gate_minus_ce": 0.0017,
+        "gate_minus_best_of_ce_kl_ce": 0.0017
+      },
+      "uci_gas_sensor_drift": {
+        "n_runs": 3,
+        "gate_selected_ce": 0,
+        "mean_teacher_test_acc": 0.9899,
+        "mean_test_acc": {
+          "ce": 0.9905,
+          "kl_ce": 0.9901,
+          "dataset_gate": 0.9901
+        },
+        "gate_minus_ce": -0.0004,
+        "gate_minus_best_of_ce_kl_ce": -0.0004
+      },
+      "cwru_bearing_vibration": {
+        "n_runs": 3,
+        "gate_selected_ce": 1,
+        "mean_teacher_test_acc": 0.9715,
+        "mean_test_acc": {
+          "ce": 0.9696,
+          "kl_ce": 0.9685,
+          "dataset_gate": 0.9684
+        },
+        "gate_minus_ce": -0.0013,
+        "gate_minus_best_of_ce_kl_ce": -0.0013
+      },
+      "uci_hydraulic_vibration": {
+        "n_runs": 3,
+        "gate_selected_ce": 2,
+        "mean_teacher_test_acc": 0.9921,
+        "mean_test_acc": {
+          "ce": 0.991,
+          "kl_ce": 0.9922,
+          "dataset_gate": 0.9946
+        },
+        "gate_minus_ce": 0.0036,
+        "gate_minus_best_of_ce_kl_ce": 0.0024
+      },
+      "sers_bacteria_raman_2026": {
+        "n_runs": 3,
+        "gate_selected_ce": 1,
+        "mean_teacher_test_acc": 0.9111,
+        "mean_test_acc": {
+          "ce": 0.8889,
+          "kl_ce": 0.8889,
+          "dataset_gate": 0.8778
+        },
+        "gate_minus_ce": -0.0111,
+        "gate_minus_best_of_ce_kl_ce": -0.0111
+      },
+      "ethanol_nir_spectroscopy": {
+        "n_runs": 5,
+        "gate_selected_ce": 5,
+        "mean_teacher_test_acc": 0.4705,
+        "mean_test_acc": {
+          "ce": 0.7862,
+          "kl_ce": 0.547,
+          "dataset_gate": 0.7862
+        },
+        "gate_minus_ce": 0.0,
+        "gate_minus_best_of_ce_kl_ce": 0.0
+      },
+      "olive_oil_ftir": {
+        "n_runs": 3,
+        "gate_selected_ce": 0,
+        "mean_teacher_test_acc": 0.9333,
+        "mean_test_acc": {
+          "ce": 0.8556,
+          "kl_ce": 0.8667,
+          "dataset_gate": 0.8667
+        },
+        "gate_minus_ce": 0.0111,
+        "gate_minus_best_of_ce_kl_ce": 0.0
+      },
+      "coffee_ftir": {
+        "n_runs": 3,
+        "gate_selected_ce": 1,
+        "mean_teacher_test_acc": 0.9405,
+        "mean_test_acc": {
+          "ce": 0.9405,
+          "kl_ce": 0.9762,
+          "dataset_gate": 0.9643
+        },
+        "gate_minus_ce": 0.0238,
+        "gate_minus_best_of_ce_kl_ce": -0.0119
+      },
+      "meat_ftir": {
+        "n_runs": 3,
+        "gate_selected_ce": 0,
+        "mean_teacher_test_acc": 0.9667,
+        "mean_test_acc": {
+          "ce": 0.9556,
+          "kl_ce": 0.9667,
+          "dataset_gate": 0.9667
+        },
+        "gate_minus_ce": 0.0111,
+        "gate_minus_best_of_ce_kl_ce": 0.0
+      },
+      "uci_har_inertial": {
+        "n_runs": 3,
+        "gate_selected_ce": 1,
+        "mean_teacher_test_acc": 0.9644,
+        "mean_test_acc": {
+          "ce": 0.9655,
+          "kl_ce": 0.9626,
+          "dataset_gate": 0.9635
+        },
+        "gate_minus_ce": -0.0019,
+        "gate_minus_best_of_ce_kl_ce": -0.0019
+      }
+    },
+    "weak_teacher": {
+      "dataset_id": "ethanol_nir_spectroscopy",
+      "gate_selected_ce_on_most_seeds": true,
+      "gate_within_tol_of_ce": true,
+      "tol": 0.02,
+      "kill_criterion_triggered": false,
+      "passed": true
+    },
+    "other_datasets": {
+      "tol": 0.005,
+      "failing": [
+        "coffee_ftir",
+        "sers_bacteria_raman_2026"
+      ],
+      "passed": false
+    }
+  },
+  "wall_seconds": 1234.0
 }

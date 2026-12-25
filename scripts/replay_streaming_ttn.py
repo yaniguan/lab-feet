@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay UCI gas-sensor drift Batches 2..10 with causal streaming TTN (#42).
+"""Replay UCI gas-sensor drift Batches 2..10 with causal streaming TTN (#42, #47).
 
 Example::
 
@@ -49,6 +49,10 @@ def main(argv: list[str] | None = None) -> int:
                 f"wins5={c['batches_beating_naive_by_5pts']}"
             )
         print(f"  success settings: {out[tag]['settings_meeting_success_in_both_orders']}")
+        print(
+            "  accuracy rule met in both orders (any SRAM): "
+            f"{out[tag]['settings_meeting_accuracy_rule_in_both_orders_ignoring_sram_budget']}"
+        )
     if args.json_out:
         Path(args.json_out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.json_out).write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")

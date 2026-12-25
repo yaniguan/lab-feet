@@ -289,7 +289,8 @@
                 "final_loss": 0.07488677904009819,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.106
           },
           {
             "dataset_id": "mnist1d",
@@ -389,7 +390,8 @@
                 "final_loss": 0.05946483037869135,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.1
           },
           {
             "dataset_id": "mnist1d",
@@ -489,10 +491,23 @@
                 "final_loss": 0.04896460391084353,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.1
           }
-        ]
-      }
+        ],
+        "majority_class_baseline": {
+          "mean": 0.102,
+          "std": 0.0028,
+          "min": 0.1,
+          "max": 0.106,
+          "per_seed": [
+            0.106,
+            0.1,
+            0.1
+          ]
+        }
+      },
+      "batch_split_kind": "none"
     },
     "uci_gas_sensor_drift": {
       "dataset_id": "uci_gas_sensor_drift",
@@ -765,7 +780,8 @@
                 "final_loss": 0.04244956682012637,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.2165
           },
           {
             "dataset_id": "uci_gas_sensor_drift",
@@ -865,7 +881,8 @@
                 "final_loss": 0.044353306930514425,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.2165
           },
           {
             "dataset_id": "uci_gas_sensor_drift",
@@ -965,9 +982,21 @@
                 "final_loss": 0.04701715453325309,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.2165
           }
-        ]
+        ],
+        "majority_class_baseline": {
+          "mean": 0.2165,
+          "std": 0.0,
+          "min": 0.2165,
+          "max": 0.2165,
+          "per_seed": [
+            0.2165,
+            0.2165,
+            0.2165
+          ]
+        }
       },
       "temporal_split": {
         "splits": {
@@ -1225,7 +1254,8 @@
                 "final_loss": 0.030897034247863,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.1722
           },
           {
             "dataset_id": "uci_gas_sensor_drift",
@@ -1325,7 +1355,8 @@
                 "final_loss": 0.03736724569400776,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.1722
           },
           {
             "dataset_id": "uci_gas_sensor_drift",
@@ -1425,10 +1456,23 @@
                 "final_loss": 0.03474972564972923,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.1722
           }
-        ]
-      }
+        ],
+        "majority_class_baseline": {
+          "mean": 0.1722,
+          "std": 0.0,
+          "min": 0.1722,
+          "max": 0.1722,
+          "per_seed": [
+            0.1722,
+            0.1722,
+            0.1722
+          ]
+        }
+      },
+      "batch_split_kind": "chronological"
     },
     "uci_har_inertial": {
       "dataset_id": "uci_har_inertial",
@@ -1701,7 +1745,8 @@
                 "final_loss": 0.04402386518047995,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.1822
           },
           {
             "dataset_id": "uci_har_inertial",
@@ -1801,7 +1846,8 @@
                 "final_loss": 0.05351019577626793,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.1887
           },
           {
             "dataset_id": "uci_har_inertial",
@@ -1901,10 +1947,23 @@
                 "final_loss": 0.05212363652338737,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.1887
           }
-        ]
-      }
+        ],
+        "majority_class_baseline": {
+          "mean": 0.1865,
+          "std": 0.0031,
+          "min": 0.1822,
+          "max": 0.1887,
+          "per_seed": [
+            0.1822,
+            0.1887,
+            0.1887
+          ]
+        }
+      },
+      "batch_split_kind": "none"
     },
     "cwru_bearing_vibration": {
       "dataset_id": "cwru_bearing_vibration",
@@ -2177,7 +2236,8 @@
                 "final_loss": 0.0668264571333632,
                 "converged": false
               }
-            }
+            },
+            "majority_class_baseline": 0.3795
           },
           {
             "dataset_id": "cwru_bearing_vibration",
@@ -2277,7 +2337,8 @@
                 "final_loss": 0.0788991191775626,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.3795
           },
           {
             "dataset_id": "cwru_bearing_vibration",
@@ -2377,9 +2438,21 @@
                 "final_loss": 0.05781525626029611,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.3795
           }
-        ]
+        ],
+        "majority_class_baseline": {
+          "mean": 0.3795,
+          "std": 0.0,
+          "min": 0.3795,
+          "max": 0.3795,
+          "per_seed": [
+            0.3795,
+            0.3795,
+            0.3795
+          ]
+        }
       },
       "temporal_split": {
         "splits": {
@@ -2637,7 +2710,8 @@
                 "final_loss": 0.06952040998463645,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.5
           },
           {
             "dataset_id": "cwru_bearing_vibration",
@@ -2737,7 +2811,8 @@
                 "final_loss": 0.06508184237695551,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.5
           },
           {
             "dataset_id": "cwru_bearing_vibration",
@@ -2837,10 +2912,23 @@
                 "final_loss": 0.05792526656287179,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.5
           }
-        ]
-      }
+        ],
+        "majority_class_baseline": {
+          "mean": 0.5,
+          "std": 0.0,
+          "min": 0.5,
+          "max": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "batch_split_kind": "severity_extrapolation"
     },
     "uci_hydraulic_vibration": {
       "dataset_id": "uci_hydraulic_vibration",
@@ -3113,7 +3201,8 @@
                 "final_loss": 0.2256141219981319,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.5109
           },
           {
             "dataset_id": "uci_hydraulic_vibration",
@@ -3213,7 +3302,8 @@
                 "final_loss": 0.2170850522083522,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.5109
           },
           {
             "dataset_id": "uci_hydraulic_vibration",
@@ -3313,9 +3403,21 @@
                 "final_loss": 0.23981959860822616,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.5109
           }
-        ]
+        ],
+        "majority_class_baseline": {
+          "mean": 0.5109,
+          "std": 0.0,
+          "min": 0.5109,
+          "max": 0.5109,
+          "per_seed": [
+            0.5109,
+            0.5109,
+            0.5109
+          ]
+        }
       },
       "temporal_split": {
         "splits": {
@@ -3573,7 +3675,8 @@
                 "final_loss": 0.23185201455787446,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.5082
           },
           {
             "dataset_id": "uci_hydraulic_vibration",
@@ -3673,7 +3776,8 @@
                 "final_loss": 0.20896490422981148,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.5082
           },
           {
             "dataset_id": "uci_hydraulic_vibration",
@@ -3773,10 +3877,23 @@
                 "final_loss": 0.2136067724541614,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.5082
           }
-        ]
-      }
+        ],
+        "majority_class_baseline": {
+          "mean": 0.5082,
+          "std": 0.0,
+          "min": 0.5082,
+          "max": 0.5082,
+          "per_seed": [
+            0.5082,
+            0.5082,
+            0.5082
+          ]
+        }
+      },
+      "batch_split_kind": "cooler_regime"
     },
     "sers_bacteria_raman_2026": {
       "dataset_id": "sers_bacteria_raman_2026",
@@ -4049,7 +4166,8 @@
                 "final_loss": 0.05213093881805738,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.1333
           },
           {
             "dataset_id": "sers_bacteria_raman_2026",
@@ -4149,7 +4267,8 @@
                 "final_loss": 0.058216162187897644,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.1333
           },
           {
             "dataset_id": "sers_bacteria_raman_2026",
@@ -4249,9 +4368,21 @@
                 "final_loss": 0.05785636390572873,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.1333
           }
-        ]
+        ],
+        "majority_class_baseline": {
+          "mean": 0.1333,
+          "std": 0.0,
+          "min": 0.1333,
+          "max": 0.1333,
+          "per_seed": [
+            0.1333,
+            0.1333,
+            0.1333
+          ]
+        }
       },
       "temporal_split": {
         "splits": {
@@ -4509,7 +4640,8 @@
                 "final_loss": 0.0422335991428958,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.1111
           },
           {
             "dataset_id": "sers_bacteria_raman_2026",
@@ -4609,7 +4741,8 @@
                 "final_loss": 0.0431277458038595,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.1111
           },
           {
             "dataset_id": "sers_bacteria_raman_2026",
@@ -4709,10 +4842,23 @@
                 "final_loss": 0.0683476620250278,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.1111
           }
-        ]
-      }
+        ],
+        "majority_class_baseline": {
+          "mean": 0.1111,
+          "std": 0.0,
+          "min": 0.1111,
+          "max": 0.1111,
+          "per_seed": [
+            0.1111,
+            0.1111,
+            0.1111
+          ]
+        }
+      },
+      "batch_split_kind": "acquisition_order"
     },
     "ethanol_nir_spectroscopy": {
       "dataset_id": "ethanol_nir_spectroscopy",
@@ -4985,7 +5131,8 @@
                 "final_loss": 0.04677577790972908,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.252
           },
           {
             "dataset_id": "ethanol_nir_spectroscopy",
@@ -5085,7 +5232,8 @@
                 "final_loss": 0.04009526114032118,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.251
           },
           {
             "dataset_id": "ethanol_nir_spectroscopy",
@@ -5185,9 +5333,21 @@
                 "final_loss": 0.05942185260231709,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.251
           }
-        ]
+        ],
+        "majority_class_baseline": {
+          "mean": 0.2513,
+          "std": 0.0005,
+          "min": 0.251,
+          "max": 0.252,
+          "per_seed": [
+            0.252,
+            0.251,
+            0.251
+          ]
+        }
       },
       "temporal_split": {
         "splits": {
@@ -5445,7 +5605,8 @@
                 "final_loss": 0.04793343617218008,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.252
           },
           {
             "dataset_id": "ethanol_nir_spectroscopy",
@@ -5545,7 +5706,8 @@
                 "final_loss": 0.039636469610201806,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.252
           },
           {
             "dataset_id": "ethanol_nir_spectroscopy",
@@ -5645,10 +5807,23 @@
                 "final_loss": 0.07452761820025243,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.252
           }
-        ]
-      }
+        ],
+        "majority_class_baseline": {
+          "mean": 0.252,
+          "std": 0.0,
+          "min": 0.252,
+          "max": 0.252,
+          "per_seed": [
+            0.252,
+            0.252,
+            0.252
+          ]
+        }
+      },
+      "batch_split_kind": "archive_train_test"
     },
     "olive_oil_ftir": {
       "dataset_id": "olive_oil_ftir",
@@ -5921,7 +6096,8 @@
                 "final_loss": 0.016941300903757412,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.4
           },
           {
             "dataset_id": "olive_oil_ftir",
@@ -6021,7 +6197,8 @@
                 "final_loss": 0.021252411417663097,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.4
           },
           {
             "dataset_id": "olive_oil_ftir",
@@ -6121,9 +6298,21 @@
                 "final_loss": 0.021698263008147478,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.4
           }
-        ]
+        ],
+        "majority_class_baseline": {
+          "mean": 0.4,
+          "std": 0.0,
+          "min": 0.4,
+          "max": 0.4,
+          "per_seed": [
+            0.4,
+            0.4,
+            0.4
+          ]
+        }
       },
       "temporal_split": {
         "splits": {
@@ -6381,7 +6570,8 @@
                 "final_loss": 0.01596215118964513,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.4
           },
           {
             "dataset_id": "olive_oil_ftir",
@@ -6481,7 +6671,8 @@
                 "final_loss": 0.019059279933571815,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.4
           },
           {
             "dataset_id": "olive_oil_ftir",
@@ -6581,10 +6772,23 @@
                 "final_loss": 0.028728970636924107,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.4
           }
-        ]
-      }
+        ],
+        "majority_class_baseline": {
+          "mean": 0.4,
+          "std": 0.0,
+          "min": 0.4,
+          "max": 0.4,
+          "per_seed": [
+            0.4,
+            0.4,
+            0.4
+          ]
+        }
+      },
+      "batch_split_kind": "archive_train_test"
     },
     "coffee_ftir": {
       "dataset_id": "coffee_ftir",
@@ -6857,7 +7061,8 @@
                 "final_loss": 0.007291891823776744,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.5357
           },
           {
             "dataset_id": "coffee_ftir",
@@ -6957,7 +7162,8 @@
                 "final_loss": 0.007598230883366231,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.5
           },
           {
             "dataset_id": "coffee_ftir",
@@ -7057,9 +7263,21 @@
                 "final_loss": 0.006933976585666339,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.5
           }
-        ]
+        ],
+        "majority_class_baseline": {
+          "mean": 0.5119,
+          "std": 0.0168,
+          "min": 0.5,
+          "max": 0.5357,
+          "per_seed": [
+            0.5357,
+            0.5,
+            0.5
+          ]
+        }
       },
       "temporal_split": {
         "splits": {
@@ -7317,7 +7535,8 @@
                 "final_loss": 0.0073137875985015526,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.5357
           },
           {
             "dataset_id": "coffee_ftir",
@@ -7417,7 +7636,8 @@
                 "final_loss": 0.014630693857642737,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.5357
           },
           {
             "dataset_id": "coffee_ftir",
@@ -7517,10 +7737,23 @@
                 "final_loss": 0.006734472487799146,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.5357
           }
-        ]
-      }
+        ],
+        "majority_class_baseline": {
+          "mean": 0.5357,
+          "std": 0.0,
+          "min": 0.5357,
+          "max": 0.5357,
+          "per_seed": [
+            0.5357,
+            0.5357,
+            0.5357
+          ]
+        }
+      },
+      "batch_split_kind": "archive_train_test"
     },
     "meat_ftir": {
       "dataset_id": "meat_ftir",
@@ -7793,7 +8026,8 @@
                 "final_loss": 0.013993253465741873,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.3333
           },
           {
             "dataset_id": "meat_ftir",
@@ -7893,7 +8127,8 @@
                 "final_loss": 0.019461285322904587,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.3333
           },
           {
             "dataset_id": "meat_ftir",
@@ -7993,9 +8228,21 @@
                 "final_loss": 0.028760587330907583,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.3333
           }
-        ]
+        ],
+        "majority_class_baseline": {
+          "mean": 0.3333,
+          "std": 0.0,
+          "min": 0.3333,
+          "max": 0.3333,
+          "per_seed": [
+            0.3333,
+            0.3333,
+            0.3333
+          ]
+        }
       },
       "temporal_split": {
         "splits": {
@@ -8253,7 +8500,8 @@
                 "final_loss": 0.013730969512835145,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.3333
           },
           {
             "dataset_id": "meat_ftir",
@@ -8353,7 +8601,8 @@
                 "final_loss": 0.01917462982237339,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.3333
           },
           {
             "dataset_id": "meat_ftir",
@@ -8453,10 +8702,23 @@
                 "final_loss": 0.013354560360312462,
                 "converged": true
               }
-            }
+            },
+            "majority_class_baseline": 0.3333
           }
-        ]
-      }
+        ],
+        "majority_class_baseline": {
+          "mean": 0.3333,
+          "std": 0.0,
+          "min": 0.3333,
+          "max": 0.3333,
+          "per_seed": [
+            0.3333,
+            0.3333,
+            0.3333
+          ]
+        }
+      },
+      "batch_split_kind": "archive_train_test"
     }
   },
   "uci_gas_sensor_drift_abstention": {
@@ -9415,5 +9677,10 @@
         }
       ]
     }
+  },
+  "annotations": {
+    "uci_hydraulic_vibration": "Rows were trained on the VS1-only input, which carries no valve information: every column sits at the majority-class rate (random 0.5109, cooler-regime split 0.5082). The parser now uses PS1+FS1 (#46); these rows were not rerun on GPU.",
+    "cwru_bearing_vibration.temporal_split": "Fault-size severity extrapolation (test = 0.028 in faults, classes 1 and 2 only, 467 each), not a chronological split; 0.5000 equals the majority-class baseline (#46).",
+    "edge_mlp_student.onnx_qlinear_top1_agreement": "Measured with the pre-#48 qlinear exporter, which re-quantized hidden pre-bias outputs and derived its own input clips. The exporter now computes forward_int8 exactly; benchmarks/results/onnx_qlinear_parity_cpu.json is the CPU re-check. Not rerun on GPU."
   }
 }

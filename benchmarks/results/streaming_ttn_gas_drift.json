@@ -167,146 +167,6 @@
       {
         "order": "file",
         "mode": "window",
-        "k": 1,
-        "freeze_on_safe_hold": false,
-        "state_bytes": 258,
-        "per_batch": {
-          "2": {
-            "coverage_pct": 98.8746,
-            "accepted_accuracy_pct": 88.374,
-            "silent_error_rate_pct": 11.4952,
-            "aurc": 0.0615
-          },
-          "3": {
-            "coverage_pct": 99.8739,
-            "accepted_accuracy_pct": 83.5859,
-            "silent_error_rate_pct": 16.3934,
-            "aurc": 0.0669
-          },
-          "4": {
-            "coverage_pct": 82.6087,
-            "accepted_accuracy_pct": 76.6917,
-            "silent_error_rate_pct": 19.2547,
-            "aurc": 0.1186
-          },
-          "5": {
-            "coverage_pct": 97.4619,
-            "accepted_accuracy_pct": 46.3542,
-            "silent_error_rate_pct": 52.2843,
-            "aurc": 0.2773
-          },
-          "6": {
-            "coverage_pct": 86.3478,
-            "accepted_accuracy_pct": 56.1934,
-            "silent_error_rate_pct": 37.8261,
-            "aurc": 0.2143
-          },
-          "7": {
-            "coverage_pct": 75.5605,
-            "accepted_accuracy_pct": 55.2381,
-            "silent_error_rate_pct": 33.8223,
-            "aurc": 0.2562
-          },
-          "8": {
-            "coverage_pct": 48.2993,
-            "accepted_accuracy_pct": 43.662,
-            "silent_error_rate_pct": 27.2109,
-            "aurc": 0.4949
-          },
-          "9": {
-            "coverage_pct": 58.0851,
-            "accepted_accuracy_pct": 78.022,
-            "silent_error_rate_pct": 12.766,
-            "aurc": 0.2218
-          },
-          "10": {
-            "coverage_pct": 91.5278,
-            "accepted_accuracy_pct": 50.3794,
-            "silent_error_rate_pct": 45.4167,
-            "aurc": 0.3665
-          }
-        },
-        "criteria": {
-          "within_sram_budget": true,
-          "batch6_accepted_accuracy_pct": 56.1934,
-          "batch6_ge_half_gap": false,
-          "silent_error_le_naive_all_batches": true,
-          "batches_beating_naive_by_5pts": 5
-        }
-      },
-      {
-        "order": "file",
-        "mode": "window",
-        "k": 1,
-        "freeze_on_safe_hold": true,
-        "state_bytes": 258,
-        "per_batch": {
-          "2": {
-            "coverage_pct": 98.8746,
-            "accepted_accuracy_pct": 88.374,
-            "silent_error_rate_pct": 11.4952,
-            "aurc": 0.0615
-          },
-          "3": {
-            "coverage_pct": 99.8739,
-            "accepted_accuracy_pct": 83.5859,
-            "silent_error_rate_pct": 16.3934,
-            "aurc": 0.0669
-          },
-          "4": {
-            "coverage_pct": 82.6087,
-            "accepted_accuracy_pct": 76.6917,
-            "silent_error_rate_pct": 19.2547,
-            "aurc": 0.1186
-          },
-          "5": {
-            "coverage_pct": 97.4619,
-            "accepted_accuracy_pct": 46.3542,
-            "silent_error_rate_pct": 52.2843,
-            "aurc": 0.2773
-          },
-          "6": {
-            "coverage_pct": 86.3478,
-            "accepted_accuracy_pct": 56.1934,
-            "silent_error_rate_pct": 37.8261,
-            "aurc": 0.2143
-          },
-          "7": {
-            "coverage_pct": 75.5605,
-            "accepted_accuracy_pct": 55.2381,
-            "silent_error_rate_pct": 33.8223,
-            "aurc": 0.2562
-          },
-          "8": {
-            "coverage_pct": 48.2993,
-            "accepted_accuracy_pct": 43.662,
-            "silent_error_rate_pct": 27.2109,
-            "aurc": 0.4949
-          },
-          "9": {
-            "coverage_pct": 58.0851,
-            "accepted_accuracy_pct": 78.022,
-            "silent_error_rate_pct": 12.766,
-            "aurc": 0.2218
-          },
-          "10": {
-            "coverage_pct": 91.5278,
-            "accepted_accuracy_pct": 50.3794,
-            "silent_error_rate_pct": 45.4167,
-            "aurc": 0.3665
-          }
-        },
-        "criteria": {
-          "within_sram_budget": true,
-          "batch6_accepted_accuracy_pct": 56.1934,
-          "batch6_ge_half_gap": false,
-          "silent_error_le_naive_all_batches": true,
-          "batches_beating_naive_by_5pts": 5
-        }
-      },
-      {
-        "order": "file",
-        "mode": "window",
         "k": 8,
         "freeze_on_safe_hold": false,
         "state_bytes": 2050,
@@ -1145,143 +1005,843 @@
         }
       },
       {
-        "order": "shuffled",
-        "mode": "window",
-        "k": 1,
+        "order": "file",
+        "mode": "class_ema",
+        "rate": 0.005,
         "freeze_on_safe_hold": false,
-        "state_bytes": 258,
+        "state_bytes": 1539,
         "per_batch": {
           "2": {
-            "coverage_pct": 98.8746,
-            "accepted_accuracy_pct": 88.374,
-            "silent_error_rate_pct": 11.4952,
-            "aurc": 0.0615
+            "coverage_pct": 97.6688,
+            "accepted_accuracy_pct": 89.465,
+            "silent_error_rate_pct": 10.2894,
+            "aurc": 0.014
           },
           "3": {
-            "coverage_pct": 99.8739,
-            "accepted_accuracy_pct": 83.5859,
-            "silent_error_rate_pct": 16.3934,
-            "aurc": 0.0669
+            "coverage_pct": 89.3443,
+            "accepted_accuracy_pct": 90.4023,
+            "silent_error_rate_pct": 8.575,
+            "aurc": 0.0262
           },
           "4": {
-            "coverage_pct": 82.6087,
-            "accepted_accuracy_pct": 76.6917,
-            "silent_error_rate_pct": 19.2547,
-            "aurc": 0.1186
+            "coverage_pct": 85.0932,
+            "accepted_accuracy_pct": 80.292,
+            "silent_error_rate_pct": 16.7702,
+            "aurc": 0.0741
           },
           "5": {
-            "coverage_pct": 97.4619,
-            "accepted_accuracy_pct": 46.3542,
-            "silent_error_rate_pct": 52.2843,
-            "aurc": 0.2773
+            "coverage_pct": 95.9391,
+            "accepted_accuracy_pct": 74.6032,
+            "silent_error_rate_pct": 24.3655,
+            "aurc": 0.0918
           },
           "6": {
-            "coverage_pct": 86.3478,
-            "accepted_accuracy_pct": 56.1934,
-            "silent_error_rate_pct": 37.8261,
-            "aurc": 0.2143
+            "coverage_pct": 94.913,
+            "accepted_accuracy_pct": 91.0215,
+            "silent_error_rate_pct": 8.5217,
+            "aurc": 0.0367
           },
           "7": {
-            "coverage_pct": 75.5605,
-            "accepted_accuracy_pct": 55.2381,
-            "silent_error_rate_pct": 33.8223,
-            "aurc": 0.2562
+            "coverage_pct": 86.4102,
+            "accepted_accuracy_pct": 68.3857,
+            "silent_error_rate_pct": 27.318,
+            "aurc": 0.1855
           },
           "8": {
-            "coverage_pct": 48.2993,
-            "accepted_accuracy_pct": 43.662,
-            "silent_error_rate_pct": 27.2109,
-            "aurc": 0.4949
+            "coverage_pct": 50.6803,
+            "accepted_accuracy_pct": 77.1812,
+            "silent_error_rate_pct": 11.5646,
+            "aurc": 0.1849
           },
           "9": {
-            "coverage_pct": 58.0851,
-            "accepted_accuracy_pct": 78.022,
-            "silent_error_rate_pct": 12.766,
-            "aurc": 0.2218
+            "coverage_pct": 66.8085,
+            "accepted_accuracy_pct": 36.9427,
+            "silent_error_rate_pct": 42.1277,
+            "aurc": 0.4623
           },
           "10": {
-            "coverage_pct": 91.5278,
-            "accepted_accuracy_pct": 50.3794,
-            "silent_error_rate_pct": 45.4167,
-            "aurc": 0.3665
+            "coverage_pct": 91.25,
+            "accepted_accuracy_pct": 47.9148,
+            "silent_error_rate_pct": 47.5278,
+            "aurc": 0.4338
           }
         },
         "criteria": {
-          "within_sram_budget": true,
-          "batch6_accepted_accuracy_pct": 56.1934,
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 91.0215,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 6
+        }
+      },
+      {
+        "order": "file",
+        "mode": "class_ema",
+        "rate": 0.005,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 1539,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 95.4984,
+            "accepted_accuracy_pct": 93.8552,
+            "silent_error_rate_pct": 5.8682,
+            "aurc": 0.0084
+          },
+          "3": {
+            "coverage_pct": 96.8474,
+            "accepted_accuracy_pct": 85.612,
+            "silent_error_rate_pct": 13.9344,
+            "aurc": 0.0411
+          },
+          "4": {
+            "coverage_pct": 81.9876,
+            "accepted_accuracy_pct": 81.0606,
+            "silent_error_rate_pct": 15.528,
+            "aurc": 0.0727
+          },
+          "5": {
+            "coverage_pct": 98.9848,
+            "accepted_accuracy_pct": 75.3846,
+            "silent_error_rate_pct": 24.3655,
+            "aurc": 0.0866
+          },
+          "6": {
+            "coverage_pct": 92.8261,
+            "accepted_accuracy_pct": 80.0468,
+            "silent_error_rate_pct": 18.5217,
+            "aurc": 0.0518
+          },
+          "7": {
+            "coverage_pct": 87.0191,
+            "accepted_accuracy_pct": 65.3626,
+            "silent_error_rate_pct": 30.1412,
+            "aurc": 0.1751
+          },
+          "8": {
+            "coverage_pct": 88.0952,
+            "accepted_accuracy_pct": 85.3282,
+            "silent_error_rate_pct": 12.9252,
+            "aurc": 0.1052
+          },
+          "9": {
+            "coverage_pct": 69.1489,
+            "accepted_accuracy_pct": 60.6154,
+            "silent_error_rate_pct": 27.234,
+            "aurc": 0.2296
+          },
+          "10": {
+            "coverage_pct": 90.8611,
+            "accepted_accuracy_pct": 51.7579,
+            "silent_error_rate_pct": 43.8333,
+            "aurc": 0.4226
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 80.0468,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 7
+        }
+      },
+      {
+        "order": "file",
+        "mode": "class_ema",
+        "rate": 0.01,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 1539,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 91.9614,
+            "accepted_accuracy_pct": 94.5804,
+            "silent_error_rate_pct": 4.9839,
+            "aurc": 0.0101
+          },
+          "3": {
+            "coverage_pct": 94.5776,
+            "accepted_accuracy_pct": 88.4,
+            "silent_error_rate_pct": 10.971,
+            "aurc": 0.0241
+          },
+          "4": {
+            "coverage_pct": 80.7453,
+            "accepted_accuracy_pct": 82.3077,
+            "silent_error_rate_pct": 14.2857,
+            "aurc": 0.0659
+          },
+          "5": {
+            "coverage_pct": 99.4924,
+            "accepted_accuracy_pct": 75.5102,
+            "silent_error_rate_pct": 24.3655,
+            "aurc": 0.0832
+          },
+          "6": {
+            "coverage_pct": 93.2609,
+            "accepted_accuracy_pct": 89.2774,
+            "silent_error_rate_pct": 10.0,
+            "aurc": 0.0354
+          },
+          "7": {
+            "coverage_pct": 86.9084,
+            "accepted_accuracy_pct": 67.3885,
+            "silent_error_rate_pct": 28.3421,
+            "aurc": 0.1795
+          },
+          "8": {
+            "coverage_pct": 55.4422,
+            "accepted_accuracy_pct": 78.5276,
+            "silent_error_rate_pct": 11.9048,
+            "aurc": 0.1749
+          },
+          "9": {
+            "coverage_pct": 62.3404,
+            "accepted_accuracy_pct": 49.1468,
+            "silent_error_rate_pct": 31.7021,
+            "aurc": 0.3888
+          },
+          "10": {
+            "coverage_pct": 90.6944,
+            "accepted_accuracy_pct": 50.3828,
+            "silent_error_rate_pct": 45.0,
+            "aurc": 0.4286
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 89.2774,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 6
+        }
+      },
+      {
+        "order": "file",
+        "mode": "class_ema",
+        "rate": 0.01,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 1539,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 93.2476,
+            "accepted_accuracy_pct": 95.6897,
+            "silent_error_rate_pct": 4.0193,
+            "aurc": 0.0084
+          },
+          "3": {
+            "coverage_pct": 96.2799,
+            "accepted_accuracy_pct": 87.2954,
+            "silent_error_rate_pct": 12.232,
+            "aurc": 0.023
+          },
+          "4": {
+            "coverage_pct": 84.472,
+            "accepted_accuracy_pct": 78.6765,
+            "silent_error_rate_pct": 18.0124,
+            "aurc": 0.0727
+          },
+          "5": {
+            "coverage_pct": 98.9848,
+            "accepted_accuracy_pct": 75.3846,
+            "silent_error_rate_pct": 24.3655,
+            "aurc": 0.1311
+          },
+          "6": {
+            "coverage_pct": 86.5652,
+            "accepted_accuracy_pct": 85.0326,
+            "silent_error_rate_pct": 12.9565,
+            "aurc": 0.0491
+          },
+          "7": {
+            "coverage_pct": 87.2405,
+            "accepted_accuracy_pct": 66.3388,
+            "silent_error_rate_pct": 29.3662,
+            "aurc": 0.1667
+          },
+          "8": {
+            "coverage_pct": 77.8912,
+            "accepted_accuracy_pct": 85.1528,
+            "silent_error_rate_pct": 11.5646,
+            "aurc": 0.1186
+          },
+          "9": {
+            "coverage_pct": 67.8723,
+            "accepted_accuracy_pct": 56.4263,
+            "silent_error_rate_pct": 29.5745,
+            "aurc": 0.2772
+          },
+          "10": {
+            "coverage_pct": 91.6944,
+            "accepted_accuracy_pct": 50.924,
+            "silent_error_rate_pct": 45.0,
+            "aurc": 0.4378
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 85.0326,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 7
+        }
+      },
+      {
+        "order": "file",
+        "mode": "class_ema",
+        "rate": 0.02,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 1539,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 98.0707,
+            "accepted_accuracy_pct": 88.9344,
+            "silent_error_rate_pct": 10.8521,
+            "aurc": 0.0132
+          },
+          "3": {
+            "coverage_pct": 94.3884,
+            "accepted_accuracy_pct": 88.3768,
+            "silent_error_rate_pct": 10.971,
+            "aurc": 0.0224
+          },
+          "4": {
+            "coverage_pct": 92.5466,
+            "accepted_accuracy_pct": 80.5369,
+            "silent_error_rate_pct": 18.0124,
+            "aurc": 0.0568
+          },
+          "5": {
+            "coverage_pct": 99.4924,
+            "accepted_accuracy_pct": 75.5102,
+            "silent_error_rate_pct": 24.3655,
+            "aurc": 0.1162
+          },
+          "6": {
+            "coverage_pct": 94.0,
+            "accepted_accuracy_pct": 91.4431,
+            "silent_error_rate_pct": 8.0435,
+            "aurc": 0.0375
+          },
+          "7": {
+            "coverage_pct": 87.1575,
+            "accepted_accuracy_pct": 67.2277,
+            "silent_error_rate_pct": 28.5635,
+            "aurc": 0.1794
+          },
+          "8": {
+            "coverage_pct": 57.8231,
+            "accepted_accuracy_pct": 80.5882,
+            "silent_error_rate_pct": 11.2245,
+            "aurc": 0.2143
+          },
+          "9": {
+            "coverage_pct": 70.0,
+            "accepted_accuracy_pct": 45.8967,
+            "silent_error_rate_pct": 37.8723,
+            "aurc": 0.3643
+          },
+          "10": {
+            "coverage_pct": 90.0278,
+            "accepted_accuracy_pct": 51.0336,
+            "silent_error_rate_pct": 44.0833,
+            "aurc": 0.4198
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 91.4431,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 5
+        }
+      },
+      {
+        "order": "file",
+        "mode": "class_ema",
+        "rate": 0.02,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 1539,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 97.8296,
+            "accepted_accuracy_pct": 89.6467,
+            "silent_error_rate_pct": 10.1286,
+            "aurc": 0.0115
+          },
+          "3": {
+            "coverage_pct": 96.9735,
+            "accepted_accuracy_pct": 86.4759,
+            "silent_error_rate_pct": 13.1148,
+            "aurc": 0.0209
+          },
+          "4": {
+            "coverage_pct": 88.8199,
+            "accepted_accuracy_pct": 79.021,
+            "silent_error_rate_pct": 18.6335,
+            "aurc": 0.0757
+          },
+          "5": {
+            "coverage_pct": 98.9848,
+            "accepted_accuracy_pct": 75.3846,
+            "silent_error_rate_pct": 24.3655,
+            "aurc": 0.1834
+          },
+          "6": {
+            "coverage_pct": 82.0,
+            "accepted_accuracy_pct": 89.5016,
+            "silent_error_rate_pct": 8.6087,
+            "aurc": 0.0449
+          },
+          "7": {
+            "coverage_pct": 86.6316,
+            "accepted_accuracy_pct": 66.0383,
+            "silent_error_rate_pct": 29.4215,
+            "aurc": 0.1777
+          },
+          "8": {
+            "coverage_pct": 59.5238,
+            "accepted_accuracy_pct": 82.8571,
+            "silent_error_rate_pct": 10.2041,
+            "aurc": 0.2025
+          },
+          "9": {
+            "coverage_pct": 68.5106,
+            "accepted_accuracy_pct": 50.3106,
+            "silent_error_rate_pct": 34.0426,
+            "aurc": 0.3266
+          },
+          "10": {
+            "coverage_pct": 90.9167,
+            "accepted_accuracy_pct": 50.6263,
+            "silent_error_rate_pct": 44.8889,
+            "aurc": 0.4361
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 89.5016,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 5
+        }
+      },
+      {
+        "order": "file",
+        "mode": "balanced_window",
+        "k": 6,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 1544,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.1961,
+            "accepted_accuracy_pct": 89.7893,
+            "silent_error_rate_pct": 10.1286,
+            "aurc": 0.0336
+          },
+          "3": {
+            "coverage_pct": 98.802,
+            "accepted_accuracy_pct": 83.6631,
+            "silent_error_rate_pct": 16.1412,
+            "aurc": 0.0653
+          },
+          "4": {
+            "coverage_pct": 88.8199,
+            "accepted_accuracy_pct": 82.5175,
+            "silent_error_rate_pct": 15.528,
+            "aurc": 0.1034
+          },
+          "5": {
+            "coverage_pct": 94.9239,
+            "accepted_accuracy_pct": 47.0588,
+            "silent_error_rate_pct": 50.2538,
+            "aurc": 0.3003
+          },
+          "6": {
+            "coverage_pct": 86.7391,
+            "accepted_accuracy_pct": 56.9925,
+            "silent_error_rate_pct": 37.3043,
+            "aurc": 0.2004
+          },
+          "7": {
+            "coverage_pct": 82.7014,
+            "accepted_accuracy_pct": 51.071,
+            "silent_error_rate_pct": 40.465,
+            "aurc": 0.265
+          },
+          "8": {
+            "coverage_pct": 70.068,
+            "accepted_accuracy_pct": 40.2913,
+            "silent_error_rate_pct": 41.8367,
+            "aurc": 0.4921
+          },
+          "9": {
+            "coverage_pct": 63.8298,
+            "accepted_accuracy_pct": 70.0,
+            "silent_error_rate_pct": 19.1489,
+            "aurc": 0.2258
+          },
+          "10": {
+            "coverage_pct": 90.4444,
+            "accepted_accuracy_pct": 48.7715,
+            "silent_error_rate_pct": 46.3333,
+            "aurc": 0.3894
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 56.9925,
           "batch6_ge_half_gap": false,
           "silent_error_le_naive_all_batches": true,
           "batches_beating_naive_by_5pts": 5
         }
       },
       {
-        "order": "shuffled",
-        "mode": "window",
-        "k": 1,
+        "order": "file",
+        "mode": "balanced_window",
+        "k": 6,
         "freeze_on_safe_hold": true,
-        "state_bytes": 258,
+        "state_bytes": 1544,
         "per_batch": {
           "2": {
-            "coverage_pct": 98.8746,
-            "accepted_accuracy_pct": 88.374,
-            "silent_error_rate_pct": 11.4952,
-            "aurc": 0.0615
+            "coverage_pct": 99.2765,
+            "accepted_accuracy_pct": 89.5547,
+            "silent_error_rate_pct": 10.3698,
+            "aurc": 0.0331
           },
           "3": {
-            "coverage_pct": 99.8739,
-            "accepted_accuracy_pct": 83.5859,
-            "silent_error_rate_pct": 16.3934,
-            "aurc": 0.0669
+            "coverage_pct": 99.7478,
+            "accepted_accuracy_pct": 83.6915,
+            "silent_error_rate_pct": 16.2673,
+            "aurc": 0.0659
           },
           "4": {
-            "coverage_pct": 82.6087,
-            "accepted_accuracy_pct": 76.6917,
+            "coverage_pct": 86.3354,
+            "accepted_accuracy_pct": 77.6978,
             "silent_error_rate_pct": 19.2547,
-            "aurc": 0.1186
+            "aurc": 0.1105
           },
           "5": {
-            "coverage_pct": 97.4619,
-            "accepted_accuracy_pct": 46.3542,
-            "silent_error_rate_pct": 52.2843,
-            "aurc": 0.2773
+            "coverage_pct": 78.6802,
+            "accepted_accuracy_pct": 61.9355,
+            "silent_error_rate_pct": 29.9492,
+            "aurc": 0.2736
           },
           "6": {
-            "coverage_pct": 86.3478,
-            "accepted_accuracy_pct": 56.1934,
-            "silent_error_rate_pct": 37.8261,
-            "aurc": 0.2143
+            "coverage_pct": 85.913,
+            "accepted_accuracy_pct": 57.4393,
+            "silent_error_rate_pct": 36.5652,
+            "aurc": 0.2079
           },
           "7": {
-            "coverage_pct": 75.5605,
-            "accepted_accuracy_pct": 55.2381,
-            "silent_error_rate_pct": 33.8223,
-            "aurc": 0.2562
+            "coverage_pct": 83.0888,
+            "accepted_accuracy_pct": 51.3991,
+            "silent_error_rate_pct": 40.382,
+            "aurc": 0.2636
           },
           "8": {
-            "coverage_pct": 48.2993,
-            "accepted_accuracy_pct": 43.662,
-            "silent_error_rate_pct": 27.2109,
-            "aurc": 0.4949
+            "coverage_pct": 72.7891,
+            "accepted_accuracy_pct": 39.2523,
+            "silent_error_rate_pct": 44.2177,
+            "aurc": 0.4796
           },
           "9": {
-            "coverage_pct": 58.0851,
-            "accepted_accuracy_pct": 78.022,
-            "silent_error_rate_pct": 12.766,
-            "aurc": 0.2218
+            "coverage_pct": 63.4043,
+            "accepted_accuracy_pct": 71.4765,
+            "silent_error_rate_pct": 18.0851,
+            "aurc": 0.2258
           },
           "10": {
-            "coverage_pct": 91.5278,
-            "accepted_accuracy_pct": 50.3794,
-            "silent_error_rate_pct": 45.4167,
-            "aurc": 0.3665
+            "coverage_pct": 91.9722,
+            "accepted_accuracy_pct": 50.3171,
+            "silent_error_rate_pct": 45.6944,
+            "aurc": 0.3732
           }
         },
         "criteria": {
-          "within_sram_budget": true,
-          "batch6_accepted_accuracy_pct": 56.1934,
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 57.4393,
           "batch6_ge_half_gap": false,
           "silent_error_le_naive_all_batches": true,
-          "batches_beating_naive_by_5pts": 5
+          "batches_beating_naive_by_5pts": 6
+        }
+      },
+      {
+        "order": "file",
+        "mode": "balanced_window",
+        "k": 12,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 3086,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.5177,
+            "accepted_accuracy_pct": 89.4992,
+            "silent_error_rate_pct": 10.4502,
+            "aurc": 0.0214
+          },
+          "3": {
+            "coverage_pct": 98.6129,
+            "accepted_accuracy_pct": 83.1841,
+            "silent_error_rate_pct": 16.5826,
+            "aurc": 0.0718
+          },
+          "4": {
+            "coverage_pct": 90.6832,
+            "accepted_accuracy_pct": 79.4521,
+            "silent_error_rate_pct": 18.6335,
+            "aurc": 0.0906
+          },
+          "5": {
+            "coverage_pct": 83.7563,
+            "accepted_accuracy_pct": 56.3636,
+            "silent_error_rate_pct": 36.5482,
+            "aurc": 0.2965
+          },
+          "6": {
+            "coverage_pct": 85.4348,
+            "accepted_accuracy_pct": 58.9822,
+            "silent_error_rate_pct": 35.0435,
+            "aurc": 0.1818
+          },
+          "7": {
+            "coverage_pct": 81.4559,
+            "accepted_accuracy_pct": 53.6188,
+            "silent_error_rate_pct": 37.7802,
+            "aurc": 0.2645
+          },
+          "8": {
+            "coverage_pct": 81.2925,
+            "accepted_accuracy_pct": 37.2385,
+            "silent_error_rate_pct": 51.0204,
+            "aurc": 0.4955
+          },
+          "9": {
+            "coverage_pct": 77.0213,
+            "accepted_accuracy_pct": 70.7182,
+            "silent_error_rate_pct": 22.5532,
+            "aurc": 0.1952
+          },
+          "10": {
+            "coverage_pct": 90.0,
+            "accepted_accuracy_pct": 47.4074,
+            "silent_error_rate_pct": 47.3333,
+            "aurc": 0.4188
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 58.9822,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": false,
+          "batches_beating_naive_by_5pts": 6
+        }
+      },
+      {
+        "order": "file",
+        "mode": "balanced_window",
+        "k": 12,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 3086,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.4373,
+            "accepted_accuracy_pct": 89.4907,
+            "silent_error_rate_pct": 10.4502,
+            "aurc": 0.0234
+          },
+          "3": {
+            "coverage_pct": 99.6217,
+            "accepted_accuracy_pct": 83.9241,
+            "silent_error_rate_pct": 16.0151,
+            "aurc": 0.062
+          },
+          "4": {
+            "coverage_pct": 86.9565,
+            "accepted_accuracy_pct": 82.1429,
+            "silent_error_rate_pct": 15.528,
+            "aurc": 0.0874
+          },
+          "5": {
+            "coverage_pct": 82.7411,
+            "accepted_accuracy_pct": 56.4417,
+            "silent_error_rate_pct": 36.0406,
+            "aurc": 0.27
+          },
+          "6": {
+            "coverage_pct": 86.3913,
+            "accepted_accuracy_pct": 58.3291,
+            "silent_error_rate_pct": 36.0,
+            "aurc": 0.1855
+          },
+          "7": {
+            "coverage_pct": 84.279,
+            "accepted_accuracy_pct": 51.133,
+            "silent_error_rate_pct": 41.1846,
+            "aurc": 0.2726
+          },
+          "8": {
+            "coverage_pct": 81.6327,
+            "accepted_accuracy_pct": 36.6667,
+            "silent_error_rate_pct": 51.7007,
+            "aurc": 0.4881
+          },
+          "9": {
+            "coverage_pct": 78.9362,
+            "accepted_accuracy_pct": 67.655,
+            "silent_error_rate_pct": 25.5319,
+            "aurc": 0.2207
+          },
+          "10": {
+            "coverage_pct": 90.7222,
+            "accepted_accuracy_pct": 50.7042,
+            "silent_error_rate_pct": 44.7222,
+            "aurc": 0.3939
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 58.3291,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 6
+        }
+      },
+      {
+        "order": "file",
+        "mode": "balanced_window",
+        "k": 36,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 9254,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.0354,
+            "accepted_accuracy_pct": 88.7175,
+            "silent_error_rate_pct": 11.1736,
+            "aurc": 0.0193
+          },
+          "3": {
+            "coverage_pct": 99.3064,
+            "accepted_accuracy_pct": 83.1111,
+            "silent_error_rate_pct": 16.7718,
+            "aurc": 0.0548
+          },
+          "4": {
+            "coverage_pct": 95.6522,
+            "accepted_accuracy_pct": 83.1169,
+            "silent_error_rate_pct": 16.1491,
+            "aurc": 0.077
+          },
+          "5": {
+            "coverage_pct": 98.9848,
+            "accepted_accuracy_pct": 73.8462,
+            "silent_error_rate_pct": 25.8883,
+            "aurc": 0.2223
+          },
+          "6": {
+            "coverage_pct": 94.3043,
+            "accepted_accuracy_pct": 83.172,
+            "silent_error_rate_pct": 15.8696,
+            "aurc": 0.0678
+          },
+          "7": {
+            "coverage_pct": 87.711,
+            "accepted_accuracy_pct": 54.3074,
+            "silent_error_rate_pct": 40.0775,
+            "aurc": 0.2576
+          },
+          "8": {
+            "coverage_pct": 86.7347,
+            "accepted_accuracy_pct": 43.5294,
+            "silent_error_rate_pct": 48.9796,
+            "aurc": 0.5084
+          },
+          "9": {
+            "coverage_pct": 79.3617,
+            "accepted_accuracy_pct": 64.0751,
+            "silent_error_rate_pct": 28.5106,
+            "aurc": 0.2178
+          },
+          "10": {
+            "coverage_pct": 88.1944,
+            "accepted_accuracy_pct": 47.874,
+            "silent_error_rate_pct": 45.9722,
+            "aurc": 0.4379
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 83.172,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": false,
+          "batches_beating_naive_by_5pts": 6
+        }
+      },
+      {
+        "order": "file",
+        "mode": "balanced_window",
+        "k": 36,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 9254,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 97.9904,
+            "accepted_accuracy_pct": 90.0738,
+            "silent_error_rate_pct": 9.7267,
+            "aurc": 0.0163
+          },
+          "3": {
+            "coverage_pct": 99.1803,
+            "accepted_accuracy_pct": 83.1532,
+            "silent_error_rate_pct": 16.7087,
+            "aurc": 0.0498
+          },
+          "4": {
+            "coverage_pct": 85.7143,
+            "accepted_accuracy_pct": 81.8841,
+            "silent_error_rate_pct": 15.528,
+            "aurc": 0.077
+          },
+          "5": {
+            "coverage_pct": 98.4772,
+            "accepted_accuracy_pct": 74.7423,
+            "silent_error_rate_pct": 24.8731,
+            "aurc": 0.2164
+          },
+          "6": {
+            "coverage_pct": 94.4348,
+            "accepted_accuracy_pct": 84.3923,
+            "silent_error_rate_pct": 14.7391,
+            "aurc": 0.0632
+          },
+          "7": {
+            "coverage_pct": 87.628,
+            "accepted_accuracy_pct": 54.7063,
+            "silent_error_rate_pct": 39.69,
+            "aurc": 0.2537
+          },
+          "8": {
+            "coverage_pct": 87.415,
+            "accepted_accuracy_pct": 43.9689,
+            "silent_error_rate_pct": 48.9796,
+            "aurc": 0.4421
+          },
+          "9": {
+            "coverage_pct": 78.2979,
+            "accepted_accuracy_pct": 67.663,
+            "silent_error_rate_pct": 25.3191,
+            "aurc": 0.1951
+          },
+          "10": {
+            "coverage_pct": 87.5833,
+            "accepted_accuracy_pct": 51.4431,
+            "silent_error_rate_pct": 42.5278,
+            "aurc": 0.4401
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 84.3923,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": false,
+          "batches_beating_naive_by_5pts": 6
         }
       },
       {
@@ -2123,9 +2683,923 @@
           "silent_error_le_naive_all_batches": false,
           "batches_beating_naive_by_5pts": 6
         }
+      },
+      {
+        "order": "shuffled",
+        "mode": "class_ema",
+        "rate": 0.005,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 1539,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 93.328,
+            "accepted_accuracy_pct": 92.6787,
+            "silent_error_rate_pct": 6.8328,
+            "aurc": 0.0146
+          },
+          "3": {
+            "coverage_pct": 87.0113,
+            "accepted_accuracy_pct": 93.913,
+            "silent_error_rate_pct": 5.2963,
+            "aurc": 0.0193
+          },
+          "4": {
+            "coverage_pct": 83.2298,
+            "accepted_accuracy_pct": 79.8507,
+            "silent_error_rate_pct": 16.7702,
+            "aurc": 0.0817
+          },
+          "5": {
+            "coverage_pct": 98.4772,
+            "accepted_accuracy_pct": 75.2577,
+            "silent_error_rate_pct": 24.3655,
+            "aurc": 0.0695
+          },
+          "6": {
+            "coverage_pct": 95.4783,
+            "accepted_accuracy_pct": 90.9836,
+            "silent_error_rate_pct": 8.6087,
+            "aurc": 0.0271
+          },
+          "7": {
+            "coverage_pct": 85.912,
+            "accepted_accuracy_pct": 68.8789,
+            "silent_error_rate_pct": 26.7368,
+            "aurc": 0.1955
+          },
+          "8": {
+            "coverage_pct": 66.3265,
+            "accepted_accuracy_pct": 76.9231,
+            "silent_error_rate_pct": 15.3061,
+            "aurc": 0.1732
+          },
+          "9": {
+            "coverage_pct": 73.617,
+            "accepted_accuracy_pct": 47.3988,
+            "silent_error_rate_pct": 38.7234,
+            "aurc": 0.3178
+          },
+          "10": {
+            "coverage_pct": 91.75,
+            "accepted_accuracy_pct": 49.2583,
+            "silent_error_rate_pct": 46.5556,
+            "aurc": 0.4141
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 90.9836,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 7
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "class_ema",
+        "rate": 0.005,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 1539,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 93.2476,
+            "accepted_accuracy_pct": 92.069,
+            "silent_error_rate_pct": 7.3955,
+            "aurc": 0.0148
+          },
+          "3": {
+            "coverage_pct": 86.8852,
+            "accepted_accuracy_pct": 93.9768,
+            "silent_error_rate_pct": 5.2333,
+            "aurc": 0.0184
+          },
+          "4": {
+            "coverage_pct": 81.9876,
+            "accepted_accuracy_pct": 81.0606,
+            "silent_error_rate_pct": 15.528,
+            "aurc": 0.0852
+          },
+          "5": {
+            "coverage_pct": 98.4772,
+            "accepted_accuracy_pct": 75.2577,
+            "silent_error_rate_pct": 24.3655,
+            "aurc": 0.0762
+          },
+          "6": {
+            "coverage_pct": 95.8696,
+            "accepted_accuracy_pct": 90.7937,
+            "silent_error_rate_pct": 8.8261,
+            "aurc": 0.0266
+          },
+          "7": {
+            "coverage_pct": 85.912,
+            "accepted_accuracy_pct": 69.1366,
+            "silent_error_rate_pct": 26.5154,
+            "aurc": 0.1915
+          },
+          "8": {
+            "coverage_pct": 64.966,
+            "accepted_accuracy_pct": 78.534,
+            "silent_error_rate_pct": 13.9456,
+            "aurc": 0.1664
+          },
+          "9": {
+            "coverage_pct": 72.3404,
+            "accepted_accuracy_pct": 48.5294,
+            "silent_error_rate_pct": 37.234,
+            "aurc": 0.3154
+          },
+          "10": {
+            "coverage_pct": 92.8056,
+            "accepted_accuracy_pct": 49.3864,
+            "silent_error_rate_pct": 46.9722,
+            "aurc": 0.4277
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 90.7937,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 6
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "class_ema",
+        "rate": 0.01,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 1539,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 94.1318,
+            "accepted_accuracy_pct": 91.4603,
+            "silent_error_rate_pct": 8.0386,
+            "aurc": 0.0143
+          },
+          "3": {
+            "coverage_pct": 88.4615,
+            "accepted_accuracy_pct": 92.6586,
+            "silent_error_rate_pct": 6.4943,
+            "aurc": 0.02
+          },
+          "4": {
+            "coverage_pct": 82.6087,
+            "accepted_accuracy_pct": 80.4511,
+            "silent_error_rate_pct": 16.1491,
+            "aurc": 0.0786
+          },
+          "5": {
+            "coverage_pct": 98.4772,
+            "accepted_accuracy_pct": 75.2577,
+            "silent_error_rate_pct": 24.3655,
+            "aurc": 0.0789
+          },
+          "6": {
+            "coverage_pct": 95.0,
+            "accepted_accuracy_pct": 91.4874,
+            "silent_error_rate_pct": 8.087,
+            "aurc": 0.0292
+          },
+          "7": {
+            "coverage_pct": 85.6075,
+            "accepted_accuracy_pct": 69.3501,
+            "silent_error_rate_pct": 26.2386,
+            "aurc": 0.1977
+          },
+          "8": {
+            "coverage_pct": 54.7619,
+            "accepted_accuracy_pct": 78.2609,
+            "silent_error_rate_pct": 11.9048,
+            "aurc": 0.178
+          },
+          "9": {
+            "coverage_pct": 65.1064,
+            "accepted_accuracy_pct": 51.3072,
+            "silent_error_rate_pct": 31.7021,
+            "aurc": 0.3405
+          },
+          "10": {
+            "coverage_pct": 91.5,
+            "accepted_accuracy_pct": 50.2732,
+            "silent_error_rate_pct": 45.5,
+            "aurc": 0.4115
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 91.4874,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 6
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "class_ema",
+        "rate": 0.01,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 1539,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 94.373,
+            "accepted_accuracy_pct": 90.971,
+            "silent_error_rate_pct": 8.5209,
+            "aurc": 0.0146
+          },
+          "3": {
+            "coverage_pct": 88.3354,
+            "accepted_accuracy_pct": 92.0057,
+            "silent_error_rate_pct": 7.0618,
+            "aurc": 0.0214
+          },
+          "4": {
+            "coverage_pct": 81.3665,
+            "accepted_accuracy_pct": 81.6794,
+            "silent_error_rate_pct": 14.9068,
+            "aurc": 0.0872
+          },
+          "5": {
+            "coverage_pct": 97.9695,
+            "accepted_accuracy_pct": 75.1295,
+            "silent_error_rate_pct": 24.3655,
+            "aurc": 0.085
+          },
+          "6": {
+            "coverage_pct": 94.6522,
+            "accepted_accuracy_pct": 91.4561,
+            "silent_error_rate_pct": 8.087,
+            "aurc": 0.0281
+          },
+          "7": {
+            "coverage_pct": 85.2477,
+            "accepted_accuracy_pct": 69.5455,
+            "silent_error_rate_pct": 25.9618,
+            "aurc": 0.1958
+          },
+          "8": {
+            "coverage_pct": 54.7619,
+            "accepted_accuracy_pct": 78.2609,
+            "silent_error_rate_pct": 11.9048,
+            "aurc": 0.1763
+          },
+          "9": {
+            "coverage_pct": 64.2553,
+            "accepted_accuracy_pct": 50.9934,
+            "silent_error_rate_pct": 31.4894,
+            "aurc": 0.3457
+          },
+          "10": {
+            "coverage_pct": 92.5833,
+            "accepted_accuracy_pct": 50.255,
+            "silent_error_rate_pct": 46.0556,
+            "aurc": 0.427
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 91.4561,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 6
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "class_ema",
+        "rate": 0.02,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 1539,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 97.1865,
+            "accepted_accuracy_pct": 88.5029,
+            "silent_error_rate_pct": 11.1736,
+            "aurc": 0.0151
+          },
+          "3": {
+            "coverage_pct": 91.488,
+            "accepted_accuracy_pct": 89.8001,
+            "silent_error_rate_pct": 9.3317,
+            "aurc": 0.0221
+          },
+          "4": {
+            "coverage_pct": 83.8509,
+            "accepted_accuracy_pct": 82.963,
+            "silent_error_rate_pct": 14.2857,
+            "aurc": 0.0718
+          },
+          "5": {
+            "coverage_pct": 99.4924,
+            "accepted_accuracy_pct": 75.5102,
+            "silent_error_rate_pct": 24.3655,
+            "aurc": 0.0917
+          },
+          "6": {
+            "coverage_pct": 94.3478,
+            "accepted_accuracy_pct": 90.553,
+            "silent_error_rate_pct": 8.913,
+            "aurc": 0.0327
+          },
+          "7": {
+            "coverage_pct": 86.0227,
+            "accepted_accuracy_pct": 67.6963,
+            "silent_error_rate_pct": 27.7885,
+            "aurc": 0.1929
+          },
+          "8": {
+            "coverage_pct": 61.2245,
+            "accepted_accuracy_pct": 81.1111,
+            "silent_error_rate_pct": 11.5646,
+            "aurc": 0.1666
+          },
+          "9": {
+            "coverage_pct": 72.1277,
+            "accepted_accuracy_pct": 53.6873,
+            "silent_error_rate_pct": 33.4043,
+            "aurc": 0.2827
+          },
+          "10": {
+            "coverage_pct": 91.0556,
+            "accepted_accuracy_pct": 50.5186,
+            "silent_error_rate_pct": 45.0556,
+            "aurc": 0.4009
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 90.553,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 7
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "class_ema",
+        "rate": 0.02,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 1539,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 97.3473,
+            "accepted_accuracy_pct": 88.4393,
+            "silent_error_rate_pct": 11.254,
+            "aurc": 0.0156
+          },
+          "3": {
+            "coverage_pct": 91.2989,
+            "accepted_accuracy_pct": 89.0884,
+            "silent_error_rate_pct": 9.9622,
+            "aurc": 0.0242
+          },
+          "4": {
+            "coverage_pct": 80.7453,
+            "accepted_accuracy_pct": 82.3077,
+            "silent_error_rate_pct": 14.2857,
+            "aurc": 0.0829
+          },
+          "5": {
+            "coverage_pct": 98.9848,
+            "accepted_accuracy_pct": 75.3846,
+            "silent_error_rate_pct": 24.3655,
+            "aurc": 0.0976
+          },
+          "6": {
+            "coverage_pct": 93.1304,
+            "accepted_accuracy_pct": 90.7563,
+            "silent_error_rate_pct": 8.6087,
+            "aurc": 0.0317
+          },
+          "7": {
+            "coverage_pct": 85.6629,
+            "accepted_accuracy_pct": 67.8514,
+            "silent_error_rate_pct": 27.5394,
+            "aurc": 0.191
+          },
+          "8": {
+            "coverage_pct": 61.9048,
+            "accepted_accuracy_pct": 80.2198,
+            "silent_error_rate_pct": 12.2449,
+            "aurc": 0.1776
+          },
+          "9": {
+            "coverage_pct": 70.0,
+            "accepted_accuracy_pct": 56.535,
+            "silent_error_rate_pct": 30.4255,
+            "aurc": 0.2727
+          },
+          "10": {
+            "coverage_pct": 91.4167,
+            "accepted_accuracy_pct": 50.6533,
+            "silent_error_rate_pct": 45.1111,
+            "aurc": 0.4149
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 90.7563,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 7
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "balanced_window",
+        "k": 6,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 1544,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.1158,
+            "accepted_accuracy_pct": 87.6723,
+            "silent_error_rate_pct": 12.2186,
+            "aurc": 0.0388
+          },
+          "3": {
+            "coverage_pct": 99.6847,
+            "accepted_accuracy_pct": 83.871,
+            "silent_error_rate_pct": 16.0782,
+            "aurc": 0.0527
+          },
+          "4": {
+            "coverage_pct": 84.472,
+            "accepted_accuracy_pct": 78.6765,
+            "silent_error_rate_pct": 18.0124,
+            "aurc": 0.0934
+          },
+          "5": {
+            "coverage_pct": 98.4772,
+            "accepted_accuracy_pct": 44.8454,
+            "silent_error_rate_pct": 54.3147,
+            "aurc": 0.2886
+          },
+          "6": {
+            "coverage_pct": 82.913,
+            "accepted_accuracy_pct": 60.9858,
+            "silent_error_rate_pct": 32.3478,
+            "aurc": 0.1783
+          },
+          "7": {
+            "coverage_pct": 79.9613,
+            "accepted_accuracy_pct": 53.8249,
+            "silent_error_rate_pct": 36.9222,
+            "aurc": 0.2521
+          },
+          "8": {
+            "coverage_pct": 68.3673,
+            "accepted_accuracy_pct": 38.806,
+            "silent_error_rate_pct": 41.8367,
+            "aurc": 0.4562
+          },
+          "9": {
+            "coverage_pct": 71.2766,
+            "accepted_accuracy_pct": 73.1343,
+            "silent_error_rate_pct": 19.1489,
+            "aurc": 0.1831
+          },
+          "10": {
+            "coverage_pct": 90.3333,
+            "accepted_accuracy_pct": 48.3087,
+            "silent_error_rate_pct": 46.6944,
+            "aurc": 0.394
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 60.9858,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 5
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "balanced_window",
+        "k": 6,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 1544,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 98.955,
+            "accepted_accuracy_pct": 87.8148,
+            "silent_error_rate_pct": 12.0579,
+            "aurc": 0.0389
+          },
+          "3": {
+            "coverage_pct": 99.6847,
+            "accepted_accuracy_pct": 83.871,
+            "silent_error_rate_pct": 16.0782,
+            "aurc": 0.0534
+          },
+          "4": {
+            "coverage_pct": 85.7143,
+            "accepted_accuracy_pct": 80.4348,
+            "silent_error_rate_pct": 16.7702,
+            "aurc": 0.0899
+          },
+          "5": {
+            "coverage_pct": 76.1421,
+            "accepted_accuracy_pct": 66.0,
+            "silent_error_rate_pct": 25.8883,
+            "aurc": 0.2317
+          },
+          "6": {
+            "coverage_pct": 80.8261,
+            "accepted_accuracy_pct": 62.9909,
+            "silent_error_rate_pct": 29.913,
+            "aurc": 0.1768
+          },
+          "7": {
+            "coverage_pct": 78.3836,
+            "accepted_accuracy_pct": 54.2373,
+            "silent_error_rate_pct": 35.8705,
+            "aurc": 0.2554
+          },
+          "8": {
+            "coverage_pct": 78.2313,
+            "accepted_accuracy_pct": 36.087,
+            "silent_error_rate_pct": 50.0,
+            "aurc": 0.499
+          },
+          "9": {
+            "coverage_pct": 65.9574,
+            "accepted_accuracy_pct": 77.0968,
+            "silent_error_rate_pct": 15.1064,
+            "aurc": 0.1794
+          },
+          "10": {
+            "coverage_pct": 90.9444,
+            "accepted_accuracy_pct": 49.4197,
+            "silent_error_rate_pct": 46.0,
+            "aurc": 0.3844
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 62.9909,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 6
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "balanced_window",
+        "k": 12,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 3086,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.4373,
+            "accepted_accuracy_pct": 87.9547,
+            "silent_error_rate_pct": 11.9775,
+            "aurc": 0.0319
+          },
+          "3": {
+            "coverage_pct": 99.4956,
+            "accepted_accuracy_pct": 83.3333,
+            "silent_error_rate_pct": 16.5826,
+            "aurc": 0.0496
+          },
+          "4": {
+            "coverage_pct": 89.441,
+            "accepted_accuracy_pct": 83.3333,
+            "silent_error_rate_pct": 14.9068,
+            "aurc": 0.0788
+          },
+          "5": {
+            "coverage_pct": 78.6802,
+            "accepted_accuracy_pct": 63.2258,
+            "silent_error_rate_pct": 28.934,
+            "aurc": 0.2565
+          },
+          "6": {
+            "coverage_pct": 83.1739,
+            "accepted_accuracy_pct": 73.9676,
+            "silent_error_rate_pct": 21.6522,
+            "aurc": 0.1211
+          },
+          "7": {
+            "coverage_pct": 80.5425,
+            "accepted_accuracy_pct": 55.8076,
+            "silent_error_rate_pct": 35.5937,
+            "aurc": 0.2412
+          },
+          "8": {
+            "coverage_pct": 81.9728,
+            "accepted_accuracy_pct": 36.9295,
+            "silent_error_rate_pct": 51.7007,
+            "aurc": 0.5499
+          },
+          "9": {
+            "coverage_pct": 71.2766,
+            "accepted_accuracy_pct": 70.1493,
+            "silent_error_rate_pct": 21.2766,
+            "aurc": 0.1866
+          },
+          "10": {
+            "coverage_pct": 88.5,
+            "accepted_accuracy_pct": 47.646,
+            "silent_error_rate_pct": 46.3333,
+            "aurc": 0.4149
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 73.9676,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": false,
+          "batches_beating_naive_by_5pts": 6
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "balanced_window",
+        "k": 12,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 3086,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.3569,
+            "accepted_accuracy_pct": 88.0259,
+            "silent_error_rate_pct": 11.8971,
+            "aurc": 0.0287
+          },
+          "3": {
+            "coverage_pct": 99.6217,
+            "accepted_accuracy_pct": 83.8608,
+            "silent_error_rate_pct": 16.0782,
+            "aurc": 0.0489
+          },
+          "4": {
+            "coverage_pct": 90.6832,
+            "accepted_accuracy_pct": 83.5616,
+            "silent_error_rate_pct": 14.9068,
+            "aurc": 0.0714
+          },
+          "5": {
+            "coverage_pct": 94.4162,
+            "accepted_accuracy_pct": 73.6559,
+            "silent_error_rate_pct": 24.8731,
+            "aurc": 0.2206
+          },
+          "6": {
+            "coverage_pct": 83.1304,
+            "accepted_accuracy_pct": 74.6862,
+            "silent_error_rate_pct": 21.0435,
+            "aurc": 0.1177
+          },
+          "7": {
+            "coverage_pct": 81.1514,
+            "accepted_accuracy_pct": 56.8213,
+            "silent_error_rate_pct": 35.0401,
+            "aurc": 0.2365
+          },
+          "8": {
+            "coverage_pct": 80.6122,
+            "accepted_accuracy_pct": 36.7089,
+            "silent_error_rate_pct": 51.0204,
+            "aurc": 0.5552
+          },
+          "9": {
+            "coverage_pct": 71.9149,
+            "accepted_accuracy_pct": 74.5562,
+            "silent_error_rate_pct": 18.2979,
+            "aurc": 0.1644
+          },
+          "10": {
+            "coverage_pct": 89.5278,
+            "accepted_accuracy_pct": 49.395,
+            "silent_error_rate_pct": 45.3056,
+            "aurc": 0.3958
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 74.6862,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 6
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "balanced_window",
+        "k": 36,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 9254,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 98.6334,
+            "accepted_accuracy_pct": 86.8786,
+            "silent_error_rate_pct": 12.9421,
+            "aurc": 0.024
+          },
+          "3": {
+            "coverage_pct": 97.1627,
+            "accepted_accuracy_pct": 83.5821,
+            "silent_error_rate_pct": 15.9521,
+            "aurc": 0.0348
+          },
+          "4": {
+            "coverage_pct": 93.7888,
+            "accepted_accuracy_pct": 80.7947,
+            "silent_error_rate_pct": 18.0124,
+            "aurc": 0.0629
+          },
+          "5": {
+            "coverage_pct": 95.9391,
+            "accepted_accuracy_pct": 68.254,
+            "silent_error_rate_pct": 30.4569,
+            "aurc": 0.225
+          },
+          "6": {
+            "coverage_pct": 93.913,
+            "accepted_accuracy_pct": 87.6389,
+            "silent_error_rate_pct": 11.6087,
+            "aurc": 0.0423
+          },
+          "7": {
+            "coverage_pct": 87.628,
+            "accepted_accuracy_pct": 60.9286,
+            "silent_error_rate_pct": 34.2375,
+            "aurc": 0.2077
+          },
+          "8": {
+            "coverage_pct": 88.0952,
+            "accepted_accuracy_pct": 42.0849,
+            "silent_error_rate_pct": 51.0204,
+            "aurc": 0.5656
+          },
+          "9": {
+            "coverage_pct": 74.4681,
+            "accepted_accuracy_pct": 67.7143,
+            "silent_error_rate_pct": 24.0426,
+            "aurc": 0.1813
+          },
+          "10": {
+            "coverage_pct": 86.3333,
+            "accepted_accuracy_pct": 46.7181,
+            "silent_error_rate_pct": 46.0,
+            "aurc": 0.4547
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 87.6389,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": false,
+          "batches_beating_naive_by_5pts": 6
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "balanced_window",
+        "k": 36,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 9254,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 98.1511,
+            "accepted_accuracy_pct": 87.9607,
+            "silent_error_rate_pct": 11.8167,
+            "aurc": 0.0206
+          },
+          "3": {
+            "coverage_pct": 96.9735,
+            "accepted_accuracy_pct": 83.355,
+            "silent_error_rate_pct": 16.1412,
+            "aurc": 0.0334
+          },
+          "4": {
+            "coverage_pct": 87.5776,
+            "accepted_accuracy_pct": 82.2695,
+            "silent_error_rate_pct": 15.528,
+            "aurc": 0.0603
+          },
+          "5": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 75.1269,
+            "silent_error_rate_pct": 24.8731,
+            "aurc": 0.2096
+          },
+          "6": {
+            "coverage_pct": 94.7826,
+            "accepted_accuracy_pct": 87.8899,
+            "silent_error_rate_pct": 11.4783,
+            "aurc": 0.0385
+          },
+          "7": {
+            "coverage_pct": 87.0745,
+            "accepted_accuracy_pct": 60.8709,
+            "silent_error_rate_pct": 34.0714,
+            "aurc": 0.2105
+          },
+          "8": {
+            "coverage_pct": 88.7755,
+            "accepted_accuracy_pct": 42.9119,
+            "silent_error_rate_pct": 50.6803,
+            "aurc": 0.5125
+          },
+          "9": {
+            "coverage_pct": 73.4043,
+            "accepted_accuracy_pct": 75.6522,
+            "silent_error_rate_pct": 17.8723,
+            "aurc": 0.1486
+          },
+          "10": {
+            "coverage_pct": 90.0,
+            "accepted_accuracy_pct": 49.3827,
+            "silent_error_rate_pct": 45.5556,
+            "aurc": 0.3992
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 87.8899,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 6
+        }
       }
     ],
-    "settings_meeting_success_in_both_orders": []
+    "settings_meeting_success_in_both_orders": [],
+    "settings_meeting_accuracy_rule_in_both_orders_ignoring_sram_budget": [
+      {
+        "mode": "class_ema",
+        "k": null,
+        "rate": 0.005,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 1539
+      },
+      {
+        "mode": "class_ema",
+        "k": null,
+        "rate": 0.005,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 1539
+      },
+      {
+        "mode": "class_ema",
+        "k": null,
+        "rate": 0.01,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 1539
+      },
+      {
+        "mode": "class_ema",
+        "k": null,
+        "rate": 0.01,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 1539
+      },
+      {
+        "mode": "class_ema",
+        "k": null,
+        "rate": 0.02,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 1539
+      },
+      {
+        "mode": "class_ema",
+        "k": null,
+        "rate": 0.02,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 1539
+      }
+    ],
+    "best_file_order_batch6_by_mode": {
+      "balanced_window": {
+        "k": 36,
+        "rate": null,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 9254,
+        "batch6_accepted_accuracy_pct": 84.3923
+      },
+      "class_ema": {
+        "k": null,
+        "rate": 0.02,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 1539,
+        "batch6_accepted_accuracy_pct": 91.4431
+      },
+      "ema": {
+        "k": null,
+        "rate": 0.01,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 514,
+        "batch6_accepted_accuracy_pct": 60.4585
+      },
+      "window": {
+        "k": 32,
+        "rate": null,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 8194,
+        "batch6_accepted_accuracy_pct": 55.6942
+      }
+    }
   },
   "mcu_32d": {
     "dataset_id": "uci_gas_sensor_drift",
@@ -2292,146 +3766,6 @@
       }
     },
     "runs": [
-      {
-        "order": "file",
-        "mode": "window",
-        "k": 1,
-        "freeze_on_safe_hold": false,
-        "state_bytes": 66,
-        "per_batch": {
-          "2": {
-            "coverage_pct": 100.0,
-            "accepted_accuracy_pct": 73.5531,
-            "silent_error_rate_pct": 26.4469,
-            "aurc": 0.0736
-          },
-          "3": {
-            "coverage_pct": 96.5322,
-            "accepted_accuracy_pct": 50.4899,
-            "silent_error_rate_pct": 47.7932,
-            "aurc": 0.204
-          },
-          "4": {
-            "coverage_pct": 100.0,
-            "accepted_accuracy_pct": 31.677,
-            "silent_error_rate_pct": 68.323,
-            "aurc": 0.3569
-          },
-          "5": {
-            "coverage_pct": 99.4924,
-            "accepted_accuracy_pct": 51.0204,
-            "silent_error_rate_pct": 48.731,
-            "aurc": 0.3179
-          },
-          "6": {
-            "coverage_pct": 84.3043,
-            "accepted_accuracy_pct": 40.0722,
-            "silent_error_rate_pct": 50.5217,
-            "aurc": 0.412
-          },
-          "7": {
-            "coverage_pct": 96.8724,
-            "accepted_accuracy_pct": 15.6,
-            "silent_error_rate_pct": 81.7603,
-            "aurc": 0.8876
-          },
-          "8": {
-            "coverage_pct": 100.0,
-            "accepted_accuracy_pct": 16.6667,
-            "silent_error_rate_pct": 83.3333,
-            "aurc": 0.9089
-          },
-          "9": {
-            "coverage_pct": 88.0851,
-            "accepted_accuracy_pct": 13.285,
-            "silent_error_rate_pct": 76.383,
-            "aurc": 0.9284
-          },
-          "10": {
-            "coverage_pct": 95.8611,
-            "accepted_accuracy_pct": 18.8061,
-            "silent_error_rate_pct": 77.8333,
-            "aurc": 0.7596
-          }
-        },
-        "criteria": {
-          "within_sram_budget": true,
-          "batch6_accepted_accuracy_pct": 40.0722,
-          "batch6_ge_half_gap": false,
-          "silent_error_le_naive_all_batches": true,
-          "batches_beating_naive_by_5pts": 0
-        }
-      },
-      {
-        "order": "file",
-        "mode": "window",
-        "k": 1,
-        "freeze_on_safe_hold": true,
-        "state_bytes": 66,
-        "per_batch": {
-          "2": {
-            "coverage_pct": 100.0,
-            "accepted_accuracy_pct": 73.5531,
-            "silent_error_rate_pct": 26.4469,
-            "aurc": 0.0736
-          },
-          "3": {
-            "coverage_pct": 96.5322,
-            "accepted_accuracy_pct": 50.4899,
-            "silent_error_rate_pct": 47.7932,
-            "aurc": 0.204
-          },
-          "4": {
-            "coverage_pct": 100.0,
-            "accepted_accuracy_pct": 31.677,
-            "silent_error_rate_pct": 68.323,
-            "aurc": 0.3569
-          },
-          "5": {
-            "coverage_pct": 99.4924,
-            "accepted_accuracy_pct": 51.0204,
-            "silent_error_rate_pct": 48.731,
-            "aurc": 0.3179
-          },
-          "6": {
-            "coverage_pct": 84.3043,
-            "accepted_accuracy_pct": 40.0722,
-            "silent_error_rate_pct": 50.5217,
-            "aurc": 0.412
-          },
-          "7": {
-            "coverage_pct": 96.8724,
-            "accepted_accuracy_pct": 15.6,
-            "silent_error_rate_pct": 81.7603,
-            "aurc": 0.8876
-          },
-          "8": {
-            "coverage_pct": 100.0,
-            "accepted_accuracy_pct": 16.6667,
-            "silent_error_rate_pct": 83.3333,
-            "aurc": 0.9089
-          },
-          "9": {
-            "coverage_pct": 88.0851,
-            "accepted_accuracy_pct": 13.285,
-            "silent_error_rate_pct": 76.383,
-            "aurc": 0.9284
-          },
-          "10": {
-            "coverage_pct": 95.8611,
-            "accepted_accuracy_pct": 18.8061,
-            "silent_error_rate_pct": 77.8333,
-            "aurc": 0.7596
-          }
-        },
-        "criteria": {
-          "within_sram_budget": true,
-          "batch6_accepted_accuracy_pct": 40.0722,
-          "batch6_ge_half_gap": false,
-          "silent_error_le_naive_all_batches": true,
-          "batches_beating_naive_by_5pts": 0
-        }
-      },
       {
         "order": "file",
         "mode": "window",
@@ -3273,143 +4607,843 @@
         }
       },
       {
-        "order": "shuffled",
-        "mode": "window",
-        "k": 1,
+        "order": "file",
+        "mode": "class_ema",
+        "rate": 0.005,
         "freeze_on_safe_hold": false,
-        "state_bytes": 66,
+        "state_bytes": 387,
         "per_batch": {
           "2": {
-            "coverage_pct": 100.0,
-            "accepted_accuracy_pct": 73.5531,
-            "silent_error_rate_pct": 26.4469,
-            "aurc": 0.0739
+            "coverage_pct": 99.9196,
+            "accepted_accuracy_pct": 77.313,
+            "silent_error_rate_pct": 22.6688,
+            "aurc": 0.0555
           },
           "3": {
-            "coverage_pct": 96.5322,
-            "accepted_accuracy_pct": 50.4899,
-            "silent_error_rate_pct": 47.7932,
-            "aurc": 0.2049
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 69.546,
+            "silent_error_rate_pct": 30.454,
+            "aurc": 0.0988
           },
           "4": {
             "coverage_pct": 100.0,
-            "accepted_accuracy_pct": 31.677,
-            "silent_error_rate_pct": 68.323,
-            "aurc": 0.3569
+            "accepted_accuracy_pct": 52.1739,
+            "silent_error_rate_pct": 47.8261,
+            "aurc": 0.4787
           },
           "5": {
-            "coverage_pct": 99.4924,
-            "accepted_accuracy_pct": 51.0204,
-            "silent_error_rate_pct": 48.731,
-            "aurc": 0.3179
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 65.4822,
+            "silent_error_rate_pct": 34.5178,
+            "aurc": 0.1039
           },
           "6": {
-            "coverage_pct": 84.3043,
-            "accepted_accuracy_pct": 40.0722,
-            "silent_error_rate_pct": 50.5217,
-            "aurc": 0.4119
+            "coverage_pct": 99.9565,
+            "accepted_accuracy_pct": 63.5929,
+            "silent_error_rate_pct": 36.3913,
+            "aurc": 0.1738
           },
           "7": {
-            "coverage_pct": 96.8724,
-            "accepted_accuracy_pct": 15.6,
-            "silent_error_rate_pct": 81.7603,
-            "aurc": 0.8876
+            "coverage_pct": 91.0877,
+            "accepted_accuracy_pct": 43.5734,
+            "silent_error_rate_pct": 51.3977,
+            "aurc": 0.4819
           },
           "8": {
-            "coverage_pct": 100.0,
-            "accepted_accuracy_pct": 16.6667,
-            "silent_error_rate_pct": 83.3333,
-            "aurc": 0.9091
+            "coverage_pct": 94.2177,
+            "accepted_accuracy_pct": 16.9675,
+            "silent_error_rate_pct": 78.2313,
+            "aurc": 0.8562
           },
           "9": {
-            "coverage_pct": 88.0851,
-            "accepted_accuracy_pct": 13.285,
-            "silent_error_rate_pct": 76.383,
-            "aurc": 0.9285
+            "coverage_pct": 95.5319,
+            "accepted_accuracy_pct": 24.0535,
+            "silent_error_rate_pct": 72.5532,
+            "aurc": 0.7032
           },
           "10": {
-            "coverage_pct": 95.8611,
-            "accepted_accuracy_pct": 18.8061,
-            "silent_error_rate_pct": 77.8333,
-            "aurc": 0.7596
+            "coverage_pct": 94.2222,
+            "accepted_accuracy_pct": 31.1616,
+            "silent_error_rate_pct": 64.8611,
+            "aurc": 0.6422
           }
         },
         "criteria": {
           "within_sram_budget": true,
-          "batch6_accepted_accuracy_pct": 40.0722,
+          "batch6_accepted_accuracy_pct": 63.5929,
           "batch6_ge_half_gap": false,
           "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 7
+        }
+      },
+      {
+        "order": "file",
+        "mode": "class_ema",
+        "rate": 0.005,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 387,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.6785,
+            "accepted_accuracy_pct": 75.1613,
+            "silent_error_rate_pct": 24.7588,
+            "aurc": 0.0945
+          },
+          "3": {
+            "coverage_pct": 95.3342,
+            "accepted_accuracy_pct": 60.6481,
+            "silent_error_rate_pct": 37.5158,
+            "aurc": 0.1647
+          },
+          "4": {
+            "coverage_pct": 99.3789,
+            "accepted_accuracy_pct": 33.75,
+            "silent_error_rate_pct": 65.8385,
+            "aurc": 0.4931
+          },
+          "5": {
+            "coverage_pct": 93.401,
+            "accepted_accuracy_pct": 55.4348,
+            "silent_error_rate_pct": 41.6244,
+            "aurc": 0.1522
+          },
+          "6": {
+            "coverage_pct": 99.5652,
+            "accepted_accuracy_pct": 47.3362,
+            "silent_error_rate_pct": 52.4348,
+            "aurc": 0.3295
+          },
+          "7": {
+            "coverage_pct": 84.0022,
+            "accepted_accuracy_pct": 31.0049,
+            "silent_error_rate_pct": 57.9574,
+            "aurc": 0.5379
+          },
+          "8": {
+            "coverage_pct": 96.2585,
+            "accepted_accuracy_pct": 16.2544,
+            "silent_error_rate_pct": 80.6122,
+            "aurc": 0.8695
+          },
+          "9": {
+            "coverage_pct": 96.383,
+            "accepted_accuracy_pct": 23.8411,
+            "silent_error_rate_pct": 73.4043,
+            "aurc": 0.6741
+          },
+          "10": {
+            "coverage_pct": 92.1667,
+            "accepted_accuracy_pct": 31.2839,
+            "silent_error_rate_pct": 63.3333,
+            "aurc": 0.6442
+          }
+        },
+        "criteria": {
+          "within_sram_budget": true,
+          "batch6_accepted_accuracy_pct": 47.3362,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 4
+        }
+      },
+      {
+        "order": "file",
+        "mode": "class_ema",
+        "rate": 0.01,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 387,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 97.6688,
+            "accepted_accuracy_pct": 80.0823,
+            "silent_error_rate_pct": 19.4534,
+            "aurc": 0.0619
+          },
+          "3": {
+            "coverage_pct": 98.9281,
+            "accepted_accuracy_pct": 51.8164,
+            "silent_error_rate_pct": 47.6671,
+            "aurc": 0.1701
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 42.8571,
+            "silent_error_rate_pct": 57.1429,
+            "aurc": 0.4215
+          },
+          "5": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 54.8223,
+            "silent_error_rate_pct": 45.1777,
+            "aurc": 0.1444
+          },
+          "6": {
+            "coverage_pct": 93.9565,
+            "accepted_accuracy_pct": 72.1888,
+            "silent_error_rate_pct": 26.1304,
+            "aurc": 0.2072
+          },
+          "7": {
+            "coverage_pct": 88.2646,
+            "accepted_accuracy_pct": 29.6331,
+            "silent_error_rate_pct": 62.1091,
+            "aurc": 0.6037
+          },
+          "8": {
+            "coverage_pct": 99.3197,
+            "accepted_accuracy_pct": 16.4384,
+            "silent_error_rate_pct": 82.9932,
+            "aurc": 0.8547
+          },
+          "9": {
+            "coverage_pct": 95.9574,
+            "accepted_accuracy_pct": 24.8337,
+            "silent_error_rate_pct": 72.1277,
+            "aurc": 0.653
+          },
+          "10": {
+            "coverage_pct": 94.1667,
+            "accepted_accuracy_pct": 29.528,
+            "silent_error_rate_pct": 66.3611,
+            "aurc": 0.6682
+          }
+        },
+        "criteria": {
+          "within_sram_budget": true,
+          "batch6_accepted_accuracy_pct": 72.1888,
+          "batch6_ge_half_gap": true,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 6
+        }
+      },
+      {
+        "order": "file",
+        "mode": "class_ema",
+        "rate": 0.01,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 387,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 97.7492,
+            "accepted_accuracy_pct": 80.0164,
+            "silent_error_rate_pct": 19.5338,
+            "aurc": 0.0628
+          },
+          "3": {
+            "coverage_pct": 93.6318,
+            "accepted_accuracy_pct": 54.6801,
+            "silent_error_rate_pct": 42.4338,
+            "aurc": 0.1714
+          },
+          "4": {
+            "coverage_pct": 98.1366,
+            "accepted_accuracy_pct": 32.9114,
+            "silent_error_rate_pct": 65.8385,
+            "aurc": 0.4104
+          },
+          "5": {
+            "coverage_pct": 97.9695,
+            "accepted_accuracy_pct": 52.8497,
+            "silent_error_rate_pct": 46.1929,
+            "aurc": 0.1455
+          },
+          "6": {
+            "coverage_pct": 78.0435,
+            "accepted_accuracy_pct": 58.7187,
+            "silent_error_rate_pct": 32.2174,
+            "aurc": 0.2594
+          },
+          "7": {
+            "coverage_pct": 87.4343,
+            "accepted_accuracy_pct": 28.9649,
+            "silent_error_rate_pct": 62.1091,
+            "aurc": 0.6031
+          },
+          "8": {
+            "coverage_pct": 98.2993,
+            "accepted_accuracy_pct": 16.263,
+            "silent_error_rate_pct": 82.3129,
+            "aurc": 0.8546
+          },
+          "9": {
+            "coverage_pct": 96.1702,
+            "accepted_accuracy_pct": 25.0,
+            "silent_error_rate_pct": 72.1277,
+            "aurc": 0.6418
+          },
+          "10": {
+            "coverage_pct": 93.5,
+            "accepted_accuracy_pct": 29.4712,
+            "silent_error_rate_pct": 65.9444,
+            "aurc": 0.6712
+          }
+        },
+        "criteria": {
+          "within_sram_budget": true,
+          "batch6_accepted_accuracy_pct": 58.7187,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 5
+        }
+      },
+      {
+        "order": "file",
+        "mode": "class_ema",
+        "rate": 0.02,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 387,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 96.2219,
+            "accepted_accuracy_pct": 79.1145,
+            "silent_error_rate_pct": 20.0965,
+            "aurc": 0.0606
+          },
+          "3": {
+            "coverage_pct": 98.802,
+            "accepted_accuracy_pct": 55.3287,
+            "silent_error_rate_pct": 44.1362,
+            "aurc": 0.1655
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 44.0994,
+            "silent_error_rate_pct": 55.9006,
+            "aurc": 0.4009
+          },
+          "5": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 59.3909,
+            "silent_error_rate_pct": 40.6091,
+            "aurc": 0.1352
+          },
+          "6": {
+            "coverage_pct": 94.5652,
+            "accepted_accuracy_pct": 63.0805,
+            "silent_error_rate_pct": 34.913,
+            "aurc": 0.2326
+          },
+          "7": {
+            "coverage_pct": 88.9012,
+            "accepted_accuracy_pct": 27.2416,
+            "silent_error_rate_pct": 64.6831,
+            "aurc": 0.5946
+          },
+          "8": {
+            "coverage_pct": 98.9796,
+            "accepted_accuracy_pct": 15.4639,
+            "silent_error_rate_pct": 83.6735,
+            "aurc": 0.8588
+          },
+          "9": {
+            "coverage_pct": 95.7447,
+            "accepted_accuracy_pct": 25.1111,
+            "silent_error_rate_pct": 71.7021,
+            "aurc": 0.6818
+          },
+          "10": {
+            "coverage_pct": 94.0,
+            "accepted_accuracy_pct": 30.792,
+            "silent_error_rate_pct": 65.0556,
+            "aurc": 0.6788
+          }
+        },
+        "criteria": {
+          "within_sram_budget": true,
+          "batch6_accepted_accuracy_pct": 63.0805,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 8
+        }
+      },
+      {
+        "order": "file",
+        "mode": "class_ema",
+        "rate": 0.02,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 387,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 97.508,
+            "accepted_accuracy_pct": 80.0495,
+            "silent_error_rate_pct": 19.4534,
+            "aurc": 0.0628
+          },
+          "3": {
+            "coverage_pct": 94.3884,
+            "accepted_accuracy_pct": 54.1082,
+            "silent_error_rate_pct": 43.3165,
+            "aurc": 0.1731
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 33.5404,
+            "silent_error_rate_pct": 66.4596,
+            "aurc": 0.4184
+          },
+          "5": {
+            "coverage_pct": 97.9695,
+            "accepted_accuracy_pct": 52.8497,
+            "silent_error_rate_pct": 46.1929,
+            "aurc": 0.1466
+          },
+          "6": {
+            "coverage_pct": 80.4348,
+            "accepted_accuracy_pct": 57.5676,
+            "silent_error_rate_pct": 34.1304,
+            "aurc": 0.2572
+          },
+          "7": {
+            "coverage_pct": 88.7628,
+            "accepted_accuracy_pct": 26.8475,
+            "silent_error_rate_pct": 64.9322,
+            "aurc": 0.6219
+          },
+          "8": {
+            "coverage_pct": 97.9592,
+            "accepted_accuracy_pct": 16.6667,
+            "silent_error_rate_pct": 81.6327,
+            "aurc": 0.8578
+          },
+          "9": {
+            "coverage_pct": 95.9574,
+            "accepted_accuracy_pct": 25.2772,
+            "silent_error_rate_pct": 71.7021,
+            "aurc": 0.7029
+          },
+          "10": {
+            "coverage_pct": 92.9167,
+            "accepted_accuracy_pct": 30.284,
+            "silent_error_rate_pct": 64.7778,
+            "aurc": 0.685
+          }
+        },
+        "criteria": {
+          "within_sram_budget": true,
+          "batch6_accepted_accuracy_pct": 57.5676,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 5
+        }
+      },
+      {
+        "order": "file",
+        "mode": "balanced_window",
+        "k": 6,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 392,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.9196,
+            "accepted_accuracy_pct": 75.2212,
+            "silent_error_rate_pct": 24.7588,
+            "aurc": 0.0725
+          },
+          "3": {
+            "coverage_pct": 98.8651,
+            "accepted_accuracy_pct": 49.1071,
+            "silent_error_rate_pct": 50.3153,
+            "aurc": 0.2566
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 36.646,
+            "silent_error_rate_pct": 63.354,
+            "aurc": 0.6247
+          },
+          "5": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 51.269,
+            "silent_error_rate_pct": 48.731,
+            "aurc": 0.2186
+          },
+          "6": {
+            "coverage_pct": 93.3043,
+            "accepted_accuracy_pct": 44.6878,
+            "silent_error_rate_pct": 51.6087,
+            "aurc": 0.4043
+          },
+          "7": {
+            "coverage_pct": 96.2081,
+            "accepted_accuracy_pct": 17.4338,
+            "silent_error_rate_pct": 79.4354,
+            "aurc": 0.8307
+          },
+          "8": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 15.6463,
+            "silent_error_rate_pct": 84.3537,
+            "aurc": 0.9106
+          },
+          "9": {
+            "coverage_pct": 82.3404,
+            "accepted_accuracy_pct": 14.2119,
+            "silent_error_rate_pct": 70.6383,
+            "aurc": 0.8962
+          },
+          "10": {
+            "coverage_pct": 96.5,
+            "accepted_accuracy_pct": 24.928,
+            "silent_error_rate_pct": 72.4444,
+            "aurc": 0.6845
+          }
+        },
+        "criteria": {
+          "within_sram_budget": true,
+          "batch6_accepted_accuracy_pct": 44.6878,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": false,
           "batches_beating_naive_by_5pts": 0
         }
       },
       {
-        "order": "shuffled",
-        "mode": "window",
-        "k": 1,
+        "order": "file",
+        "mode": "balanced_window",
+        "k": 6,
         "freeze_on_safe_hold": true,
-        "state_bytes": 66,
+        "state_bytes": 392,
         "per_batch": {
           "2": {
-            "coverage_pct": 100.0,
-            "accepted_accuracy_pct": 73.5531,
-            "silent_error_rate_pct": 26.4469,
-            "aurc": 0.0739
+            "coverage_pct": 99.9196,
+            "accepted_accuracy_pct": 74.4972,
+            "silent_error_rate_pct": 25.4823,
+            "aurc": 0.077
           },
           "3": {
-            "coverage_pct": 96.5322,
-            "accepted_accuracy_pct": 50.4899,
-            "silent_error_rate_pct": 47.7932,
-            "aurc": 0.2049
+            "coverage_pct": 99.2434,
+            "accepted_accuracy_pct": 49.3011,
+            "silent_error_rate_pct": 50.3153,
+            "aurc": 0.1954
           },
           "4": {
             "coverage_pct": 100.0,
             "accepted_accuracy_pct": 31.677,
             "silent_error_rate_pct": 68.323,
-            "aurc": 0.3569
+            "aurc": 0.4245
           },
           "5": {
-            "coverage_pct": 99.4924,
-            "accepted_accuracy_pct": 51.0204,
-            "silent_error_rate_pct": 48.731,
-            "aurc": 0.3179
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 51.7766,
+            "silent_error_rate_pct": 48.2234,
+            "aurc": 0.2236
           },
           "6": {
-            "coverage_pct": 84.3043,
-            "accepted_accuracy_pct": 40.0722,
-            "silent_error_rate_pct": 50.5217,
-            "aurc": 0.4119
+            "coverage_pct": 95.9565,
+            "accepted_accuracy_pct": 45.7635,
+            "silent_error_rate_pct": 52.0435,
+            "aurc": 0.4432
           },
           "7": {
-            "coverage_pct": 96.8724,
-            "accepted_accuracy_pct": 15.6,
-            "silent_error_rate_pct": 81.7603,
-            "aurc": 0.8876
+            "coverage_pct": 96.4296,
+            "accepted_accuracy_pct": 17.3364,
+            "silent_error_rate_pct": 79.7122,
+            "aurc": 0.8317
           },
           "8": {
             "coverage_pct": 100.0,
-            "accepted_accuracy_pct": 16.6667,
-            "silent_error_rate_pct": 83.3333,
-            "aurc": 0.9091
+            "accepted_accuracy_pct": 14.966,
+            "silent_error_rate_pct": 85.034,
+            "aurc": 0.9
           },
           "9": {
-            "coverage_pct": 88.0851,
-            "accepted_accuracy_pct": 13.285,
-            "silent_error_rate_pct": 76.383,
-            "aurc": 0.9285
+            "coverage_pct": 82.1277,
+            "accepted_accuracy_pct": 14.2487,
+            "silent_error_rate_pct": 70.4255,
+            "aurc": 0.8929
           },
           "10": {
-            "coverage_pct": 95.8611,
-            "accepted_accuracy_pct": 18.8061,
-            "silent_error_rate_pct": 77.8333,
-            "aurc": 0.7596
+            "coverage_pct": 94.8889,
+            "accepted_accuracy_pct": 22.2775,
+            "silent_error_rate_pct": 73.75,
+            "aurc": 0.7174
           }
         },
         "criteria": {
           "within_sram_budget": true,
-          "batch6_accepted_accuracy_pct": 40.0722,
+          "batch6_accepted_accuracy_pct": 45.7635,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": false,
+          "batches_beating_naive_by_5pts": 0
+        }
+      },
+      {
+        "order": "file",
+        "mode": "balanced_window",
+        "k": 12,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 782,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.8392,
+            "accepted_accuracy_pct": 76.7311,
+            "silent_error_rate_pct": 23.2315,
+            "aurc": 0.0733
+          },
+          "3": {
+            "coverage_pct": 99.3695,
+            "accepted_accuracy_pct": 49.8731,
+            "silent_error_rate_pct": 49.8108,
+            "aurc": 0.2478
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 42.8571,
+            "silent_error_rate_pct": 57.1429,
+            "aurc": 0.6221
+          },
+          "5": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 54.8223,
+            "silent_error_rate_pct": 45.1777,
+            "aurc": 0.1562
+          },
+          "6": {
+            "coverage_pct": 98.7826,
+            "accepted_accuracy_pct": 45.9067,
+            "silent_error_rate_pct": 53.4348,
+            "aurc": 0.3574
+          },
+          "7": {
+            "coverage_pct": 95.5715,
+            "accepted_accuracy_pct": 18.7953,
+            "silent_error_rate_pct": 77.6086,
+            "aurc": 0.7568
+          },
+          "8": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 13.9456,
+            "silent_error_rate_pct": 86.0544,
+            "aurc": 0.9139
+          },
+          "9": {
+            "coverage_pct": 92.5532,
+            "accepted_accuracy_pct": 23.908,
+            "silent_error_rate_pct": 70.4255,
+            "aurc": 0.8753
+          },
+          "10": {
+            "coverage_pct": 94.0278,
+            "accepted_accuracy_pct": 25.4653,
+            "silent_error_rate_pct": 70.0833,
+            "aurc": 0.6885
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 45.9067,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": false,
+          "batches_beating_naive_by_5pts": 3
+        }
+      },
+      {
+        "order": "file",
+        "mode": "balanced_window",
+        "k": 12,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 782,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.8392,
+            "accepted_accuracy_pct": 75.7649,
+            "silent_error_rate_pct": 24.1961,
+            "aurc": 0.0756
+          },
+          "3": {
+            "coverage_pct": 99.9369,
+            "accepted_accuracy_pct": 50.0315,
+            "silent_error_rate_pct": 49.9369,
+            "aurc": 0.1909
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 32.2981,
+            "silent_error_rate_pct": 67.7019,
+            "aurc": 0.4002
+          },
+          "5": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 51.7766,
+            "silent_error_rate_pct": 48.2234,
+            "aurc": 0.2057
+          },
+          "6": {
+            "coverage_pct": 96.7826,
+            "accepted_accuracy_pct": 36.9721,
+            "silent_error_rate_pct": 61.0,
+            "aurc": 0.4438
+          },
+          "7": {
+            "coverage_pct": 95.793,
+            "accepted_accuracy_pct": 18.6651,
+            "silent_error_rate_pct": 77.9131,
+            "aurc": 0.7542
+          },
+          "8": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 13.9456,
+            "silent_error_rate_pct": 86.0544,
+            "aurc": 0.9145
+          },
+          "9": {
+            "coverage_pct": 86.383,
+            "accepted_accuracy_pct": 18.9655,
+            "silent_error_rate_pct": 70.0,
+            "aurc": 0.8739
+          },
+          "10": {
+            "coverage_pct": 94.4167,
+            "accepted_accuracy_pct": 24.0953,
+            "silent_error_rate_pct": 71.6667,
+            "aurc": 0.6984
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 36.9721,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": false,
+          "batches_beating_naive_by_5pts": 0
+        }
+      },
+      {
+        "order": "file",
+        "mode": "balanced_window",
+        "k": 36,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 2342,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 98.6334,
+            "accepted_accuracy_pct": 78.3211,
+            "silent_error_rate_pct": 21.3826,
+            "aurc": 0.0609
+          },
+          "3": {
+            "coverage_pct": 98.9281,
+            "accepted_accuracy_pct": 55.9592,
+            "silent_error_rate_pct": 43.5687,
+            "aurc": 0.2486
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 46.5839,
+            "silent_error_rate_pct": 53.4161,
+            "aurc": 0.5654
+          },
+          "5": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 57.868,
+            "silent_error_rate_pct": 42.132,
+            "aurc": 0.1331
+          },
+          "6": {
+            "coverage_pct": 98.4783,
+            "accepted_accuracy_pct": 61.3687,
+            "silent_error_rate_pct": 38.0435,
+            "aurc": 0.2224
+          },
+          "7": {
+            "coverage_pct": 95.3778,
+            "accepted_accuracy_pct": 24.231,
+            "silent_error_rate_pct": 72.2668,
+            "aurc": 0.5997
+          },
+          "8": {
+            "coverage_pct": 98.6395,
+            "accepted_accuracy_pct": 14.8276,
+            "silent_error_rate_pct": 84.0136,
+            "aurc": 0.8674
+          },
+          "9": {
+            "coverage_pct": 97.234,
+            "accepted_accuracy_pct": 23.6324,
+            "silent_error_rate_pct": 74.2553,
+            "aurc": 0.8525
+          },
+          "10": {
+            "coverage_pct": 92.6389,
+            "accepted_accuracy_pct": 28.3358,
+            "silent_error_rate_pct": 66.3889,
+            "aurc": 0.6524
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 61.3687,
           "batch6_ge_half_gap": false,
           "silent_error_le_naive_all_batches": true,
-          "batches_beating_naive_by_5pts": 0
+          "batches_beating_naive_by_5pts": 8
+        }
+      },
+      {
+        "order": "file",
+        "mode": "balanced_window",
+        "k": 36,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 2342,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 98.4727,
+            "accepted_accuracy_pct": 77.7959,
+            "silent_error_rate_pct": 21.865,
+            "aurc": 0.0682
+          },
+          "3": {
+            "coverage_pct": 99.5586,
+            "accepted_accuracy_pct": 52.5016,
+            "silent_error_rate_pct": 47.2888,
+            "aurc": 0.1836
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 44.7205,
+            "silent_error_rate_pct": 55.2795,
+            "aurc": 0.3272
+          },
+          "5": {
+            "coverage_pct": 99.4924,
+            "accepted_accuracy_pct": 55.102,
+            "silent_error_rate_pct": 44.6701,
+            "aurc": 0.1682
+          },
+          "6": {
+            "coverage_pct": 93.3913,
+            "accepted_accuracy_pct": 40.3166,
+            "silent_error_rate_pct": 55.7391,
+            "aurc": 0.4066
+          },
+          "7": {
+            "coverage_pct": 95.5715,
+            "accepted_accuracy_pct": 23.5447,
+            "silent_error_rate_pct": 73.0695,
+            "aurc": 0.5869
+          },
+          "8": {
+            "coverage_pct": 98.9796,
+            "accepted_accuracy_pct": 14.0893,
+            "silent_error_rate_pct": 85.034,
+            "aurc": 0.8675
+          },
+          "9": {
+            "coverage_pct": 96.5957,
+            "accepted_accuracy_pct": 23.5683,
+            "silent_error_rate_pct": 73.8298,
+            "aurc": 0.8606
+          },
+          "10": {
+            "coverage_pct": 93.8056,
+            "accepted_accuracy_pct": 28.2499,
+            "silent_error_rate_pct": 67.3056,
+            "aurc": 0.6449
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 40.3166,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": false,
+          "batches_beating_naive_by_5pts": 5
         }
       },
       {
@@ -4251,8 +6285,879 @@
           "silent_error_le_naive_all_batches": true,
           "batches_beating_naive_by_5pts": 1
         }
+      },
+      {
+        "order": "shuffled",
+        "mode": "class_ema",
+        "rate": 0.005,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 387,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 96.0611,
+            "accepted_accuracy_pct": 81.9247,
+            "silent_error_rate_pct": 17.3633,
+            "aurc": 0.0627
+          },
+          "3": {
+            "coverage_pct": 93.4426,
+            "accepted_accuracy_pct": 60.6613,
+            "silent_error_rate_pct": 36.7591,
+            "aurc": 0.162
+          },
+          "4": {
+            "coverage_pct": 96.2733,
+            "accepted_accuracy_pct": 35.4839,
+            "silent_error_rate_pct": 62.1118,
+            "aurc": 0.4264
+          },
+          "5": {
+            "coverage_pct": 96.9543,
+            "accepted_accuracy_pct": 53.4031,
+            "silent_error_rate_pct": 45.1777,
+            "aurc": 0.146
+          },
+          "6": {
+            "coverage_pct": 84.1739,
+            "accepted_accuracy_pct": 62.345,
+            "silent_error_rate_pct": 31.6957,
+            "aurc": 0.2356
+          },
+          "7": {
+            "coverage_pct": 89.2887,
+            "accepted_accuracy_pct": 29.1692,
+            "silent_error_rate_pct": 63.2438,
+            "aurc": 0.6709
+          },
+          "8": {
+            "coverage_pct": 97.619,
+            "accepted_accuracy_pct": 19.5122,
+            "silent_error_rate_pct": 78.5714,
+            "aurc": 0.8673
+          },
+          "9": {
+            "coverage_pct": 95.1064,
+            "accepted_accuracy_pct": 24.3848,
+            "silent_error_rate_pct": 71.9149,
+            "aurc": 0.6413
+          },
+          "10": {
+            "coverage_pct": 94.0556,
+            "accepted_accuracy_pct": 31.453,
+            "silent_error_rate_pct": 64.4722,
+            "aurc": 0.6572
+          }
+        },
+        "criteria": {
+          "within_sram_budget": true,
+          "batch6_accepted_accuracy_pct": 62.345,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 7
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "class_ema",
+        "rate": 0.005,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 387,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.1158,
+            "accepted_accuracy_pct": 79.3998,
+            "silent_error_rate_pct": 20.418,
+            "aurc": 0.0622
+          },
+          "3": {
+            "coverage_pct": 99.9369,
+            "accepted_accuracy_pct": 55.3312,
+            "silent_error_rate_pct": 44.6406,
+            "aurc": 0.1655
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 36.0248,
+            "silent_error_rate_pct": 63.9752,
+            "aurc": 0.4407
+          },
+          "5": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 52.2843,
+            "silent_error_rate_pct": 47.7157,
+            "aurc": 0.1468
+          },
+          "6": {
+            "coverage_pct": 95.5217,
+            "accepted_accuracy_pct": 53.0724,
+            "silent_error_rate_pct": 44.8261,
+            "aurc": 0.2652
+          },
+          "7": {
+            "coverage_pct": 90.1744,
+            "accepted_accuracy_pct": 27.1639,
+            "silent_error_rate_pct": 65.6795,
+            "aurc": 0.6907
+          },
+          "8": {
+            "coverage_pct": 96.9388,
+            "accepted_accuracy_pct": 20.0,
+            "silent_error_rate_pct": 77.551,
+            "aurc": 0.878
+          },
+          "9": {
+            "coverage_pct": 95.7447,
+            "accepted_accuracy_pct": 24.2222,
+            "silent_error_rate_pct": 72.5532,
+            "aurc": 0.7146
+          },
+          "10": {
+            "coverage_pct": 93.3333,
+            "accepted_accuracy_pct": 32.381,
+            "silent_error_rate_pct": 63.1111,
+            "aurc": 0.6542
+          }
+        },
+        "criteria": {
+          "within_sram_budget": true,
+          "batch6_accepted_accuracy_pct": 53.0724,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 7
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "class_ema",
+        "rate": 0.01,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 387,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 98.7138,
+            "accepted_accuracy_pct": 79.8046,
+            "silent_error_rate_pct": 19.9357,
+            "aurc": 0.0633
+          },
+          "3": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 57.4401,
+            "silent_error_rate_pct": 42.5599,
+            "aurc": 0.1581
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 42.8571,
+            "silent_error_rate_pct": 57.1429,
+            "aurc": 0.4148
+          },
+          "5": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 55.3299,
+            "silent_error_rate_pct": 44.6701,
+            "aurc": 0.1425
+          },
+          "6": {
+            "coverage_pct": 94.5652,
+            "accepted_accuracy_pct": 63.0805,
+            "silent_error_rate_pct": 34.913,
+            "aurc": 0.229
+          },
+          "7": {
+            "coverage_pct": 88.7905,
+            "accepted_accuracy_pct": 31.6085,
+            "silent_error_rate_pct": 60.7252,
+            "aurc": 0.6338
+          },
+          "8": {
+            "coverage_pct": 98.2993,
+            "accepted_accuracy_pct": 18.6851,
+            "silent_error_rate_pct": 79.932,
+            "aurc": 0.8605
+          },
+          "9": {
+            "coverage_pct": 95.5319,
+            "accepted_accuracy_pct": 24.4989,
+            "silent_error_rate_pct": 72.1277,
+            "aurc": 0.6431
+          },
+          "10": {
+            "coverage_pct": 95.0,
+            "accepted_accuracy_pct": 31.345,
+            "silent_error_rate_pct": 65.2222,
+            "aurc": 0.6611
+          }
+        },
+        "criteria": {
+          "within_sram_budget": true,
+          "batch6_accepted_accuracy_pct": 63.0805,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 7
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "class_ema",
+        "rate": 0.01,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 387,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 98.7138,
+            "accepted_accuracy_pct": 79.9674,
+            "silent_error_rate_pct": 19.7749,
+            "aurc": 0.0632
+          },
+          "3": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 56.053,
+            "silent_error_rate_pct": 43.947,
+            "aurc": 0.163
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 36.646,
+            "silent_error_rate_pct": 63.354,
+            "aurc": 0.4358
+          },
+          "5": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 52.2843,
+            "silent_error_rate_pct": 47.7157,
+            "aurc": 0.1465
+          },
+          "6": {
+            "coverage_pct": 93.5652,
+            "accepted_accuracy_pct": 56.645,
+            "silent_error_rate_pct": 40.5652,
+            "aurc": 0.2392
+          },
+          "7": {
+            "coverage_pct": 88.1816,
+            "accepted_accuracy_pct": 29.7552,
+            "silent_error_rate_pct": 61.943,
+            "aurc": 0.6478
+          },
+          "8": {
+            "coverage_pct": 97.9592,
+            "accepted_accuracy_pct": 18.75,
+            "silent_error_rate_pct": 79.5918,
+            "aurc": 0.8598
+          },
+          "9": {
+            "coverage_pct": 95.5319,
+            "accepted_accuracy_pct": 24.2762,
+            "silent_error_rate_pct": 72.3404,
+            "aurc": 0.6694
+          },
+          "10": {
+            "coverage_pct": 93.3611,
+            "accepted_accuracy_pct": 31.568,
+            "silent_error_rate_pct": 63.8889,
+            "aurc": 0.6591
+          }
+        },
+        "criteria": {
+          "within_sram_budget": true,
+          "batch6_accepted_accuracy_pct": 56.645,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 6
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "class_ema",
+        "rate": 0.02,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 387,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 98.8746,
+            "accepted_accuracy_pct": 80.0,
+            "silent_error_rate_pct": 19.7749,
+            "aurc": 0.0638
+          },
+          "3": {
+            "coverage_pct": 99.8739,
+            "accepted_accuracy_pct": 57.5758,
+            "silent_error_rate_pct": 42.3707,
+            "aurc": 0.1576
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 41.6149,
+            "silent_error_rate_pct": 58.3851,
+            "aurc": 0.4234
+          },
+          "5": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 56.3452,
+            "silent_error_rate_pct": 43.6548,
+            "aurc": 0.1395
+          },
+          "6": {
+            "coverage_pct": 95.3043,
+            "accepted_accuracy_pct": 63.3212,
+            "silent_error_rate_pct": 34.9565,
+            "aurc": 0.2283
+          },
+          "7": {
+            "coverage_pct": 87.4343,
+            "accepted_accuracy_pct": 30.8642,
+            "silent_error_rate_pct": 60.4484,
+            "aurc": 0.6227
+          },
+          "8": {
+            "coverage_pct": 98.6395,
+            "accepted_accuracy_pct": 17.5862,
+            "silent_error_rate_pct": 81.2925,
+            "aurc": 0.8663
+          },
+          "9": {
+            "coverage_pct": 95.5319,
+            "accepted_accuracy_pct": 24.9443,
+            "silent_error_rate_pct": 71.7021,
+            "aurc": 0.7008
+          },
+          "10": {
+            "coverage_pct": 94.1667,
+            "accepted_accuracy_pct": 30.944,
+            "silent_error_rate_pct": 65.0278,
+            "aurc": 0.6681
+          }
+        },
+        "criteria": {
+          "within_sram_budget": true,
+          "batch6_accepted_accuracy_pct": 63.3212,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 8
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "class_ema",
+        "rate": 0.02,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 387,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.0354,
+            "accepted_accuracy_pct": 79.7078,
+            "silent_error_rate_pct": 20.0965,
+            "aurc": 0.0649
+          },
+          "3": {
+            "coverage_pct": 99.9369,
+            "accepted_accuracy_pct": 55.9621,
+            "silent_error_rate_pct": 44.0101,
+            "aurc": 0.1636
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 35.4037,
+            "silent_error_rate_pct": 64.5963,
+            "aurc": 0.4379
+          },
+          "5": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 52.7919,
+            "silent_error_rate_pct": 47.2081,
+            "aurc": 0.146
+          },
+          "6": {
+            "coverage_pct": 94.1304,
+            "accepted_accuracy_pct": 53.8106,
+            "silent_error_rate_pct": 43.4783,
+            "aurc": 0.2493
+          },
+          "7": {
+            "coverage_pct": 88.0155,
+            "accepted_accuracy_pct": 29.5912,
+            "silent_error_rate_pct": 61.9707,
+            "aurc": 0.6358
+          },
+          "8": {
+            "coverage_pct": 98.2993,
+            "accepted_accuracy_pct": 17.6471,
+            "silent_error_rate_pct": 80.9524,
+            "aurc": 0.8641
+          },
+          "9": {
+            "coverage_pct": 95.1064,
+            "accepted_accuracy_pct": 24.8322,
+            "silent_error_rate_pct": 71.4894,
+            "aurc": 0.7192
+          },
+          "10": {
+            "coverage_pct": 93.5278,
+            "accepted_accuracy_pct": 31.5117,
+            "silent_error_rate_pct": 64.0556,
+            "aurc": 0.6644
+          }
+        },
+        "criteria": {
+          "within_sram_budget": true,
+          "batch6_accepted_accuracy_pct": 53.8106,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 6
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "balanced_window",
+        "k": 6,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 392,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.8392,
+            "accepted_accuracy_pct": 74.9597,
+            "silent_error_rate_pct": 25.0,
+            "aurc": 0.0742
+          },
+          "3": {
+            "coverage_pct": 99.2434,
+            "accepted_accuracy_pct": 51.8424,
+            "silent_error_rate_pct": 47.7932,
+            "aurc": 0.1882
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 32.9193,
+            "silent_error_rate_pct": 67.0807,
+            "aurc": 0.4586
+          },
+          "5": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 51.7766,
+            "silent_error_rate_pct": 48.2234,
+            "aurc": 0.1791
+          },
+          "6": {
+            "coverage_pct": 86.3043,
+            "accepted_accuracy_pct": 43.5264,
+            "silent_error_rate_pct": 48.7391,
+            "aurc": 0.386
+          },
+          "7": {
+            "coverage_pct": 96.6787,
+            "accepted_accuracy_pct": 19.3244,
+            "silent_error_rate_pct": 77.9961,
+            "aurc": 0.8209
+          },
+          "8": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 14.2857,
+            "silent_error_rate_pct": 85.7143,
+            "aurc": 0.8807
+          },
+          "9": {
+            "coverage_pct": 86.5957,
+            "accepted_accuracy_pct": 14.4963,
+            "silent_error_rate_pct": 74.0426,
+            "aurc": 0.9018
+          },
+          "10": {
+            "coverage_pct": 93.75,
+            "accepted_accuracy_pct": 22.6074,
+            "silent_error_rate_pct": 72.5556,
+            "aurc": 0.7297
+          }
+        },
+        "criteria": {
+          "within_sram_budget": true,
+          "batch6_accepted_accuracy_pct": 43.5264,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 0
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "balanced_window",
+        "k": 6,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 392,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.9196,
+            "accepted_accuracy_pct": 75.0603,
+            "silent_error_rate_pct": 24.9196,
+            "aurc": 0.0747
+          },
+          "3": {
+            "coverage_pct": 99.3695,
+            "accepted_accuracy_pct": 49.8096,
+            "silent_error_rate_pct": 49.8739,
+            "aurc": 0.1912
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 31.677,
+            "silent_error_rate_pct": 68.323,
+            "aurc": 0.3612
+          },
+          "5": {
+            "coverage_pct": 99.4924,
+            "accepted_accuracy_pct": 52.0408,
+            "silent_error_rate_pct": 47.7157,
+            "aurc": 0.193
+          },
+          "6": {
+            "coverage_pct": 84.4783,
+            "accepted_accuracy_pct": 45.0335,
+            "silent_error_rate_pct": 46.4348,
+            "aurc": 0.3944
+          },
+          "7": {
+            "coverage_pct": 96.817,
+            "accepted_accuracy_pct": 19.2682,
+            "silent_error_rate_pct": 78.1622,
+            "aurc": 0.8226
+          },
+          "8": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 13.2653,
+            "silent_error_rate_pct": 86.7347,
+            "aurc": 0.876
+          },
+          "9": {
+            "coverage_pct": 87.234,
+            "accepted_accuracy_pct": 15.3659,
+            "silent_error_rate_pct": 73.8298,
+            "aurc": 0.9047
+          },
+          "10": {
+            "coverage_pct": 94.0556,
+            "accepted_accuracy_pct": 22.5044,
+            "silent_error_rate_pct": 72.8889,
+            "aurc": 0.7299
+          }
+        },
+        "criteria": {
+          "within_sram_budget": true,
+          "batch6_accepted_accuracy_pct": 45.0335,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": false,
+          "batches_beating_naive_by_5pts": 0
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "balanced_window",
+        "k": 12,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 782,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.4373,
+            "accepted_accuracy_pct": 77.0412,
+            "silent_error_rate_pct": 22.8296,
+            "aurc": 0.0693
+          },
+          "3": {
+            "coverage_pct": 99.3695,
+            "accepted_accuracy_pct": 54.0609,
+            "silent_error_rate_pct": 45.6494,
+            "aurc": 0.1854
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 39.7516,
+            "silent_error_rate_pct": 60.2484,
+            "aurc": 0.5488
+          },
+          "5": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 52.7919,
+            "silent_error_rate_pct": 47.2081,
+            "aurc": 0.1571
+          },
+          "6": {
+            "coverage_pct": 89.9565,
+            "accepted_accuracy_pct": 43.9343,
+            "silent_error_rate_pct": 50.4348,
+            "aurc": 0.3668
+          },
+          "7": {
+            "coverage_pct": 96.5403,
+            "accepted_accuracy_pct": 22.0183,
+            "silent_error_rate_pct": 75.2837,
+            "aurc": 0.7523
+          },
+          "8": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 13.6054,
+            "silent_error_rate_pct": 86.3946,
+            "aurc": 0.8808
+          },
+          "9": {
+            "coverage_pct": 92.5532,
+            "accepted_accuracy_pct": 24.1379,
+            "silent_error_rate_pct": 70.2128,
+            "aurc": 0.8827
+          },
+          "10": {
+            "coverage_pct": 93.4167,
+            "accepted_accuracy_pct": 25.4535,
+            "silent_error_rate_pct": 69.6389,
+            "aurc": 0.7097
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 43.9343,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": false,
+          "batches_beating_naive_by_5pts": 4
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "balanced_window",
+        "k": 12,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 782,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.6785,
+            "accepted_accuracy_pct": 76.8548,
+            "silent_error_rate_pct": 23.0707,
+            "aurc": 0.0701
+          },
+          "3": {
+            "coverage_pct": 98.5498,
+            "accepted_accuracy_pct": 50.7358,
+            "silent_error_rate_pct": 48.5498,
+            "aurc": 0.1905
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 31.677,
+            "silent_error_rate_pct": 68.323,
+            "aurc": 0.3627
+          },
+          "5": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 51.269,
+            "silent_error_rate_pct": 48.731,
+            "aurc": 0.1972
+          },
+          "6": {
+            "coverage_pct": 86.2609,
+            "accepted_accuracy_pct": 45.9173,
+            "silent_error_rate_pct": 46.6522,
+            "aurc": 0.3696
+          },
+          "7": {
+            "coverage_pct": 96.651,
+            "accepted_accuracy_pct": 22.0504,
+            "silent_error_rate_pct": 75.3391,
+            "aurc": 0.7525
+          },
+          "8": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 13.6054,
+            "silent_error_rate_pct": 86.3946,
+            "aurc": 0.884
+          },
+          "9": {
+            "coverage_pct": 92.1277,
+            "accepted_accuracy_pct": 24.0185,
+            "silent_error_rate_pct": 70.0,
+            "aurc": 0.8874
+          },
+          "10": {
+            "coverage_pct": 93.5833,
+            "accepted_accuracy_pct": 25.8534,
+            "silent_error_rate_pct": 69.3889,
+            "aurc": 0.7055
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 45.9173,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": false,
+          "batches_beating_naive_by_5pts": 3
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "balanced_window",
+        "k": 36,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 2342,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 98.7138,
+            "accepted_accuracy_pct": 79.2345,
+            "silent_error_rate_pct": 20.4984,
+            "aurc": 0.0665
+          },
+          "3": {
+            "coverage_pct": 98.9912,
+            "accepted_accuracy_pct": 59.6815,
+            "silent_error_rate_pct": 39.9117,
+            "aurc": 0.1647
+          },
+          "4": {
+            "coverage_pct": 99.3789,
+            "accepted_accuracy_pct": 46.25,
+            "silent_error_rate_pct": 53.4161,
+            "aurc": 0.6393
+          },
+          "5": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 57.3604,
+            "silent_error_rate_pct": 42.6396,
+            "aurc": 0.1367
+          },
+          "6": {
+            "coverage_pct": 98.3478,
+            "accepted_accuracy_pct": 60.0354,
+            "silent_error_rate_pct": 39.3043,
+            "aurc": 0.2151
+          },
+          "7": {
+            "coverage_pct": 93.9662,
+            "accepted_accuracy_pct": 26.4212,
+            "silent_error_rate_pct": 69.1392,
+            "aurc": 0.5905
+          },
+          "8": {
+            "coverage_pct": 97.619,
+            "accepted_accuracy_pct": 13.9373,
+            "silent_error_rate_pct": 84.0136,
+            "aurc": 0.8137
+          },
+          "9": {
+            "coverage_pct": 97.234,
+            "accepted_accuracy_pct": 23.6324,
+            "silent_error_rate_pct": 74.2553,
+            "aurc": 0.8037
+          },
+          "10": {
+            "coverage_pct": 93.0833,
+            "accepted_accuracy_pct": 29.4837,
+            "silent_error_rate_pct": 65.6389,
+            "aurc": 0.6718
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 60.0354,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 8
+        }
+      },
+      {
+        "order": "shuffled",
+        "mode": "balanced_window",
+        "k": 36,
+        "freeze_on_safe_hold": true,
+        "state_bytes": 2342,
+        "per_batch": {
+          "2": {
+            "coverage_pct": 99.4373,
+            "accepted_accuracy_pct": 78.4964,
+            "silent_error_rate_pct": 21.3826,
+            "aurc": 0.0669
+          },
+          "3": {
+            "coverage_pct": 98.802,
+            "accepted_accuracy_pct": 57.1155,
+            "silent_error_rate_pct": 42.3707,
+            "aurc": 0.1702
+          },
+          "4": {
+            "coverage_pct": 100.0,
+            "accepted_accuracy_pct": 41.6149,
+            "silent_error_rate_pct": 58.3851,
+            "aurc": 0.3745
+          },
+          "5": {
+            "coverage_pct": 99.4924,
+            "accepted_accuracy_pct": 56.6327,
+            "silent_error_rate_pct": 43.1472,
+            "aurc": 0.15
+          },
+          "6": {
+            "coverage_pct": 89.2174,
+            "accepted_accuracy_pct": 59.9415,
+            "silent_error_rate_pct": 35.7391,
+            "aurc": 0.2773
+          },
+          "7": {
+            "coverage_pct": 94.5198,
+            "accepted_accuracy_pct": 26.4714,
+            "silent_error_rate_pct": 69.499,
+            "aurc": 0.5903
+          },
+          "8": {
+            "coverage_pct": 96.5986,
+            "accepted_accuracy_pct": 14.0845,
+            "silent_error_rate_pct": 82.9932,
+            "aurc": 0.8108
+          },
+          "9": {
+            "coverage_pct": 97.0213,
+            "accepted_accuracy_pct": 23.6842,
+            "silent_error_rate_pct": 74.0426,
+            "aurc": 0.8024
+          },
+          "10": {
+            "coverage_pct": 92.6111,
+            "accepted_accuracy_pct": 30.4739,
+            "silent_error_rate_pct": 64.3889,
+            "aurc": 0.6521
+          }
+        },
+        "criteria": {
+          "within_sram_budget": false,
+          "batch6_accepted_accuracy_pct": 59.9415,
+          "batch6_ge_half_gap": false,
+          "silent_error_le_naive_all_batches": true,
+          "batches_beating_naive_by_5pts": 8
+        }
       }
     ],
-    "settings_meeting_success_in_both_orders": []
+    "settings_meeting_success_in_both_orders": [],
+    "settings_meeting_accuracy_rule_in_both_orders_ignoring_sram_budget": [],
+    "best_file_order_batch6_by_mode": {
+      "balanced_window": {
+        "k": 36,
+        "rate": null,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 2342,
+        "batch6_accepted_accuracy_pct": 61.3687
+      },
+      "class_ema": {
+        "k": null,
+        "rate": 0.01,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 387,
+        "batch6_accepted_accuracy_pct": 72.1888
+      },
+      "ema": {
+        "k": null,
+        "rate": 0.01,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 130,
+        "batch6_accepted_accuracy_pct": 47.0529
+      },
+      "window": {
+        "k": 128,
+        "rate": null,
+        "freeze_on_safe_hold": false,
+        "state_bytes": 8194,
+        "batch6_accepted_accuracy_pct": 47.1677
+      }
+    }
   }
 }
