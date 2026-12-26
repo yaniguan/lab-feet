@@ -230,3 +230,25 @@ def test_benchmark_400_synthetic_fixture_edge_inputs_accuracy_and_ood_abstention
     assert guarded["ood_safe_hold_rate_pct"] >= 98.0
     assert guarded["in_domain_accuracy_pct"] >= 90.0
     assert guarded["extra_sram_bytes"] < 512
+
+
+def test_regime_fuzzy_shear_envelope_and_cargo_compatibility() -> None:
+    from community_extensions.drift_abstaining_int4 import (
+        CARGO_FRAGILITY_MAX_SHEAR_S_INV,
+        REGIME_FUZZY_SHEAR_ENVELOPE,
+        REGIME_NAMES,
+        regime_compatible_with_cargo,
+    )
+
+    assert set(REGIME_FUZZY_SHEAR_ENVELOPE) == set(REGIME_NAMES)
+    assert CARGO_FRAGILITY_MAX_SHEAR_S_INV == {
+        "robustBuffer": 3000,
+        "viscousGlycerol": 900,
+        "proteinComplex": 600,
+        "fragileGenomicOrCell": 350,
+    }
+    assert regime_compatible_with_cargo("orbital_shaker_nominal", "fragileGenomicOrCell") is True
+    assert regime_compatible_with_cargo("peristaltic_pump_steady", "proteinComplex") is False
+    assert regime_compatible_with_cargo("peristaltic_pump_steady", "viscousGlycerol") is True
+    assert regime_compatible_with_cargo("vortex_mixer_pulse", "robustBuffer") is True
+    assert regime_compatible_with_cargo("vortex_mixer_pulse", "proteinComplex") is False

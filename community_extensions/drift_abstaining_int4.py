@@ -30,6 +30,34 @@ REGIME_NAMES: tuple[str, ...] = (
     "thermocycler_ramp",
 )
 
+# Vibration/agitation regime envelopes aligned with auto-lab catalog/fuzzy_lexicon_v1.json.
+# Tuple fields: (lexicon_token, supp_lo_s_inv, supp_hi_s_inv, min_safe_cargo_tier).
+REGIME_FUZZY_SHEAR_ENVELOPE: dict[str, tuple[str, int, int, str]] = {
+    "idle_bench": ("~still", 0, 10, "fragileGenomicOrCell"),
+    "orbital_shaker_nominal": ("~gently", 40, 240, "fragileGenomicOrCell"),
+    "centrifuge_balanced": ("~brieflySpin", 180, 750, "viscousGlycerol"),
+    "peristaltic_pump_steady": ("~mixWell", 180, 750, "viscousGlycerol"),
+    "vortex_mixer_pulse": ("~vigorously", 800, 2500, "robustBuffer"),
+    "thermocycler_ramp": ("~still", 0, 40, "fragileGenomicOrCell"),
+}
+
+CARGO_FRAGILITY_MAX_SHEAR_S_INV: dict[str, int] = {
+    "robustBuffer": 3000,
+    "viscousGlycerol": 900,
+    "proteinComplex": 600,
+    "fragileGenomicOrCell": 350,
+}
+
+
+def regime_compatible_with_cargo(regime: str, cargo_tier: str) -> bool:
+    """Return True iff a regime's fuzzy upper shear bound fits inside cargo_tier's limit."""
+    if regime not in REGIME_FUZZY_SHEAR_ENVELOPE:
+        raise KeyError(f"Unknown edge regime: {regime!r}")
+    if cargo_tier not in CARGO_FRAGILITY_MAX_SHEAR_S_INV:
+        raise KeyError(f"Unknown cargo fragility tier: {cargo_tier!r}")
+    _, _, supp_hi, _ = REGIME_FUZZY_SHEAR_ENVELOPE[regime]
+    return supp_hi <= CARGO_FRAGILITY_MAX_SHEAR_S_INV[cargo_tier]
+
 
 @dataclass(frozen=True)
 class EdgePrediction:
