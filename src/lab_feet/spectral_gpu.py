@@ -23,13 +23,18 @@ from __future__ import annotations
 
 import copy
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Literal, Sequence
 
 import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 
-from .datasets import DeterministicFeatureNormalizer, LoadedEdgeDataset, verify_dataset_license
+from .datasets import (
+    DeterministicFeatureNormalizer,
+    LoadedEdgeDataset,
+    majority_class_baseline,
+    verify_dataset_license,
+)
 from .distill import TrainingDiagnostics, _log_softmax, kl_divergence_soft_targets
 from .export_onnx import evaluate_quantized_graph, export_quantized_graph, export_quantized_onnx
 from .frontier import (
@@ -1169,7 +1174,7 @@ class QuantizedEdgeMLP:
     and inter-layer `SmoothQuant` channel balancing `diag(s_l) > 0` folds algebraically across
     `ReLU` into `(W_{l-1}, b_{l-1})` and `W_l` with ZERO extra ops, `self.qmodel` is a standard
     `QuantizedModel` that serializes byte-identically to `LFT1` AND exports end-to-end to ONNX
-    `opset >= 21` `qlinear` (`QLinearMatMul` + `MatMulInteger`)!
+    `opset >= 21` `qlinear` (`MatMulInteger`, the same function as `forward_int8`)!
     """
 
     qmodel: QuantizedModel
@@ -1301,6 +1306,9 @@ def verify_onnx_qlinear_parity(
     if len(lft1_blob) != expected_lft1:
         raise AssertionError(f"LFT1 byte size mismatch: {len(lft1_blob)} != {expected_lft1}.")
     reloaded = from_binary_buffer(lft1_blob)
+    # LFT1 stores weights only; the static activation clips that define `forward_int8` travel with
+    # the model so the exported graph is the same function (#48).
+    reloaded = replace(reloaded, calibrated_act_clip_max=qmodel.calibrated_act_clip_max)
 
     graph_spec = export_quantized_graph(
         reloaded, opset=opset, operator_mode="qlinear", X_cal=X_cal
@@ -1340,6 +1348,7 @@ def verify_onnx_qlinear_parity(
         "qlinear_test_acc": round(eff_acc, 4),
         "qlinear_top1_agreement_with_w4a8": round(eff_agree, 4),
         "py_graph_test_acc": round(py_acc, 4),
+        "graph_is_forward_int8": not any(n["op_type"] == "QLinearMatMul" for n in graph_spec["nodes"]),
         "ort_executed": ort_acc is not None,
         "ort_py_allclose": ort_py_exact,
     }
@@ -2100,6 +2109,38 @@ def prepare_raw_splits(
     )
 
 
+def build_edge_mlp_features(
+    front: SavitzkyGolaySNVTransform,
+    X_tr_raw: np.ndarray,
+    X_val_raw: np.ndarray,
+    X_te_raw: np.ndarray,
+) -> tuple[
+    np.ndarray,
+    np.ndarray,
+    np.ndarray,
+    tuple[np.ndarray, np.ndarray, np.ndarray],
+    DeterministicFeatureNormalizer,
+]:
+    """Per-sample 6-channel front-end plus the `EdgeMLP` feature vectors used by Wave 8.
+
+    Returns the raw channel stacks `(X_ch_tr, X_ch_val, X_ch_te)`, `(F_tr, F_val, F_te)` (compact
+    per-sample edge physics features with train-only z-scoring, clipped to `[-8, 8]` for static
+    ONNX qlinear) and the fitted edge-feature normalizer.
+    """
+    X_ch_tr_raw = front.transform_multiscale_channels(X_tr_raw)
+    X_ch_val_raw = front.transform_multiscale_channels(X_val_raw)
+    X_ch_te_raw = front.transform_multiscale_channels(X_te_raw)
+    F_tr_raw = front.transform_edge_features(X_tr_raw, precomputed_ch6=X_ch_tr_raw)
+    F_val_raw = front.transform_edge_features(X_val_raw, precomputed_ch6=X_ch_val_raw)
+    F_te_raw = front.transform_edge_features(X_te_raw, precomputed_ch6=X_ch_te_raw)
+    edge_norm = DeterministicFeatureNormalizer(kind="zscore").fit(F_tr_raw)
+    feats = tuple(
+        np.ascontiguousarray(np.clip(edge_norm.transform(F_raw), -8.0, 8.0), dtype=np.float32)
+        for F_raw in (F_tr_raw, F_val_raw, F_te_raw)
+    )
+    return X_ch_tr_raw, X_ch_val_raw, X_ch_te_raw, feats, edge_norm  # type: ignore[return-value]
+
+
 def run_dataset_gpu_distill_quantize(
     dataset: LoadedEdgeDataset,
     *,
@@ -2143,9 +2184,9 @@ def run_dataset_gpu_distill_quantize(
 
     # Zero-leakage per-sample physical front-end
     front = SavitzkyGolaySNVTransform(modality=dataset.spec.modality)
-    X_ch_tr_raw = front.transform_multiscale_channels(X_tr_raw)
-    X_ch_val_raw = front.transform_multiscale_channels(X_val_raw)
-    X_ch_te_raw = front.transform_multiscale_channels(X_te_raw)
+    X_ch_tr_raw, X_ch_val_raw, X_ch_te_raw, (F_tr, F_val, F_te), edge_norm = build_edge_mlp_features(
+        front, X_tr_raw, X_val_raw, X_te_raw
+    )
 
     # Train-only per-wavenumber standardization on physical channels (zero val/test leakage!)
     ch_mu = np.mean(X_ch_tr_raw.astype(np.float64), axis=0, keepdims=True)
@@ -2174,15 +2215,6 @@ def run_dataset_gpu_distill_quantize(
     X_s3_tr = _bin_pool_3d(X_ch_tr[:, :3, :], 128)
     X_s3_val = _bin_pool_3d(X_ch_val[:, :3, :], 128)
     X_s3_te = _bin_pool_3d(X_ch_te[:, :3, :], 128)
-
-    # Compact per-sample 2D edge physics features + train-only zscore scaling + bounded [-8, 8] range for static ONNX qlinear
-    F_tr_raw = front.transform_edge_features(X_tr_raw, precomputed_ch6=X_ch_tr_raw)
-    F_val_raw = front.transform_edge_features(X_val_raw, precomputed_ch6=X_ch_val_raw)
-    F_te_raw = front.transform_edge_features(X_te_raw, precomputed_ch6=X_ch_te_raw)
-    edge_norm = DeterministicFeatureNormalizer(kind="zscore").fit(F_tr_raw)
-    F_tr = np.ascontiguousarray(np.clip(edge_norm.transform(F_tr_raw), -8.0, 8.0), dtype=np.float32)
-    F_val = np.ascontiguousarray(np.clip(edge_norm.transform(F_val_raw), -8.0, 8.0), dtype=np.float32)
-    F_te = np.ascontiguousarray(np.clip(edge_norm.transform(F_te_raw), -8.0, 8.0), dtype=np.float32)
 
     n_classes = int(dataset.spec.n_classes)
 
@@ -2329,6 +2361,7 @@ def run_dataset_gpu_distill_quantize(
         "cpu_name": hw_name if dev_str != "cuda" else None,
         "wall_time_s": round(wall_s, 4),
         "peak_vram_mb": round(peak_vram_mb, 3),
+        "majority_class_baseline": majority_class_baseline(y_te),
         "splits": {
             "train": int(len(y_tr)),
             "val": int(len(y_val)),

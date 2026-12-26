@@ -38,7 +38,7 @@ robot (**Microduck**, 14-DoF wet-lab sample courier):
      `(tof_rays, imu_6d, joint_q_dq, goal_heading, safe_action)`.
    - **Sim-to-Real Policy Training & Quantized `W8A8` / `ONNX` Export**
      (`train_and_export_sim2real_policy` + `evaluate_closed_loop_sim2real`), serializing the trained
-     policy via `lab_feet`'s native `QuantizedModel` (`W8A8`), `opset >= 21` `QLinearMatMul` `.onnx`
+     policy via `lab_feet`'s native `QuantizedModel` (`W8A8`), `opset >= 21` `qlinear` (`MatMulInteger`) `.onnx`
      `ModelProto`, `.lft1` edge binary, and C99 fixed-point verification.
 """
 
@@ -3210,6 +3210,9 @@ def train_and_export_sim2real_policy(
         X_cal=X_val,
         activation="relu",
         calibrate_static_act_clips=True,
+        # Full calibration range: the OOD stress corridors push activations past p99.5, and the
+        # ONNX qlinear export now uses exactly these clips (#48).
+        cal_act_clip_percentile=100.0,
     )
 
     k_max = max_safe_int32_fan_in(act_bits=8, weight_bits=8)

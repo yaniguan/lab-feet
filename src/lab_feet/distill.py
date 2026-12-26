@@ -110,20 +110,41 @@ def dataset_level_kd_gate(
     ce_student_gate_acc: float,
     *,
     alpha: float = 0.25,
+    teacher_train_acc: float | None = None,
 ) -> dict[str, float | bool | str]:
-    """Dataset-level distillation gate (#43).
+    """Dataset-level distillation gate (#43, #49).
 
     If the teacher is less accurate than a same-trainer CE student on a held-out gate split, fall back
     to pure CE (`alpha = 1.0`); otherwise keep `alpha`. Returns the decision for the run report.
+
+    `teacher_gate_acc` comes from a proxy teacher fit without the gate split, which can converge very
+    differently from the teacher that actually produces the soft targets. When `teacher_train_acc`
+    (that teacher's accuracy on its own training data, an optimistic bound on its held-out accuracy)
+    is given, the gate uses `min(teacher_gate_acc, teacher_train_acc)`: a teacher that does not fit
+    its training data as well as the CE student generalizes cannot be the better target.
     """
-    use_kd = float(teacher_gate_acc) >= float(ce_student_gate_acc)
-    return {
+    eff_teacher = float(teacher_gate_acc)
+    bound_by_train = False
+    if teacher_train_acc is not None and float(teacher_train_acc) < eff_teacher:
+        eff_teacher = float(teacher_train_acc)
+        bound_by_train = True
+    use_kd = eff_teacher >= float(ce_student_gate_acc)
+    out: dict[str, float | bool | str] = {
         "teacher_gate_acc": round(float(teacher_gate_acc), 4),
         "ce_student_gate_acc": round(float(ce_student_gate_acc), 4),
         "use_kd": bool(use_kd),
         "alpha": float(alpha) if use_kd else 1.0,
-        "reason": "teacher >= CE student on gate split" if use_kd else "teacher < CE student on gate split; fall back to CE",
     }
+    if teacher_train_acc is not None:
+        out["teacher_train_acc"] = round(float(teacher_train_acc), 4)
+        out["teacher_bound_by_train_acc"] = bound_by_train
+    if use_kd:
+        out["reason"] = "teacher >= CE student on gate split"
+    elif bound_by_train:
+        out["reason"] = "teacher train accuracy < CE student on gate split; fall back to CE"
+    else:
+        out["reason"] = "teacher < CE student on gate split; fall back to CE"
+    return out
 
 
 def distill_kl_student(

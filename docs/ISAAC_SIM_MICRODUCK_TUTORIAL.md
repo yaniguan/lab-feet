@@ -125,7 +125,7 @@ python -m lab_feet.microduck_isaac_sil
 
 Or invoke `run_microduck_isaac_sil_pipeline(export_dir="reports/microduck_sim2real")` in Python to emit:
 - `microduck_simready_corridor.usda` (OpenUSD `#usda 1.0` robot + SimReady corridor stage)
-- `microduck_policy_w8a8_qlinear.onnx` (`ONNX ir_version=10, opset=21` static `W8A8` `QuantizeLinear` + `QLinearMatMul` + `MatMulInteger` graph)
+- `microduck_policy_w8a8_qlinear.onnx` (`ONNX ir_version=10, opset=21` static `W8A8` `Clip` + `QuantizeLinear` + `MatMulInteger` graph, identical to `forward_int8`)
 - `microduck_policy_w8a8_qdq.onnx` (`ONNX opset=21` `DequantizeLinear` QDQ graph for TensorRT / Jetson Orin)
 - `microduck_policy_w8a8.lft1` (`lab-feet` compact binary container) & `microduck_sim2real_manifest.json` (train-only observation normalizer + `int32` MAC safety proof)
 
@@ -143,8 +143,8 @@ Or invoke `run_microduck_isaac_sil_pipeline(export_dir="reports/microduck_sim2re
 | **Static CoM Support Margin (Dry / 0.32 kg Vials)** | **`55.19 mm`** / **`52.57 mm`** | Strictly inside `0.0195 m^2` convex double-support hull (`>= 25 mm`) |
 | **Synthetic Dataset (`train` / `val` / `ood_test`)** | `5,579` / `1,216` / `1,671` frames | Episode-disjoint (`24` train / `6` val / `8` OOD corridors), `50-D -> 3-D` |
 | **Policy Footprint (`FP32` -> `W8A8`)** | `21,772 B` -> **`6,136 B` (`3.55x`)** | `5,443` params (`50 -> 64 -> 32 -> 3`), `int32` MAC safe (`K_max = 133,144`) |
-| **Held-Out OOD Action $R^2$ (Dumb / Ridge / FP32 / ONNX W8A8)** | `-0.0047` / `0.9621` / **`0.9704`** / **`0.9704`** | Normalizer fit strictly on `train`; quantization calibrated on `val` |
-| **`FP32` vs `ONNX W8A8 QLinear` / `C99` Parity RMSE** | **`0.00664`** / **`0.00771`** | Verified via `evaluate_quantized_graph`, `onnxruntime`, and C99 sim |
+| **Held-Out OOD Action $R^2$ (Dumb / Ridge / FP32 / ONNX W8A8)** | `-0.0047` / `0.9621` / **`0.9704`** / **`0.9702`** | Normalizer fit strictly on `train`; quantization and static activation clips (full `val` range) calibrated on `val`; ONNX W8A8 equals `forward_int8` exactly (`#48`) |
+| **`FP32` vs `ONNX W8A8 QLinear` / `C99` Parity RMSE** | **`0.00544`** / **`0.00659`** | Verified via `evaluate_quantized_graph`, `onnxruntime`, and C99 sim |
 
 ### B. Closed-Loop Held-Out OOD Wet-Lab Stress Corridor Evaluation (`8` Unseen Corridors)
 
@@ -156,4 +156,4 @@ Held-out OOD stress corridors combine unseen staggered SimReady obstacle layouts
 | **Linear Ridge Baseline (Unshielded)** | `12.5%` | `0.0%` | `87.5%` | `100.0%` | `100.0%` | `25.71 mm` | `2.50x` |
 | **Sim2Real MLP `FP32` (Unshielded)** | `62.5%` | `0.0%` | `37.5%` | `100.0%` | `50.0%` | `9.81 mm` | `1.27x` |
 | **Sim2Real MLP `FP32` + `VialSloshShield`** | **`100.0%`** | **`100.0%`** | **`0.0%`** | **`0.0%`** | **`0.0%`** | **`4.25 mm`** | **`0.49x`** |
-| **Sim2Real `ONNX W8A8 QLinear` + `VialSloshShield`** | **`100.0%`** | **`100.0%`** | **`0.0%`** | **`0.0%`** | **`0.0%`** | **`4.36 mm`** | **`0.49x`** |
+| **Sim2Real `ONNX W8A8 QLinear` + `VialSloshShield`** | **`100.0%`** | **`100.0%`** | **`0.0%`** | **`0.0%`** | **`0.0%`** | **`4.32 mm`** | **`0.49x`** |

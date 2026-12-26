@@ -70,6 +70,7 @@ def summarize_seed_runs(seed_runs: list[dict[str, Any]]) -> dict[str, Any]:
     ]
     return {
         "splits": r0["splits"],
+        "majority_class_baseline": _agg_metric([r["majority_class_baseline"] for r in seed_runs]),
         "front_end": r0["front_end"],
         "wall_time_s_total": round(float(sum(r["wall_time_s"] for r in seed_runs)), 4),
         "peak_vram_mb_max": round(float(max(r["peak_vram_mb"] for r in seed_runs)), 3),
@@ -197,6 +198,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=str(REPO_ROOT / "benchmarks" / "results" / "wave8_real10_gpu.json"),
         help="Output JSON receipt path.",
     )
+    p.add_argument(
+        "--add-label-baselines",
+        default=None,
+        metavar="RECEIPT",
+        help="Backfill majority-class baselines and batch split kinds into an existing receipt and exit.",
+    )
     return p
 
 
@@ -227,8 +234,41 @@ def _execute_single_split_seed_task(task: dict[str, Any]) -> tuple[str, str, int
     return str(task["dataset_id"]), str(task["split_mode"]), int(task["seed"]), rep
 
 
+def add_label_baselines(receipt_path: Path, data_dir: Path) -> None:
+    """Backfill label-only fields (#46) into an archived receipt without retraining.
+
+    Adds `batch_split_kind` per dataset and the majority-class baseline per split and seed,
+    recomputed from `prepare_raw_splits` (the same splits the receipt was trained on; test
+    sizes are checked against the stored `splits`).
+    """
+    from lab_feet.datasets import majority_class_baseline
+    from lab_feet.spectral_gpu import prepare_raw_splits
+
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    for ds_id, entry in receipt["datasets_3seed"].items():
+        loaded = load_open_edge_dataset(ds_id, data_dir=data_dir)
+        entry["batch_split_kind"] = loaded.spec.batch_split_kind
+        for split_key, mode in (("random_split", "random"), ("temporal_split", "temporal")):
+            summary = entry.get(split_key)
+            if summary is None:
+                continue
+            baselines = []
+            for detail in summary["per_seed_details"]:
+                y_te = prepare_raw_splits(loaded, split_mode=mode, seed=int(detail["seed"]))[5]
+                if len(y_te) != int(detail["splits"]["test"]):
+                    raise AssertionError(f"{ds_id} {mode}: test size {len(y_te)} != {detail['splits']['test']}")
+                detail["majority_class_baseline"] = majority_class_baseline(y_te)
+                baselines.append(detail["majority_class_baseline"])
+            summary["majority_class_baseline"] = _agg_metric(baselines)
+    receipt.setdefault("annotations", {})
+    receipt_path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.add_label_baselines is not None:
+        add_label_baselines(Path(args.add_label_baselines), Path(args.data_dir))
+        return 0
     if args.seeds is not None:
         seeds = [int(tok.strip()) for tok in args.seeds.split(",") if tok.strip()]
     else:
@@ -376,6 +416,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             "archive_bytes": archive_bytes,
             "raw_sha256": loaded.raw_sha256,
             "has_temporal_drift_batches": loaded.spec.has_temporal_drift_batches,
+            "batch_split_kind": loaded.spec.batch_split_kind,
             "seeds": seeds,
             "random_split": rand_summary,
         }
@@ -444,6 +485,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "max_peak_vram_mb": round(max_vram_mb, 3),
         "datasets_3seed" if len(seeds) == 3 and not args.smoke else "datasets": datasets_out,
         "uci_gas_sensor_drift_abstention": drift_out,
+        "annotations": {},
     }
 
     if args.json_out:

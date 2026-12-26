@@ -4,7 +4,7 @@ Provides:
 - `OpenEdgeDataset`: Typed, SPDX-license-gated dataset specification registry covering compact 1D
   signals (`mnist1d`), 36-month chemical MOX sensor drift (`uci_gas_sensor_drift`), 6-axis inertial
   HAR (`uci_har_inertial`), rolling-element bearing vibration faults (`cwru_bearing_vibration`),
-  hydraulic test-rig vibration (`uci_hydraulic_vibration`), 2026 bacterial SERS Raman spectra
+  hydraulic test-rig pressure & flow (`uci_hydraulic_vibration`), 2026 bacterial SERS Raman spectra
   (`sers_bacteria_raman_2026`), and through-glass NIR spectroscopy (`ethanol_nir_spectroscopy`).
 - `DeterministicFeatureNormalizer`: Leakage-free feature normalizer (`zscore`, `robust_iqr`,
   `minmax_symmetric`, `signed_log1p_zscore`, `snv_zscore`) fit strictly on training data with a
@@ -101,6 +101,22 @@ class DatasetIntegrityError(ValueError):
 
 
 SplitMode = Literal["random", "temporal"]
+BatchSplitKind = Literal[
+    "none",
+    "chronological",
+    "severity_extrapolation",
+    "cooler_regime",
+    "acquisition_order",
+    "archive_train_test",
+]
+BATCH_SPLIT_LABELS: dict[str, str] = {
+    "none": "no batches",
+    "chronological": "chronological (temporal drift)",
+    "severity_extrapolation": "fault-size severity extrapolation",
+    "cooler_regime": "cooler-condition regime",
+    "acquisition_order": "per-strain acquisition order",
+    "archive_train_test": "archive TRAIN/TEST files",
+}
 
 
 @dataclass(frozen=True)
@@ -122,6 +138,9 @@ class OpenEdgeDataset:
     citation: str = ""
     expected_sha256: str = ""
     expected_archive_bytes: int | None = None
+    # What `batch_ids` index and therefore what `split_mode="temporal"` holds out (#46): only
+    # "chronological" batches are a time-ordered drift split.
+    batch_split_kind: BatchSplitKind = "none"
 
     def __post_init__(self) -> None:
         if not self.dataset_id or not self.dataset_id.strip():
@@ -145,6 +164,13 @@ class OpenEdgeDataset:
                 raise ValueError(
                     f"expected_sha256 for {self.dataset_id!r} must be a 64-char hex digest."
                 )
+        if self.batch_split_kind not in BATCH_SPLIT_LABELS:
+            raise ValueError(f"Unknown batch_split_kind {self.batch_split_kind!r}.")
+        if self.batch_split_kind != "none" and not self.has_temporal_drift_batches:
+            raise ValueError(
+                f"Dataset {self.dataset_id!r}: batch_split_kind={self.batch_split_kind!r} needs "
+                "has_temporal_drift_batches=True."
+            )
         if self.expected_archive_bytes is not None and self.expected_archive_bytes < 1:
             raise ValueError(
                 f"expected_archive_bytes must be >= 1 when set, got {self.expected_archive_bytes}."
@@ -228,6 +254,7 @@ OPEN_EDGE_DATASETS: dict[str, OpenEdgeDataset] = {
         citation="Vergara et al. (2012), Chemical gas sensor drift compensation using classifier ensembles, DOI:10.24432/C5RP6W.",
         expected_sha256="91e8f466f202e7a093d657673ce47311c3e90416f7df3057966058961c351fe4",
         expected_archive_bytes=9989262,
+        batch_split_kind="chronological",
     ),
     "uci_har_inertial": OpenEdgeDataset(
         dataset_id="uci_har_inertial",
@@ -262,6 +289,7 @@ OPEN_EDGE_DATASETS: dict[str, OpenEdgeDataset] = {
         citation="Case Western Reserve University Bearing Data Center / odysseywt CWRU 17-feature benchmark.",
         expected_sha256="e05c2b23c7b0d7450f31982e9d10f395fe0a8f92d93dca9f6997655aa1026ff9",
         expected_archive_bytes=7091378,
+        batch_split_kind="severity_extrapolation",
     ),
     "uci_hydraulic_vibration": OpenEdgeDataset(
         dataset_id="uci_hydraulic_vibration",
@@ -271,7 +299,7 @@ OPEN_EDGE_DATASETS: dict[str, OpenEdgeDataset] = {
         url="https://archive.ics.uci.edu/static/public/447/condition+monitoring+of+hydraulic+systems.zip",
         spdx_license="CC-BY-4.0",
         commercial_use_ok=True,
-        title="UCI Hydraulic Test-Rig Mechanical Vibration (VS1) Valve Degradation & Thermal Drift",
+        title="UCI Hydraulic Test-Rig Pressure (PS1) & Flow (FS1) Valve Degradation Across Cooler Regimes",
         modality="vibration_fault",
         default_normalizer="zscore",
         landing_url="https://archive.ics.uci.edu/dataset/447/condition+monitoring+of+hydraulic+systems",
@@ -279,6 +307,7 @@ OPEN_EDGE_DATASETS: dict[str, OpenEdgeDataset] = {
         citation="Helwig, Pignanelli & Schutze (I2MTC 2015), Condition Monitoring of Hydraulic Systems, DOI:10.24432/C5CW21.",
         expected_sha256="24128aad2ee45eea7e6b63ebbd9992cdf25d0483a2cebefbfc13bc69079af1f2",
         expected_archive_bytes=76601704,
+        batch_split_kind="cooler_regime",
     ),
     "sers_bacteria_raman_2026": OpenEdgeDataset(
         dataset_id="sers_bacteria_raman_2026",
@@ -296,6 +325,7 @@ OPEN_EDGE_DATASETS: dict[str, OpenEdgeDataset] = {
         citation="Gulmus et al. (2026), SERS spectra of nine bacterial strains on an anisotropic gold nanorod array.",
         expected_sha256="dececbe28856c271263a17d89fbc28b229194e3676e5ca28383c279ede4ee6e7",
         expected_archive_bytes=1715921,
+        batch_split_kind="acquisition_order",
     ),
     "ethanol_nir_spectroscopy": OpenEdgeDataset(
         dataset_id="ethanol_nir_spectroscopy",
@@ -313,6 +343,7 @@ OPEN_EDGE_DATASETS: dict[str, OpenEdgeDataset] = {
         citation="Lines, Taylor & Bagnall (IEEE ICDM 2016) / Scotch Whisky Research Institute EthanolLevel, Zenodo:11190985.",
         expected_sha256="1b0d4614fff10a998bf3abf40aaa915cfe62e97cfb7a7a67e9b24c35fa0f673c",
         expected_archive_bytes=24066825,
+        batch_split_kind="archive_train_test",
     ),
     "olive_oil_ftir": OpenEdgeDataset(
         dataset_id="olive_oil_ftir",
@@ -330,6 +361,7 @@ OPEN_EDGE_DATASETS: dict[str, OpenEdgeDataset] = {
         citation="Tapp, Defernez & Kemsley (J. Agric. Food Chem. 2003) / Quadram Institute OliveOil FT-IR archive.",
         expected_sha256="eb25894f92858611b641c77f3ce8e1cfca6312dd3945d07b96c392e5dc6b24c6",
         expected_archive_bytes=520986,
+        batch_split_kind="archive_train_test",
     ),
     "coffee_ftir": OpenEdgeDataset(
         dataset_id="coffee_ftir",
@@ -347,6 +379,7 @@ OPEN_EDGE_DATASETS: dict[str, OpenEdgeDataset] = {
         citation="Briandet, Kemsley & Wilson (J. Agric. Food Chem. 1996), Discrimination of Arabica and Robusta in Instant Coffee by FT-IR.",
         expected_sha256="bfba9d67f4a0f2041cb8ba88b60b11f10dab60b670e40b904ac47bd7dfdf4749",
         expected_archive_bytes=246676,
+        batch_split_kind="archive_train_test",
     ),
     "meat_ftir": OpenEdgeDataset(
         dataset_id="meat_ftir",
@@ -364,6 +397,7 @@ OPEN_EDGE_DATASETS: dict[str, OpenEdgeDataset] = {
         citation="Al-Jowder, Kemsley & Wilson (Food Chem. 1997), Mid-Infrared Spectroscopy of Fresh Meat Species.",
         expected_sha256="2a45c20ef4c226a10e18ad36581d7d5cbe9ba12e9b67e6d9d3b091c21a012202",
         expected_archive_bytes=789828,
+        batch_split_kind="archive_train_test",
     ),
 }
 
@@ -803,18 +837,38 @@ def _parse_cwru_bearing_csv(
     )
 
 
+HYDRAULIC_SENSOR_BINS: tuple[tuple[str, int], ...] = (("PS1.txt", 30), ("FS1.txt", 30))
+"""Hydraulic input channels and per-cycle bin counts (60 s cycle -> 2 s means, 30 + 30 = 60 features).
+
+`VS1.txt` (pump vibration) alone sits at the 0.5102 majority-class rate for the valve label (#46);
+the valve condition is carried by the pressure (`PS1`, 100 Hz) and volume-flow (`FS1`, 10 Hz) channels.
+"""
+
+
+def _bin_mean_rows(X: np.ndarray, n_bins: int) -> np.ndarray:
+    """Average each row of `X` over `n_bins` equal-width contiguous bins."""
+    n_rows, n_cols = X.shape
+    if n_cols % n_bins != 0:
+        raise ValueError(f"Cannot bin {n_cols} samples per cycle into {n_bins} equal bins.")
+    return X.reshape(n_rows, n_bins, n_cols // n_bins).mean(axis=2, dtype=np.float64).astype(np.float32)
+
+
 def _parse_uci_hydraulic_vibration(
     path: Path,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray | None, np.ndarray | None]:
     valve_map = {100: 0, 90: 1, 80: 2, 73: 3}
     cooler_batch_map = {100: 0, 20: 1, 3: 2}
+    blocks: list[np.ndarray] = []
     with zipfile.ZipFile(path, "r") as zf:
-        vs1_txt = zf.read(_find_zip_member(zf, "VS1.txt")).decode("utf-8")
+        for member, n_bins in HYDRAULIC_SENSOR_BINS:
+            txt = zf.read(_find_zip_member(zf, member)).decode("utf-8")
+            raw = np.loadtxt(io.StringIO(txt), dtype=np.float32)
+            if raw.ndim == 1:
+                raw = raw.reshape(1, -1)
+            blocks.append(_bin_mean_rows(raw, n_bins))
         prof_txt = zf.read(_find_zip_member(zf, "profile.txt")).decode("utf-8")
 
-    X = np.loadtxt(io.StringIO(vs1_txt), dtype=np.float32)
-    if X.ndim == 1:
-        X = X.reshape(1, -1)
+    X = np.hstack(blocks).astype(np.float32, copy=False)
     prof = np.loadtxt(io.StringIO(prof_txt), dtype=np.int64)
     if prof.ndim == 1:
         prof = prof.reshape(1, -1)
@@ -822,6 +876,7 @@ def _parse_uci_hydraulic_vibration(
     cooler_raw = prof[:, 0]
     valve_raw = prof[:, 1]
     y = np.asarray([valve_map[int(v)] for v in valve_raw], dtype=np.int64)
+    # Batches are cooler-condition regimes (100 % / 20 % / 3 % efficiency), not chronological time.
     batches = np.asarray([cooler_batch_map[int(c)] for c in cooler_raw], dtype=np.int64)
     return X, y, batches, None
 
@@ -1010,6 +1065,35 @@ def _safe_split_arrays(
         random_state=seed,
         stratify=y if can_stratify else None,
     )
+
+
+def classification_breakdown(y_true: np.ndarray, y_pred: np.ndarray, n_classes: int) -> dict[str, Any]:
+    """Per-class recall, balanced accuracy (over classes present in `y_true`) and confusion matrix.
+
+    `confusion_matrix[i][j]` counts samples of true class `i` predicted as class `j`.
+    """
+    yt = np.asarray(y_true, dtype=np.int64).ravel()
+    yp = np.asarray(y_pred, dtype=np.int64).ravel()
+    cm = np.zeros((n_classes, n_classes), dtype=np.int64)
+    np.add.at(cm, (yt, yp), 1)
+    support = cm.sum(axis=1)
+    recall: list[float | None] = [
+        round(float(cm[c, c]) / float(support[c]), 4) if support[c] > 0 else None for c in range(n_classes)
+    ]
+    present = [r for r in recall if r is not None]
+    return {
+        "per_class_recall": recall,
+        "balanced_accuracy": round(float(np.mean(present)), 4) if present else 0.0,
+        "confusion_matrix": cm.tolist(),
+    }
+
+
+def majority_class_baseline(y_test: np.ndarray) -> float:
+    """Best accuracy any constant predictor can reach on `y_test` (largest class share, #46)."""
+    y_arr = np.asarray(y_test, dtype=np.int64).ravel()
+    if y_arr.size == 0:
+        return 0.0
+    return round(float(np.max(np.bincount(y_arr))) / float(y_arr.size), 4)
 
 
 def _expand_teacher_logits_to_n_classes(
@@ -1261,6 +1345,7 @@ def run_open_dataset_distill_quantize(
         wht_gptq_summary = {
             "test_acc": round(float((wht_deq_preds == y_te).mean()), 4),
             "w4a8_test_acc": round(float((wht_w4a8_preds == y_te).mean()), 4),
+            "w4a8_breakdown": classification_breakdown(y_te, wht_w4a8_preds, dataset.spec.n_classes),
             "packed_weight_bytes": wht_q4.packed_weight_bytes,
             "total_bytes_with_rot": wht_q4.nbytes,
             "agreement_with_kl_fp32": round(float((wht_w4a8_preds == kl_te_preds).mean()), 4),
@@ -1310,8 +1395,12 @@ def run_open_dataset_distill_quantize(
             "n_features": int(dataset.spec.n_features),
             "n_classes": int(dataset.spec.n_classes),
         },
+        "batch_split_kind": dataset.spec.batch_split_kind if split_mode == "temporal" else None,
+        "test_class_counts": np.bincount(y_te, minlength=dataset.spec.n_classes).astype(int).tolist(),
+        "majority_class_baseline": majority_class_baseline(y_te),
         "teacher_fp32": {
             "test_acc": round(teacher_te_acc, 4),
+            **classification_breakdown(y_te, forward(t_layers, X_te).argmax(axis=1), dataset.spec.n_classes),
             "params": n_params(t_layers),
             "weight_bytes": fp32_bytes(t_layers),
             "training": teacher_diag.to_dict(),
@@ -1319,6 +1408,7 @@ def run_open_dataset_distill_quantize(
         "student_ce_fp32": ce_summary,
         "student_kl_fp32": {
             "test_acc": round(kl_te_acc, 4),
+            **classification_breakdown(y_te, kl_te_preds, dataset.spec.n_classes),
             "params": n_params(kl_layers),
             "weight_bytes": fp32_bytes(kl_layers),
             "training": kl_diag.to_dict(),
@@ -1642,10 +1732,12 @@ def evaluate_temporal_drift_abstaining_int4(
 
 
 __all__ = [
+    "BATCH_SPLIT_LABELS",
     "COMMERCIAL_SAFE_SPDX_LICENSES",
     "DEFAULT_DATA_DIR",
     "OPEN_EDGE_DATASETS",
     "VALID_NORMALIZERS",
+    "BatchSplitKind",
     "DatasetIntegrityError",
     "DatasetLicenseError",
     "DeterministicFeatureNormalizer",
@@ -1653,11 +1745,13 @@ __all__ = [
     "NormalizerKind",
     "OpenEdgeDataset",
     "SplitMode",
+    "classification_breakdown",
     "evaluate_temporal_drift_abstaining_int4",
     "fetch_open_edge_dataset_archive",
     "get_open_edge_dataset",
     "list_open_edge_datasets",
     "load_open_edge_dataset",
+    "majority_class_baseline",
     "prepare_distill_quantize_splits",
     "run_open_dataset_distill_quantize",
     "verify_archive_integrity",

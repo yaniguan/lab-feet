@@ -7,7 +7,7 @@ Covers:
   3. Feature-aligned knowledge distillation (`T^2 * KL + alpha * CE + beta * cosine_feature_loss`)
      vs matched `same-trainer CE` controls into `EdgeMLP` and `SpectralStudent1D`.
   4. `WHT + Cholesky GPTQ W4A8` (`int32` accumulators), `LFT1` binary container round-trip, and
-     `ONNX opset >= 21 qlinear` (`QLinearMatMul` + `MatMulInteger`) parity.
+     `ONNX opset >= 21 qlinear` (`MatMulInteger`, identical to `forward_int8`) parity.
   5. Offline `--smoke` execution of `scripts/train_real10_gpu.py` on synthetic local dataset fixtures.
 """
 
@@ -233,7 +233,8 @@ def test_multiscale_teacher_distillation_wht_gptq_w4a8_and_onnx_qlinear() -> Non
         opset=21,
     )
     assert onnx_rep["opset"] == 21
-    assert onnx_rep["qlinear_top1_agreement_with_w4a8"] >= 0.90
+    # Same bar as the C99 path: the exported graph must be the forward_int8 function (#48).
+    assert onnx_rep["qlinear_top1_agreement_with_w4a8"] >= 0.99
     if onnx_rep["ort_executed"]:
         assert onnx_rep["ort_py_allclose"] is True
 

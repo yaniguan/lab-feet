@@ -173,23 +173,30 @@ def _write_cwru_csv_fixture(path: Path, *, seed: int = 29) -> Path:
 
 
 def _write_uci_hydraulic_zip(path: Path, *, seed: int = 31) -> Path:
+    """Fixture with the real archive layout: PS1 (100 Hz x 60 s), FS1 (10 Hz x 60 s), VS1 (1 Hz)."""
     rng = np.random.default_rng(seed)
     valves = [100, 90, 80, 73]
     coolers = [100, 20, 3]
+    ps_rows: list[np.ndarray] = []
+    fs_rows: list[np.ndarray] = []
     vs_rows: list[np.ndarray] = []
     prof_rows: list[list[int]] = []
     for cooler in coolers:
         for v_idx, valve in enumerate(valves):
             for _ in range(3):
-                row = rng.normal(loc=float(v_idx), scale=0.25, size=60)
-                vs_rows.append(row)
+                ps_rows.append(rng.normal(loc=150.0 + 5.0 * v_idx, scale=0.5, size=6000))
+                fs_rows.append(rng.normal(loc=8.0 - 0.5 * v_idx, scale=0.1, size=600))
+                # Pump vibration carries no valve information, as in the real archive.
+                vs_rows.append(rng.normal(loc=0.6, scale=0.05, size=60))
                 prof_rows.append([cooler, valve, 0, 130, 0])
 
-    s_vs, s_pr = io.StringIO(), io.StringIO()
-    np.savetxt(s_vs, np.vstack(vs_rows), fmt="%.4f", delimiter="\t")
-    np.savetxt(s_pr, np.asarray(prof_rows, dtype=np.int64), fmt="%d", delimiter="\t")
     with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("VS1.txt", s_vs.getvalue())
+        for name, rows in (("PS1.txt", ps_rows), ("FS1.txt", fs_rows), ("VS1.txt", vs_rows)):
+            buf = io.StringIO()
+            np.savetxt(buf, np.vstack(rows), fmt="%.3f", delimiter="\t")
+            zf.writestr(name, buf.getvalue())
+        s_pr = io.StringIO()
+        np.savetxt(s_pr, np.asarray(prof_rows, dtype=np.int64), fmt="%d", delimiter="\t")
         zf.writestr("profile.txt", s_pr.getvalue())
     return path
 
@@ -704,3 +711,92 @@ def test_frontier_wht_gptq_and_spectral_resnet1d_on_synthetic_fixture(tmp_path: 
     q4_acc = float((q_res4.forward_int8(X_te, act_bits=8).argmax(axis=1) == y_te).mean())
     assert q4_acc >= 0.80
     assert q_res4.packed_weight_bytes * 4 < resnet.fp32_bytes
+
+
+def test_hydraulic_parser_uses_pressure_and_flow_bins_not_vibration(tmp_path: Path) -> None:
+    """#46: VS1 alone is at the majority-class rate; the input is 30 PS1 + 30 FS1 two-second means."""
+    from lab_feet.datasets import HYDRAULIC_SENSOR_BINS
+
+    assert HYDRAULIC_SENSOR_BINS == (("PS1.txt", 30), ("FS1.txt", 30))
+    path = _write_uci_hydraulic_zip(tmp_path / "hydraulic.zip")
+    ds = load_open_edge_dataset("uci_hydraulic_vibration", archive_path=path, allow_unverified_sha256=True)
+    assert ds.X.shape == (36, 60) == (36, ds.spec.n_features)
+    with zipfile.ZipFile(path) as zf:
+        ps1 = np.loadtxt(io.StringIO(zf.read("PS1.txt").decode()), dtype=np.float32)
+        fs1 = np.loadtxt(io.StringIO(zf.read("FS1.txt").decode()), dtype=np.float32)
+    np.testing.assert_allclose(ds.X[:, :30], ps1.reshape(36, 30, 200).mean(axis=2), rtol=1e-5)
+    np.testing.assert_allclose(ds.X[:, 30:], fs1.reshape(36, 30, 20).mean(axis=2), rtol=1e-5)
+    assert ds.spec.batch_split_kind == "cooler_regime"
+    assert list(np.unique(ds.batch_ids)) == [0, 1, 2]
+
+
+def test_split_kinds_and_majority_baseline_helpers() -> None:
+    from lab_feet.datasets import classification_breakdown, majority_class_baseline
+
+    kinds = {k: v.batch_split_kind for k, v in OPEN_EDGE_DATASETS.items()}
+    assert kinds["uci_gas_sensor_drift"] == "chronological"
+    assert kinds["cwru_bearing_vibration"] == "severity_extrapolation"
+    assert kinds["uci_hydraulic_vibration"] == "cooler_regime"
+    assert [k for k, v in kinds.items() if v == "chronological"] == ["uci_gas_sensor_drift"]
+    for spec in OPEN_EDGE_DATASETS.values():
+        assert (spec.batch_split_kind == "none") == (not spec.has_temporal_drift_batches)
+
+    # CWRU 0.028 in: 467 + 467 samples of classes 1 and 2 -> any constant predictor scores 0.5.
+    y = np.array([1] * 467 + [2] * 467)
+    assert majority_class_baseline(y) == 0.5
+    br = classification_breakdown(y, np.full_like(y, 2), 4)
+    assert br["per_class_recall"] == [None, 0.0, 1.0, None]
+    assert br["balanced_accuracy"] == 0.5
+    assert br["confusion_matrix"][1] == [0, 0, 467, 0]
+
+
+REAL_JSON = Path(__file__).resolve().parent.parent / "benchmarks" / "results" / "real_datasets_2026.json"
+
+
+def test_real_dataset_receipt_batch_counts_and_majority_flags() -> None:
+    """#46: per-batch class counts for CWRU / hydraulic, and every split carries its majority baseline."""
+    rb = json.loads(REAL_JSON.read_text(encoding="utf-8"))["datasets_3seed"]
+    cwru = rb["cwru_bearing_vibration"]
+    assert cwru["batch_split_kind"] == "severity_extrapolation"
+    assert cwru["batch_class_counts"] == {
+        "0": [3304, 0, 0, 0],
+        "1": [0, 2598, 2596, 0],
+        "2": [0, 2604, 2420, 2130],
+        "3": [0, 2597, 2603, 0],
+        "4": [0, 467, 467, 0],
+    }
+    assert cwru["temporal_split"]["majority_class_baseline"]["mean"] == 0.5
+    assert cwru["temporal_split"]["teacher_within_2pts_of_majority"] is True
+    hyd = rb["uci_hydraulic_vibration"]
+    assert hyd["batch_split_kind"] == "cooler_regime"
+    assert hyd["batch_class_counts"] == {
+        "0": [381, 120, 120, 120],
+        "1": [372, 120, 120, 120],
+        "2": [372, 120, 120, 120],
+    }
+    # Hydraulic random split is now far above the 0.5109 majority rate (#46 success criterion).
+    assert hyd["random_split"]["majority_class_baseline"]["mean"] == 0.5109
+    assert hyd["random_split"]["teacher_fp32"]["min"] >= 0.75
+
+    for ds_id, entry in rb.items():
+        for split_key in ("random_split", "temporal_split"):
+            split = entry.get(split_key)
+            if split is None:
+                continue
+            base = split["majority_class_baseline"]["mean"]
+            near = split["teacher_fp32"]["mean"] <= base + 0.02
+            assert split["teacher_within_2pts_of_majority"] is near, (ds_id, split_key)
+            if split_key == "random_split":
+                assert not near, f"{ds_id} random-split teacher is at the majority-class rate"
+
+
+@pytest.mark.skipif(
+    not (Path(__file__).resolve().parent.parent / "data" / "cwru_bearing_vibration" / "CWRU.csv").is_file(),
+    reason="CWRU archive not fetched",
+)
+def test_real_cwru_batch_class_counts_from_archive() -> None:
+    ds = load_open_edge_dataset("cwru_bearing_vibration")
+    assert ds.batch_ids is not None
+    last = ds.batch_ids == int(ds.batch_ids.max())
+    assert set(np.unique(ds.y[last]).tolist()) == {1, 2}
+    assert np.bincount(ds.y[last]).tolist()[1:] == [467, 467]
